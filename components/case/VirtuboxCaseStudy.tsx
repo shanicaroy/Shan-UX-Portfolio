@@ -1,23 +1,21 @@
 "use client";
 
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
-import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
 import Footer from "@/components/Footer";
 import CaseRail from "@/components/case/CaseRail";
+import { CaseBack, CaseIntro } from "@/components/case/CaseHeader";
+import { CaseThemeScript, ThemeDial, caseThemeCss } from "@/components/case/CaseTheme";
 import { caseStudyCss } from "@/content/case-study-styles";
 
 /**
  * VirtuBox Kiosk case study.
  *
- * Reuses the shared case-study template verbatim: the same frozen stylesheet
- * (`caseStudyCss`), the same `CaseRail`, the same DOM shell, breadcrumb and
- * horizontal meta row. Only the content and the content-level media layout
- * (single figures with a lightbox, paired figures, an inline demo video) live
- * here, through one additive page-local stylesheet (`virtuboxExtrasCss`) that
- * copies the CLM case study's media classes so the two pages read the same.
- * The structure follows the steps taken on this project, not the CLM skeleton.
- * The shared template files and the other case studies are not touched. Copy is
- * Shanica's source document, transcribed verbatim.
+ * Built on the shared case-study template: the shared stylesheet
+ * (`caseStudyCss`, including the figure, lightbox, paired-figure and inline
+ * video classes), the shared header (`CaseBack`, `CaseIntro`), `CaseRail`, and
+ * the day/night theme (`CaseThemeScript`, `ThemeDial`). Only the content lives
+ * here. The structure follows the steps taken on this project, not the CLM
+ * skeleton. Copy is Shanica's source document, transcribed verbatim.
  */
 
 // ---------------------------------------------------------------------------
@@ -391,51 +389,23 @@ export default function VirtuboxCaseStudy() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: caseStudyCss }} />
-      <style dangerouslySetInnerHTML={{ __html: virtuboxExtrasCss }} />
+      <style dangerouslySetInnerHTML={{ __html: caseThemeCss }} />
+      <CaseThemeScript />
       <main className="cs" id="main">
         <div className="cs-page">
-          <nav className="cs-breadcrumb" aria-label="Breadcrumb">
-            <Link href="/#work" className="cs-bc-link">
-              <svg className="cs-bc-arrow" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path d="M19 12H5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M12 19l-7-7 7-7" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              Work
-            </Link>
-            <span className="cs-bc-sep" aria-hidden>
-              /
-            </span>
-            <span className="cs-bc-current">VirtuBox</span>
-          </nav>
+          <CaseBack />
 
           <CaseRail sections={railSections} />
 
           <div className="cs-content">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className="cs-logo"
-              src="/hero/virtubox-v2.svg"
-              alt="VirtuBox"
-              width={24}
-              height={24}
-              style={{ "--logo-w": "24" } as CSSProperties}
+            <CaseIntro
+              logo={{ src: "/hero/virtubox-v2.svg", alt: "VirtuBox" }}
+              title="VirtuBox Kiosk Design"
+              meta={META}
             />
-            <h1 className="cs-h1">VirtuBox Kiosk Design</h1>
 
+            {/* Cover, then (on NDA pages) the confidentiality notice */}
             <video className="cs-hero" src="/projects/virtubox-cover.mp4" autoPlay muted loop playsInline aria-hidden />
-
-            <hr className="cs-div cs-div-hero" />
-
-            <div className="cs-meta">
-              {META.map((m) => (
-                <div key={m.label} className={`cs-meta-item${m.scope ? " scope" : ""}`}>
-                  <div className="cs-meta-label">{m.label}</div>
-                  <div className="cs-meta-value">{m.value}</div>
-                </div>
-              ))}
-            </div>
-
-            <hr className="cs-div cs-div-meta" />
 
             <div className="cs-sections">
               {SECTIONS.map((s) => (
@@ -451,6 +421,7 @@ export default function VirtuboxCaseStudy() {
         <div className="cs-footerwrap">
           <Footer />
         </div>
+        <ThemeDial />
       </main>
 
       {lightbox ? (
@@ -465,51 +436,3 @@ export default function VirtuboxCaseStudy() {
     </>
   );
 }
-
-// ---------------------------------------------------------------------------
-// Page-local additive styles, copied from the CLM case study so the two pages
-// render media identically. New `.cs-*` classes only; nothing here overrides a
-// shared template rule or affects any other case study. Every content element
-// is capped at the body text column (var(--col)) and never wider.
-// ---------------------------------------------------------------------------
-const virtuboxExtrasCss = `
-.cs{ --body: var(--body-inter); }
-
-/* ---- body lists (markers at the column's left edge) ---- */
-.cs-ul, .cs-ol{ margin:16px 0 0; padding-left:0; max-width:var(--col); font-family:var(--body); font-size:16px; line-height:1.33; letter-spacing:normal; color:#464646; list-style-position:inside; }
-.cs-ul{ list-style-type:disc; }
-.cs-ol{ list-style-type:decimal; }
-.cs-ul li, .cs-ol li{ margin:0; padding-left:0; }
-.cs-ul li::marker{ color:#b4a4d2; }
-.cs-ul li + li, .cs-ol li + li{ margin-top:8px; }
-.cs-ul strong, .cs-ul b, .cs-ol strong, .cs-ol b{ font-weight:600; }
-
-/* ---- figures / diagrams (capped at the body column; scale down, aspect kept) ---- */
-.cs-fig{ margin:28px 0 0; width:100%; max-width:var(--col); }
-.cs-fig-btn{ display:block; width:100%; max-width:100%; min-width:0; padding:0; border:1px solid var(--divider); border-radius:0; background:#fff; cursor:zoom-in; overflow:hidden; position:relative; }
-.cs-fig-btn:hover{ border-color:#cdbdea; }
-.cs-fig-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-.cs-fig-btn img{ display:block; width:100%; max-width:100%; height:auto; }
-.cs-fig-zoom{ position:absolute; right:12px; bottom:12px; font-family:var(--inter); font-size:12px; font-weight:500; color:#5b5b5b; background:rgba(255,255,255,0.92); border:1px solid var(--divider); border-radius:999px; padding:5px 11px; opacity:0; transition:opacity .15s; pointer-events:none; }
-.cs-fig-btn:hover .cs-fig-zoom, .cs-fig-btn:focus-visible .cs-fig-zoom{ opacity:1; }
-.cs-fig figcaption{ margin-top:10px; font-family:var(--inter); font-size:13px; line-height:1.45; color:#8c8c8c; }
-
-/* ---- inline demo video: body column, zero radius, with controls and a poster ---- */
-.cs-video{ display:block; width:100%; max-width:100%; height:auto; border:1px solid var(--divider); border-radius:0; background:#000; }
-
-/* ---- paired media: two equal items side by side inside the body column; stack on mobile ---- */
-.cs-pair{ margin:28px 0 0; max-width:var(--col); display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:stretch; }
-.cs-pair .cs-fig{ margin:0; max-width:none; align-self:start; }
-
-@media (max-width:767px){
-  .cs-ul{ font-size:16px; }
-  .cs-pair{ grid-template-columns:1fr; }
-}
-
-/* ---- lightbox ---- */
-.cs-lightbox{ position:fixed; inset:0; z-index:100; background:rgba(20,20,22,0.82); display:flex; align-items:center; justify-content:center; padding:32px; }
-.cs-lightbox img{ max-width:min(1400px, 95vw); max-height:92vh; width:auto; height:auto; border-radius:0; background:#fff; cursor:default; }
-.cs-lightbox-close{ position:fixed; top:18px; right:22px; width:40px; height:40px; border:0; border-radius:999px; background:rgba(255,255,255,0.14); color:#fff; font-size:26px; line-height:1; cursor:pointer; }
-.cs-lightbox-close:hover{ background:rgba(255,255,255,0.26); }
-.cs-lightbox-close:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
-`;

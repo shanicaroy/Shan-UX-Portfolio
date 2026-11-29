@@ -1,24 +1,22 @@
-import type { CSSProperties } from "react";
-import Link from "next/link";
 import Footer from "@/components/Footer";
 import CaseRail from "@/components/case/CaseRail";
+import { CaseBack, CaseIntro } from "@/components/case/CaseHeader";
+import { CaseThemeScript, ThemeDial, caseThemeCss } from "@/components/case/CaseTheme";
 import { caseStudyCss } from "@/content/case-study-styles";
 
 /**
  * Dell Inventory Pipeline Tool - NDA case study, approved overview.
  *
- * Reuses the shared case-study template verbatim: the same frozen stylesheet
- * (`caseStudyCss`), the same `CaseRail`, the same DOM shell, the same sticky
- * breadcrumb, sticky left section nav, horizontal meta row and mobile rules.
- * Only the content and a small additive page-local stylesheet (`dellExtrasCss`,
- * subtitle + body lists) live here; no shared template rule is overridden, so
- * the body font, sizes and spacing stay exactly the template's. Copy is
- * Shanica's approved overview text, used as supplied. No images, screenshots,
- * diagrams or placeholders are added - this is an NDA project.
+ * Built on the shared case-study template: the shared stylesheet
+ * (`caseStudyCss`), the shared header (`CaseBack`, `CaseIntro`), `CaseRail`,
+ * and the day/night theme (`CaseThemeScript`, `ThemeDial`). Only the content
+ * lives here. Copy is Shanica's approved overview text, used as supplied. No
+ * images, screenshots, diagrams or placeholders are added - this is an NDA
+ * project.
  *
  * Content model follows the customer-lifecycle-management page's pattern: a
- * META array drives the horizontal meta row and a SECTIONS array drives the
- * left nav and the body, each section holding typed content blocks.
+ * META array drives the project details and a SECTIONS array drives the left
+ * nav and the body, each section holding typed content blocks.
  */
 
 // ---------------------------------------------------------------------------
@@ -165,40 +163,23 @@ export default function DellCaseStudy() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: caseStudyCss }} />
-      <style dangerouslySetInnerHTML={{ __html: dellExtrasCss }} />
+      <style dangerouslySetInnerHTML={{ __html: caseThemeCss }} />
+      <CaseThemeScript />
       <main className="cs" id="main">
         <div className="cs-page">
-          <nav className="cs-breadcrumb" aria-label="Breadcrumb">
-            <Link href="/#work" className="cs-bc-link">
-              <svg className="cs-bc-arrow" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path d="M19 12H5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M12 19l-7-7 7-7" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              Work
-            </Link>
-            <span className="cs-bc-sep" aria-hidden>
-              /
-            </span>
-            <span className="cs-bc-current">Dell</span>
-          </nav>
+          <CaseBack />
 
           <CaseRail sections={railSections} />
 
           <div className="cs-content">
-            {/* Project logo - same component, size and position as the other case studies */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className="cs-logo"
-              src="/hero/dell-v2.svg"
-              alt="Dell"
-              width={40}
-              height={40}
-              style={{ "--logo-w": "40" } as CSSProperties}
+            <CaseIntro
+              logo={{ src: "/hero/dell-v2.svg", alt: "Dell" }}
+              title="Dell Inventory Pipeline Tool"
+              subtitle="An internal SaaS tool for setting up and validating inventory pipelines"
+              meta={META}
             />
 
-            <h1 className="cs-h1">Dell Inventory Pipeline Tool</h1>
-            <p className="cs-subtitle">An internal SaaS tool for setting up and validating inventory pipelines</p>
-
+            {/* Cover, then (on NDA pages) the confidentiality notice */}
             <video className="cs-hero" src="/projects/dell.mp4" autoPlay muted loop playsInline aria-hidden />
 
             <div className="cs-notice">
@@ -218,18 +199,6 @@ export default function DellCaseStudy() {
               </div>
               <p className="cs-notice-body">{NOTICE}</p>
             </div>
-            <hr className="cs-div cs-div-notice" />
-
-            <div className="cs-meta">
-              {META.map((m) => (
-                <div key={m.label} className={`cs-meta-item${m.scope ? " scope" : ""}`}>
-                  <div className="cs-meta-label">{m.label}</div>
-                  <div className="cs-meta-value">{m.value}</div>
-                </div>
-              ))}
-            </div>
-
-            <hr className="cs-div cs-div-meta" />
 
             <div className="cs-sections">
               {SECTIONS.map((s) => (
@@ -245,26 +214,8 @@ export default function DellCaseStudy() {
         <div className="cs-footerwrap">
           <Footer />
         </div>
+        <ThemeDial />
       </main>
     </>
   );
 }
-
-// ---------------------------------------------------------------------------
-// Page-local additive styles. New `.cs-*` classes only; nothing here overrides
-// a shared template rule or affects any other case study. The subtitle matches
-// the CLM subtitle; the body lists match the CLM list styling (same font token,
-// size, line height and spacing as body paragraphs). The body font is left at
-// the template default - it is not overridden here.
-// ---------------------------------------------------------------------------
-
-const dellExtrasCss = `
-.cs-subtitle{ margin:12px 0 0; font-family:var(--inter); font-weight:400; font-size:18px; line-height:1.5; color:#8c8c8c; max-width:var(--col); }
-
-/* ---- body lists (share the body column's left edge) ---- */
-.cs-ul{ margin:16px 0 0; padding-left:0; max-width:var(--col); font-family:var(--body); font-size:16px; line-height:1.33; letter-spacing:normal; color:#464646; list-style-position:inside; list-style-type:disc; }
-.cs-ul li{ margin:0; padding-left:0; }
-.cs-ul li::marker{ color:#b4a4d2; }
-.cs-ul li + li{ margin-top:8px; }
-.cs-ul strong, .cs-ul b{ font-weight:600; }
-`;

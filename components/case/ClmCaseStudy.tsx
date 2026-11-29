@@ -1,22 +1,21 @@
 "use client";
 
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
-import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
 import Footer from "@/components/Footer";
 import CaseRail from "@/components/case/CaseRail";
+import { CaseBack, CaseIntro } from "@/components/case/CaseHeader";
+import { CaseThemeScript, ThemeDial, caseThemeCss } from "@/components/case/CaseTheme";
 import { caseStudyCss } from "@/content/case-study-styles";
 
 /**
  * Bhanzu CLM case study.
  *
- * Reuses the shared case-study template verbatim: the same frozen stylesheet
- * (`caseStudyCss`), the same `CaseRail`, the same DOM shell and the original
- * horizontal meta row. Layout, fonts, spacing, sticky breadcrumb, sticky nav
- * and mobile rules are the template's; only the content and the content-level
- * layout (tables, diagrams, placeholders, paired and half-width media) live
- * here, through one additive page-local stylesheet (`clmExtrasCss`). Copy is
- * transcribed verbatim from the source file. The shared template files are not
- * touched.
+ * Built on the shared case-study template: the shared stylesheet
+ * (`caseStudyCss`, which also holds the tables, lists, figures, placeholders,
+ * paired and half-width media), the shared header (`CaseBack`, `CaseIntro`),
+ * `CaseRail`, and the day/night theme (`CaseThemeScript`, `ThemeDial`). Only
+ * the content and its layout blocks live here. Copy is transcribed verbatim
+ * from the source file.
  */
 
 // ---------------------------------------------------------------------------
@@ -809,54 +808,24 @@ export default function ClmCaseStudy() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: caseStudyCss }} />
-      <style dangerouslySetInnerHTML={{ __html: clmExtrasCss }} />
+      <style dangerouslySetInnerHTML={{ __html: caseThemeCss }} />
+      <CaseThemeScript />
       <main className="cs" id="main">
         <div className="cs-page">
-          <nav className="cs-breadcrumb" aria-label="Breadcrumb">
-            <Link href="/#work" className="cs-bc-link">
-              <svg className="cs-bc-arrow" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path d="M19 12H5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M12 19l-7-7 7-7" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              Work
-            </Link>
-            <span className="cs-bc-sep" aria-hidden>
-              /
-            </span>
-            <span className="cs-bc-current">Bhanzu</span>
-          </nav>
+          <CaseBack />
 
           <CaseRail sections={railSections} />
 
           <div className="cs-content">
-            {/* Project logo, same component/size/position as the other case studies */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className="cs-logo"
-              src="/hero/bhanzu-v2.svg"
-              alt="Bhanzu Customer Lifecycle Management Tool"
-              width={24}
-              height={24}
-              style={{ "--logo-w": "24" } as CSSProperties}
+            <CaseIntro
+              logo={{ src: "/hero/bhanzu-v2.svg", alt: "Bhanzu Customer Lifecycle Management Tool" }}
+              title="Bhanzu Customer Lifecycle Management Tool"
+              subtitle="An enterprise internal platform for support ticketing, IVR routing and SLA tracking"
+              meta={META}
             />
-            <h1 className="cs-h1">Bhanzu Customer Lifecycle Management Tool</h1>
-            <p className="cs-subtitle">An enterprise internal platform for support ticketing, IVR routing and SLA tracking</p>
 
-            {/* Cover (the same asset as the Work listing), then the original horizontal meta row */}
+            {/* Cover, then (on NDA pages) the confidentiality notice */}
             <video className="cs-hero" src="/projects/clm.mp4" autoPlay muted loop playsInline aria-hidden />
-
-            <hr className="cs-div cs-div-hero" />
-
-            <div className="cs-meta">
-              {META.map((m) => (
-                <div key={m.label} className={`cs-meta-item${m.scope ? " scope" : ""}`}>
-                  <div className="cs-meta-label">{m.label}</div>
-                  <div className="cs-meta-value">{m.value}</div>
-                </div>
-              ))}
-            </div>
-
-            <hr className="cs-div cs-div-meta" />
 
             <div className="cs-sections">
               {SECTIONS.map((s) => (
@@ -872,6 +841,7 @@ export default function ClmCaseStudy() {
         <div className="cs-footerwrap">
           <Footer />
         </div>
+        <ThemeDial />
       </main>
 
       {lightbox ? (
@@ -886,94 +856,3 @@ export default function ClmCaseStudy() {
     </>
   );
 }
-
-// ---------------------------------------------------------------------------
-// Page-local additive styles. New `.cs-*` classes only; nothing here overrides
-// a shared template rule or affects any other case study. Every content element
-// is capped at the body text column (var(--col)) and never wider.
-// ---------------------------------------------------------------------------
-
-const clmExtrasCss = `
-/* CLM-only: body text (paragraphs, list items, table text) uses Inter via the
-   template's --body token. Roll it out to other case studies by switching the
-   template default (--body) to var(--body-inter). */
-.cs{ --body: var(--body-inter); }
-
-.cs-subtitle{ margin:12px 0 0; font-family:var(--inter); font-weight:400; font-size:18px; line-height:1.5; color:#8c8c8c; max-width:var(--col); }
-
-/* ---- tables (share the body text column) ---- */
-.cs-tablewrap{ margin-top:24px; width:100%; max-width:var(--col); overflow-x:auto; }
-.cs-table{ width:100%; border-collapse:collapse; font-family:var(--inter); }
-.cs-table th{ text-align:left; vertical-align:top; padding:12px 18px 12px 0; font-weight:600; font-size:13px; letter-spacing:0.06em; text-transform:uppercase; color:#969696; border-bottom:1.5px solid var(--divider); }
-.cs-table td{ text-align:left; vertical-align:top; padding:14px 18px 14px 0; font-family:var(--body); font-size:16px; line-height:1.33; letter-spacing:normal; color:#464646; border-bottom:1px solid var(--divider); }
-.cs-table td:last-child, .cs-table th:last-child{ padding-right:0; }
-.cs-table tbody tr:last-child td{ border-bottom:0; }
-.cs-table td strong, .cs-table td b{ font-weight:600; }
-.cs-table td:first-child{ font-weight:600; color:#42444d; }
-
-/* ---- body lists ---- */
-/* lists share the body column's left edge: markers/numbers sit at the edge */
-.cs-ul, .cs-ol{ margin:16px 0 0; padding-left:0; max-width:var(--col); font-family:var(--body); font-size:16px; line-height:1.33; letter-spacing:normal; color:#464646; list-style-position:inside; }
-.cs-ul{ list-style-type:disc; }
-.cs-ol{ list-style-type:decimal; }
-.cs-ul li, .cs-ol li{ margin:0; padding-left:0; }
-.cs-ul li::marker{ color:#b4a4d2; }
-.cs-ul li + li, .cs-ol li + li{ margin-top:8px; }
-.cs-ul strong, .cs-ul b, .cs-ol strong, .cs-ol b{ font-weight:600; }
-
-/* ---- figures / diagrams (capped at the body column; scale down, aspect kept) ---- */
-.cs-fig{ margin:28px 0 0; width:100%; max-width:var(--col); }
-.cs-fig-btn{ display:block; width:100%; max-width:100%; min-width:0; padding:0; border:1px solid var(--divider); border-radius:0; background:#fff; cursor:zoom-in; overflow:hidden; position:relative; }
-.cs-fig-btn:hover{ border-color:#cdbdea; }
-.cs-fig-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-.cs-fig-btn img{ display:block; width:100%; max-width:100%; height:auto; }
-.cs-fig-zoom{ position:absolute; right:12px; bottom:12px; font-family:var(--inter); font-size:12px; font-weight:500; color:#5b5b5b; background:rgba(255,255,255,0.92); border:1px solid var(--divider); border-radius:999px; padding:5px 11px; opacity:0; transition:opacity .15s; pointer-events:none; }
-.cs-fig-btn:hover .cs-fig-zoom, .cs-fig-btn:focus-visible .cs-fig-zoom{ opacity:1; }
-.cs-fig figcaption{ margin-top:10px; font-family:var(--inter); font-size:13px; line-height:1.45; color:#8c8c8c; }
-
-/* pending screen slot (awaiting the real image) */
-.cs-fig-pending .cs-fig-pending-box{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; min-height:220px; border:1.5px dashed #d8b4b4; background:#fdf6f6; padding:32px 24px; text-align:center; }
-.cs-fig-pending-tag{ font-family:var(--inter); font-weight:600; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:#b5584f; }
-.cs-fig-pending-name{ font-family:var(--roboto); font-size:13px; color:#9a9a9a; word-break:break-all; }
-
-/* ---- image placeholders (full column) ---- */
-.cs-ph{ margin:28px 0 0; width:100%; max-width:var(--col); min-height:200px; border:1.5px dashed #cfcfcf; border-radius:0; background:#fafafa; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:8px; padding:36px 28px; }
-.cs-ph-num{ font-family:var(--inter); font-weight:600; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); }
-.cs-ph-desc{ font-family:var(--inter); font-size:16px; line-height:1.5; color:#5f5f5f; max-width:560px; }
-.cs-ph-name{ font-family:var(--roboto); font-size:12.5px; color:#a6a6a6; background:#f0f0f0; border-radius:0; padding:3px 9px; }
-
-/* ---- paired media: two equal items side by side inside the body column; stack on mobile ---- */
-.cs-pair{ margin:28px 0 0; max-width:var(--col); display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:stretch; }
-.cs-pair .cs-ph, .cs-pair .cs-fig{ margin:0; max-width:none; }
-.cs-pair .cs-ph{ min-height:150px; padding:28px 18px; }
-/* real images keep their natural height (equal width, never cropped);
-   placeholders stretch to equal height */
-.cs-pair .cs-fig{ align-self:start; }
-
-/* ---- half-width media with the text beside it, tops aligned; stack on mobile ---- */
-.cs-halftext{ margin:28px 0 0; max-width:var(--col); display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; }
-.cs-halftext .cs-ph, .cs-halftext .cs-fig{ margin:0; max-width:none; }
-.cs-halftext .cs-ph{ min-height:180px; }
-.cs-halftext-body{ font-family:var(--body); font-size:16px; line-height:1.33; color:#464646; }
-.cs-halftext-body p{ margin:0; }
-.cs-halftext-body p + p{ margin-top:11px; }
-
-/* ---- inline note highlight (kept for any bracketed note) ---- */
-.cs-todo-in{ background:#ffe99a; color:#6b5600; border-radius:3px; padding:0 4px; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
-
-@media (max-width:767px){
-  .cs-subtitle{ font-size:16px; }
-  .cs-table td{ font-size:15px; }
-  .cs-ul{ font-size:16px; }
-  .cs-ph{ min-height:160px; padding:28px 20px; }
-  .cs-pair{ grid-template-columns:1fr; }
-  .cs-halftext{ grid-template-columns:1fr; }
-}
-
-/* ---- lightbox ---- */
-.cs-lightbox{ position:fixed; inset:0; z-index:100; background:rgba(20,20,22,0.82); display:flex; align-items:center; justify-content:center; padding:32px; }
-.cs-lightbox img{ max-width:min(1400px, 95vw); max-height:92vh; width:auto; height:auto; border-radius:0; background:#fff; cursor:default; }
-.cs-lightbox-close{ position:fixed; top:18px; right:22px; width:40px; height:40px; border:0; border-radius:999px; background:rgba(255,255,255,0.14); color:#fff; font-size:26px; line-height:1; cursor:pointer; }
-.cs-lightbox-close:hover{ background:rgba(255,255,255,0.26); }
-.cs-lightbox-close:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
-`;
