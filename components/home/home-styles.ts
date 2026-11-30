@@ -22,12 +22,13 @@ export const homeCss = shanOrbCss + `
 /* layout: no left rail on the home page */
 .cs-home{ overflow-x:clip; }
 .cs-home .cs-page{ grid-template-columns:minmax(0,1fr); grid-template-areas:"bc" "main"; column-gap:0; }
-/* the approved distribution: a 1024px content column (as at a 1152px window); wider screens get wider side margins.
+/* side gutters as on the first live portfolio (119 of its 1728px frame = 6.887vw: 99px at 1440);
+   the content stops growing at 1280px, so very wide screens get wider margins.
    The colour band stays edge to edge, and the footer lines up with the column. */
-.cs-home .cs-page{ max-width:calc(1024px + 128px); }
 @media (min-width: 768px){
-  .cs-home .cs-footerwrap{ max-width:calc(1024px + 128px); }
-  .cs-home .cs-footerwrap footer > div{ padding-left:64px !important; padding-right:64px !important; }
+  .cs-home .cs-page, .cs-home .cs-footerwrap{ max-width:calc(1280px + 13.774vw); }
+  .cs-home .cs-page{ padding-left:6.887vw; padding-right:6.887vw; }
+  .cs-home .cs-footerwrap footer > div{ padding-left:6.887vw !important; padding-right:6.887vw !important; }
 }
 .cs-home .cs-content{ max-width:none; padding-top:8px; }
 .h-hero{ display:grid; grid-template-columns:minmax(0,1fr) minmax(340px, 500px); column-gap:72px; align-items:end; }
@@ -227,5 +228,52 @@ html[data-cs-theme="dark"] .tm-people-ind{ background:color-mix(in srgb, var(--c
 @media (prefers-reduced-motion: reduce){
   .h-card.is-in, .h-avatar, .shan-orb, .shan-orb i{ animation:none; }
   .h-cover > video, .h-cover > img, .shan-stage, .h-tabbar-ind, .h-lbl, .h-link svg, .tm-say, .tm-people-ind{ transition:none; }
+}
+
+/* =====================================================================
+   One type scale (12 / 14 / 16 / 18 / 20 / 24, set in case-study-styles)
+   and the larger desktop layout it sits in
+   ===================================================================== */
+/* top bar: the same 14px as the footer */
+.h-nav a{ font-size:var(--fs-sm); min-height:36px; }
+.h-nav a svg{ width:16px; height:16px; }
+/* hero */
+.h-intro .cs-h1, .h-intro .cs-subtitle{ max-width:640px; }
+.h-note{ font-size:var(--fs-sm); }
+.h-clients li{ gap:10px; font-size:var(--fs-body); }
+.h-clients .h-logo{ height:32px; }
+.h-link{ font-size:var(--fs-body); }
+/* experience */
+.h-exp li{ grid-template-columns:36px minmax(0,1fr) auto; gap:14px; min-height:64px; }
+.h-exp .h-logo{ height:32px; }
+.h-exp strong{ font-size:var(--fs-body); }
+.h-exp .h-role, .h-exp .h-yr{ font-size:var(--fs-sm); }
+/* selected work */
+[data-tab-style="c"] .h-tab{ height:40px; padding:0 18px 0 16px; }
+.h-tab{ font-size:var(--fs-sm); }
+.h-tab-ic svg{ width:18px; height:18px; }
+.h-count{ font-size:var(--fs-cap); }
+.h-meta, .h-nda{ font-size:var(--fs-sm); }
+.h-nda svg{ width:16px; height:16px; }
+.h-title{ font-size:var(--fs-lead); line-height:1.4; letter-spacing:-0.02em; }
+.h-cap{ margin-top:14px; }
+/* testimonials: the quote is lead size, never larger than the headline */
+.tm-name{ font-size:var(--fs-sm); }
+.tm-rel{ font-size:var(--fs-sm); }
+.tm-co .h-logo{ height:22px; }
+.tm-q p{ max-width:780px; font-size:var(--fs-lead); line-height:1.6; letter-spacing:-0.015em; }
+.tm-id strong{ font-size:var(--fs-body); }
+.tm-id span{ font-size:var(--fs-sm); }
+/* the quotes not on show are clipped to the quote area, so a long one never adds space at the end of the page */
+.tm-say[aria-hidden="true"]{ bottom:0; overflow:hidden; }
+/* phone bar: labels at the 12px minimum */
+.h-tabbar a, .h-tabbar button{ font-size:var(--fs-cap); }
+
+@media (min-width: 1024px){
+  .h-hero{ grid-template-columns:minmax(0,1fr) minmax(380px, 560px); column-gap:80px; }
+  /* band and photo a step larger; the photo stays centred on the band's edge, Experience 28px below it */
+  .h-band{ height:144px; }
+  .h-hero .h-avatar{ top:-76px; width:96px; height:96px; }
+  .h-intro{ padding-top:44px; }
 }
 `;

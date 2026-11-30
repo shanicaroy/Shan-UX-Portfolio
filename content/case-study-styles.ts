@@ -30,8 +30,16 @@ export const caseStudyCss = `
   --divider: var(--cs-line);
   --col: 728px;                         /* the one content column every element shares */
 
+  /* type scale, used on every page: 12 minimum, 16 default, 24 maximum */
+  --fs-cap: 12px;     /* minimum: tiny labels, counts, captions */
+  --fs-sm: 14px;      /* small: top menu, footer, meta, roles, years */
+  --fs-body: 16px;    /* default: body text, names, link labels */
+  --fs-lead: 18px;    /* lead: intro lines, quotes, card titles */
+  --fs-h2: 20px;      /* section titles */
+  --fs-h1: 24px;      /* maximum: page headline */
+
   /* type tokens */
-  --cs-body-size: 14px;
+  --cs-body-size: var(--fs-body);
   --cs-body-lh: 1.62;
   --cs-body-ls: -0.018em;
 
@@ -489,4 +497,37 @@ html[data-cs-theme="dark"] .cs-dg{ --dg-box:#222226; }
 /* black and grey only: section headings carry no coloured bar */
 .cs-h2{ padding-left:0; }
 .cs-h2::before{ content:none; display:none; }
+
+/* =====================================================================
+   One type scale across the site (12 / 14 / 16 / 18 / 20 / 24), Inter only
+   ===================================================================== */
+@media (max-width: 599px){
+  .cs{ --fs-lead:16px; --fs-h2:18px; --fs-h1:22px; }
+}
+.cs .cs-bc-link, .cs .h-place{ font-size:var(--fs-sm); }
+.cs .cs-bc-icon, .cs .h-place svg{ width:16px; height:16px; }
+.cs .cs-rail a{ font-size:var(--fs-sm); }
+.cs .cs-h1{ font-size:var(--fs-h1); line-height:1.3; letter-spacing:-0.028em; }
+.cs .cs-subtitle{ margin-top:6px; font-size:var(--fs-lead); line-height:1.5; letter-spacing:-0.02em; }
+.cs .cs-meta-item dd{ font-size:var(--fs-sm); }
+.cs .cs-h2{ font-size:var(--fs-h2); line-height:1.35; letter-spacing:-0.025em; }
+.cs .cs-h3{ font-size:var(--fs-body); }
+.cs .cs-notice-title{ font-size:var(--fs-body); }
+.cs .cs-table th{ font-size:var(--fs-sm); }
+.cs .cs-fig figcaption{ font-size:var(--fs-cap); }
+.cs .cs-stat-n{ font-size:var(--fs-h1); }
+.cs .cs-stat-c{ font-size:var(--fs-cap); }
+.cs .cs-read-eyebrow{ font-size:var(--fs-cap); }
+.cs .cs-read-title{ font-size:var(--fs-body); }
+.cs .cs-read-response{ font-size:var(--fs-sm); }
+.cs .cs-more-head{ font-size:var(--fs-body); }
+.cs .cs-more.is-open .cs-more-head{ font-size:var(--fs-cap); }
+.cs .cs-comments-head h2{ font-size:var(--fs-body); }
+.cs .cs-comments-head p, .cs .cs-comments-empty, .cs .cs-c-error, .cs .cs-c-note{ font-size:var(--fs-sm); }
+.cs .cs-comment header, .cs .cs-reply-author strong, .cs .cs-c-tag{ font-size:var(--fs-cap); }
+.cs .cs-comment p{ font-size:var(--fs-sm); }
+.cs .cs-ph-num, .cs .cs-ph-name, .cs .cs-fig-zoom{ font-size:var(--fs-cap); }
+.cs .cs-theme-stop{ font-size:var(--fs-cap); }
+/* footer text in the same grey as the top menu, in every theme */
+html[data-cs-theme] .cs .cs-footerwrap footer{ color:var(--cs-muted) !important; }
 `;

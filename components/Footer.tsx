@@ -3,9 +3,7 @@
 import { useState } from "react";
 import { siteConfig } from "@/content/config";
 
-const ROBOTO = '"Roboto", "Helvetica Neue", Arial, sans-serif';
 const INTER = '"Inter", "Helvetica Neue", Arial, sans-serif';
-const fluid = (px: number, min: number) => `clamp(${min}px, ${((px / 1728) * 100).toFixed(3)}vw, ${px}px)`;
 
 const EMAIL = siteConfig.social.email;
 const LINKS = [
@@ -17,8 +15,8 @@ const LINKS = [
 ];
 
 /**
- * Footer: the copyright on the left and the social links on the right, all at
- * the same size. On hover a link fades to the accent colour and an underline
+ * Footer: the copyright on the left and the social links on the right, in
+ * Inter at 14px, the same size as the top menu. On hover a link fades to the accent colour and an underline
  * grows in from the left (no bold jump). The Email item copies the address
  * instead of opening a mail client and shows an on-theme "Copy"/"Copied"
  * tooltip. The hover styles live in globals.css (.ft-link).
@@ -43,15 +41,15 @@ export default function Footer() {
         style={{
           paddingLeft: "clamp(20px, 2.6vw, 45px)",
           paddingRight: "clamp(20px, 4.22vw, 73px)",
-          paddingTop: "clamp(18px, 1.3vw, 22px)",
-          paddingBottom: "clamp(24px, 2vw, 34px)",
-          fontFamily: ROBOTO,
+          paddingTop: "20px",
+          paddingBottom: "24px",
+          fontFamily: `var(--inter, ${INTER})`,
         }}
       >
-        <p style={{ fontSize: fluid(21, 14) }}>&copy; Shanica Roy 2026</p>
+        <p style={{ fontSize: "var(--fs-sm, 14px)", fontWeight: 500 }}>&copy; Shanica Roy 2026</p>
 
         <nav aria-label="Social">
-          <ul className="flex flex-wrap items-center" style={{ columnGap: "clamp(18px, 1.91vw, 33px)", rowGap: "10px", fontSize: fluid(21, 14) }}>
+          <ul className="flex flex-wrap items-center" style={{ columnGap: "24px", rowGap: "10px", fontSize: "var(--fs-sm, 14px)", fontWeight: 500 }}>
             {LINKS.map((link) =>
               "email" in link ? (
                 <li key="Email" className="relative">
@@ -91,7 +89,7 @@ function EmailTooltip({ copied }: { copied: boolean }) {
     <span className="pointer-events-none absolute bottom-[calc(100%+14px)] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap">
       <span
         className="relative inline-flex translate-y-1 scale-95 items-center gap-1.5 rounded-[10px] bg-[color:var(--cs-ink,#1a1a1d)] px-4 py-2.5 text-[14px] font-semibold text-[color:var(--cs-bg,#ffffff)] opacity-0 transition-all duration-200 ease-[cubic-bezier(.22,1,.36,1)] group-hover/email:translate-y-0 group-hover/email:scale-100 group-hover/email:opacity-100"
-        style={{ fontFamily: INTER }}
+        style={{ fontFamily: `var(--inter, ${INTER})` }}
         role="status"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>

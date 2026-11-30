@@ -21,7 +21,7 @@ import { CLIENTS, EXPERIENCE, LINKEDIN, RESUME, TESTIMONIALS } from "@/component
  * desktop and tablet, not shown on phones); the intro sits beside the
  * experience list. Selected work has two tabs, Corporate work and Personal
  * builds; Testimonials follow once real quotes are in. Approved in home page
- * preview v15 (Moonlight band on Dark, link labels on hover).
+ * preview v15 (Moonlight band on Dark); links show icon and label.
  */
 
 export default function Home() {
@@ -75,7 +75,7 @@ export default function Home() {
                     ))}
                   </ul>
                 </div>
-                <div className="h-links" data-links="hover">
+                <div className="h-links" data-links="labels">
                   <a className="h-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
                     <HugeiconsIcon icon={Linkedin01Icon} size={20} strokeWidth={1.5} aria-hidden />
                     <span className="h-lbl">LinkedIn</span>
