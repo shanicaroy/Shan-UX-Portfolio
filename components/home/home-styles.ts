@@ -22,6 +22,13 @@ export const homeCss = shanOrbCss + `
 /* layout: no left rail on the home page */
 .cs-home{ overflow-x:clip; }
 .cs-home .cs-page{ grid-template-columns:minmax(0,1fr); grid-template-areas:"bc" "main"; column-gap:0; }
+/* the approved distribution: a 1024px content column (as at a 1152px window); wider screens get wider side margins.
+   The colour band stays edge to edge, and the footer lines up with the column. */
+.cs-home .cs-page{ max-width:calc(1024px + 128px); }
+@media (min-width: 768px){
+  .cs-home .cs-footerwrap{ max-width:calc(1024px + 128px); }
+  .cs-home .cs-footerwrap footer > div{ padding-left:64px !important; padding-right:64px !important; }
+}
 .cs-home .cs-content{ max-width:none; padding-top:8px; }
 .h-hero{ display:grid; grid-template-columns:minmax(0,1fr) minmax(340px, 500px); column-gap:72px; align-items:end; }
 .h-intro .cs-h1, .h-intro .cs-subtitle{ max-width:620px; }
@@ -160,7 +167,10 @@ html[data-cs-theme="dark"] .tm-people-ind{ background:color-mix(in srgb, var(--c
 .tm-stage-e{ position:relative; display:grid; margin-top:28px; }
 .tm-say{ grid-area:1 / 1; display:flex; flex-direction:column; gap:22px; margin:0; transition:opacity 360ms, transform 520ms cubic-bezier(0.22, 1, 0.36, 1); }
 .tm-say[aria-hidden="true"]{ opacity:0; transform:translateY(8px); pointer-events:none; visibility:hidden; transition:opacity 200ms, transform 200ms, visibility 0s 200ms; }
+.tm-say[aria-hidden="true"]{ position:absolute; top:0; left:0; right:0; }   /* the area fits the quote on show, so short quotes leave no gap */
 .tm-say-foot{ display:flex; align-items:center; gap:14px; }
+.tm-q p + p{ margin-top:0.7em; }
+.cs .tm-av{ border-radius:50%; }   /* photos stay round (images are square elsewhere by rule) */
 
 /* phone: a floating bottom bar replaces the top links (the site's mobile decision); flat, no shadow */
 .h-tabbar{ display:none; position:fixed; left:50%; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:55; gap:2px; padding:8px; border-radius:var(--r-card); transform:translateX(-50%);

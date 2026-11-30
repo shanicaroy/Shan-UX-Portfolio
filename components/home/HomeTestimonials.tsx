@@ -26,7 +26,7 @@ function Avatar({ t, size }: { t: Testimonial; size: number }) {
 function Where({ t }: { t: Testimonial }) {
   const parts =
     t.theirs === t.mine
-      ? [{ k: t.theirs, label: `Worked together at ${COMPANY[t.mine]}` }]
+      ? [{ k: t.theirs, label: t.relation ?? `Worked together at ${COMPANY[t.mine]}` }]
       : [
           { k: t.theirs, label: `Client at ${COMPANY[t.theirs]}` },
           { k: t.mine, label: `I was at ${COMPANY[t.mine]}` },
@@ -122,7 +122,7 @@ export default function HomeTestimonials({ items }: { items: Testimonial[] }) {
               onKeyDown={(e) => onKey(e, i)}
             >
               <Avatar t={t} size={32} />
-              <span className="tm-name">{t.name}</span>
+              <span className="tm-name">{t.short ?? t.name}</span>
             </button>
           ))}
         </div>
@@ -138,7 +138,9 @@ export default function HomeTestimonials({ items }: { items: Testimonial[] }) {
             >
               <Where t={t} />
               <blockquote className="tm-q">
-                <p>{t.quote}</p>
+                {t.quote.split(/\n\s*\n/).map((para, k) => (
+                  <p key={k}>{para}</p>
+                ))}
               </blockquote>
               <figcaption className="tm-say-foot">
                 <div className="tm-person">
@@ -148,16 +150,18 @@ export default function HomeTestimonials({ items }: { items: Testimonial[] }) {
                     <span>{t.title}</span>
                   </span>
                 </div>
-                <a
-                  className="tm-in"
-                  href={t.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${t.name} on LinkedIn (opens in a new tab)`}
-                  tabIndex={cur === i ? 0 : -1}
-                >
-                  <HugeiconsIcon icon={Linkedin01Icon} size={17} strokeWidth={1.5} aria-hidden />
-                </a>
+                {t.linkedin ? (
+                  <a
+                    className="tm-in"
+                    href={t.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${t.name} on LinkedIn (opens in a new tab)`}
+                    tabIndex={cur === i ? 0 : -1}
+                  >
+                    <HugeiconsIcon icon={Linkedin01Icon} size={17} strokeWidth={1.5} aria-hidden />
+                  </a>
+                ) : null}
               </figcaption>
             </figure>
           ))}

@@ -65,13 +65,19 @@ export const EXPERIENCE: { logo: LogoKey; company: string; role: string; year: s
  */
 export type Testimonial = {
   name: string;
+  /** First name for the chip row, so every name fits on one line. */
+  short?: string;
   title: string;
+  /** Word for word. A blank line starts a new paragraph. */
   quote: string;
-  linkedin: string;
+  /** Their LinkedIn profile. Without one, no LinkedIn icon shows. */
+  linkedin?: string;
   /** Path under /public, e.g. "/testimonials/jane.webp". Without one, a plain person icon shows. */
   photo?: string;
   theirs: LogoKey;
   mine: LogoKey;
+  /** Overrides "Worked together at ..." when the relationship is more specific, e.g. a manager. */
+  relation?: string;
 };
 
 export const COMPANY: Record<LogoKey, string> = {
@@ -85,4 +91,83 @@ export const COMPANY: Record<LogoKey, string> = {
   vmware: "VMware",
 };
 
-export const TESTIMONIALS: Testimonial[] = [];
+// From Shanica's LinkedIn recommendations, in the order she chose. Obvious typos
+// fixed ("andalsop", "Shanika", "task as hand"); nothing else changed.
+export const TESTIMONIALS: Testimonial[] = [
+  {
+    name: "Ansh",
+    linkedin: "https://www.linkedin.com/in/21ansh/",
+    title: "Management Consultant, KPMG India",
+    photo: "/testimonials/ansh.webp",
+    theirs: "ey",
+    mine: "ey",
+    relation: "Managed me at Ernst & Young",
+    quote:
+      "Shanica worked under my supervision in EY as a part of my Product team. She's highly dedicated and skilled in her profession as a UX designer bringing to the table unique design proposition incorporated with best practices. She's a very good team player and always strives to achieve perfection in whatever she undertakes while mentoring others.\n\nShe's very entrepreneurial by nature and has a knack to independently create a community for UX designers and also guide them to pursue their dreams. It was great to know Shanica and I'm very happy to recommend her and know that she'll do her best in every endeavor she undertakes.",
+  },
+  {
+    name: "Tejas Sudhir Tapas",
+    linkedin: "https://www.linkedin.com/in/tejas-sudhir-tapas/",
+    short: "Tejas",
+    title: "Product, Bhanzu",
+    photo: "/testimonials/tejas.webp",
+    theirs: "bhanzu",
+    mine: "bhanzu",
+    quote:
+      "I had the privilege of working closely with Shanica Roy at Bhanzu, and I can't say enough good things about her as a UX designer. Shanica's talent is truly remarkable! She has this incredible knack for taking complex ideas and transforming them into designs that are not only user-friendly but also visually captivating. What sets Shanica apart is her unwavering attention to detail and her genuine collaborative spirit.\n\nIf you're seeking a skilled UX designer who brings both creativity and professionalism to the table, look no further than Shanica Roy. Trust me, she will be a valuable asset to any team she joins.",
+  },
+  {
+    name: "Narayanan Subramaniam",
+    linkedin: "https://www.linkedin.com/in/chalkmeout/",
+    short: "Narayanan",
+    title: "Co-founder, Unschool",
+    photo: "/testimonials/narayanan.webp",
+    theirs: "unschool",
+    mine: "unschool",
+    quote:
+      "It is my pleasure to provide a recommendation to Shanica whom I had the privilege of working with, as a Graphic Design Instructor at Unschool.\n\nShanica was an absolute pleasure to work with. She had a great attitude, was extremely knowledgeable in her field, and always had a ready smile. I was particularly impressed with the amount of dedication she showed to her work. She was always willing to go the extra mile to ensure that her students were learning the material and getting the best education possible.\n\nIn addition, she had a great ability to communicate her ideas in a way accessible to all students, no matter their level of experience. She could take complex ideas and break them down, making them easier to understand and apply. Her passion for graphic design was evident from the start, and she was able to share this enthusiasm with the students.\n\nOverall, I would highly recommend Shanica for any graphic design position. She has the necessary skill set, expertise, and experience to be a great asset to any team. Her dedication and enthusiasm for her work make her a great choice for any organization. I am confident she will be a great asset and will continue to excel in the field of graphic design.",
+  },
+  {
+    name: "Harshita Sarmah",
+    linkedin: "https://www.linkedin.com/in/harshita-sarmah-358988192/",
+    short: "Harshita",
+    title: "Consultant, Accenture S&C",
+    photo: "/testimonials/harshita.webp",
+    theirs: "unschool",
+    mine: "unschool",
+    quote:
+      "Shanica is an extremely talented individual. Filled with enthusiasm and extremely passionate about designing. It has been an absolute pleasure to be able to guide her in whichever little way I could.",
+  },
+  {
+    name: "Aftab Ansari",
+    linkedin: "https://www.linkedin.com/in/aftabthealchemist/",
+    short: "Aftab",
+    title: "Clinical Application Support Specialist",
+    photo: "/testimonials/aftab.webp",
+    theirs: "virtubox",
+    mine: "virtubox",
+    quote:
+      "Shanica and I have been associated together for quite some time in the same organization and I had the privilege of working with her on similar levels. Shanica has always been a steadfast member of the team and tries to give her head and heart to whatever work is assigned to her. Her achievements stand as a testament to all her hard work. She is a very determined professional who strives to seek the best out of her profession. I would always be elated to work with Shanica, and I wish her all the best for all her future endeavors.",
+  },
+  {
+    name: "Gayatri Pillai",
+    linkedin: "https://www.linkedin.com/in/gayatri-pillai1/",
+    short: "Gayatri",
+    title: "Sales & Partnerships, Plum",
+    photo: "/testimonials/gayatri.webp",
+    theirs: "unschool",
+    mine: "unschool",
+    quote:
+      "Shanica is extremely hard-working and puts her everything into the task at hand. It was a pleasure working with her. She's motivated and extremely compassionate. Any team would be lucky to have her!",
+  },
+  {
+    name: "Sai Priya",
+    linkedin: "https://www.linkedin.com/in/sai-priya-b89461206/",
+    title: "Talent Acquisition",
+    photo: "/testimonials/sai-priya.webp",
+    theirs: "bhanzu",
+    mine: "bhanzu",
+    quote:
+      "I worked with Shanica. I have personally seen her work it is really good and her designs are great. She is one of the greatest assets for the company. Her work is really inspiring.",
+  },
+];

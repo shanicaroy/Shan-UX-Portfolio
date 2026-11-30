@@ -7,12 +7,12 @@ import { Clock01Icon, Moon02Icon, RefreshIcon, Sun03Icon, SunCloud02Icon } from 
 /**
  * Light / Warm / Dark theme, on Dubai time.
  *
- * By default the page follows the time in Dubai: Light from 07:00 to 17:00,
- * Dark from 20:00 to 05:00, Warm in between. The bottom-right button (one
- * contrast icon; its filled half turns with the theme) opens a
- * panel titled "Dubai, UAE" with the live time and a three-stop dial. Picking a
- * stop holds that theme for the browser session; the reset button goes back to
- * Dubai time. The live clock in the top bar (DubaiClock) opens the same panel.
+ * Every page opens in the Light (white) theme. The bottom-right button (one
+ * contrast icon; its filled half turns with the theme) opens a panel titled
+ * "Dubai, UAE" with the live Dubai time and a three-stop dial (Light, Warm,
+ * Dark). Picking a stop holds that theme for the browser session; the reset
+ * button goes back to Light. The live clock in the top bar (DubaiClock) opens
+ * the same panel.
  *
  * The theme is written to html[data-cs-theme], which the stylesheet reads, and
  * the browser tab icon follows it (white with a black smile on Light and Warm,
@@ -25,11 +25,11 @@ const NAMES: Record<CsTheme, string> = { light: "Light theme", warm: "Warm theme
 const SHORT: Record<CsTheme, string> = { light: "Light", warm: "Warm", dark: "Dark" };
 const ICONS = { light: Sun03Icon, warm: SunCloud02Icon, dark: Moon02Icon } as const;
 const KEY = "cs-theme";
+/** Every page opens in the white theme until the visitor picks another. */
+const DEFAULT_THEME: CsTheme = "light";
 const EV_TOGGLE = "cs-dial-toggle";
 const EV_STATE = "cs-dial-state";
 const EV_THEME = "cs-theme-change";
-
-export const themeForHour = (h: number): CsTheme => (h >= 7 && h < 17 ? "light" : h >= 20 || h < 5 ? "dark" : "warm");
 
 export function dubaiNow() {
   const parts = new Intl.DateTimeFormat("en-GB", {
@@ -44,7 +44,7 @@ export function dubaiNow() {
 }
 
 /** Runs before the page paints, so the first frame is already in the right theme. */
-const themeScript = `(function(){try{var t=null;try{t=sessionStorage.getItem("${KEY}")}catch(e){}if(t!=="light"&&t!=="warm"&&t!=="dark"){var h=+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dubai",hour:"numeric",hourCycle:"h23"}).format(new Date());t=(h>=7&&h<17)?"light":((h>=20||h<5)?"dark":"warm")}document.documentElement.setAttribute("data-cs-theme",t);var ls=document.querySelectorAll('link[rel~="icon"][type="image/svg+xml"]');for(var i=0;i<ls.length;i++)ls[i].href=t==="dark"?"/icon-dark.svg":"/icon.svg"}catch(e){}})();`;
+const themeScript = `(function(){try{var t=null;try{t=sessionStorage.getItem("${KEY}")}catch(e){}if(t!=="light"&&t!=="warm"&&t!=="dark"){t="light"}document.documentElement.setAttribute("data-cs-theme",t);var ls=document.querySelectorAll('link[rel~="icon"][type="image/svg+xml"]');for(var i=0;i<ls.length;i++)ls[i].href=t==="dark"?"/icon-dark.svg":"/icon.svg"}catch(e){}})();`;
 
 export function CaseThemeScript() {
   return <script dangerouslySetInnerHTML={{ __html: themeScript }} />;
@@ -161,7 +161,6 @@ const STOPS: { t: CsTheme; left: string; top: string }[] = [
 
 export function ThemeDial() {
   const [theme, setTheme] = useState<CsTheme | null>(null);
-  const [manual, setManual] = useState(false);
   const [open, setOpen] = useState(false);
   const [angle, setAngle] = useState(Math.PI);
   const clock = useDubaiClock();
@@ -193,7 +192,7 @@ export function ThemeDial() {
     anim.current = requestAnimationFrame(step);
   }, []);
 
-  // Start: a theme picked earlier in this session, otherwise Dubai time.
+  // Start: a theme picked earlier in this session, otherwise Light.
   useEffect(() => {
     reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let saved: CsTheme | null = null;
@@ -203,21 +202,11 @@ export function ThemeDial() {
     } catch {
       /* storage unavailable: follow Dubai time */
     }
-    const t = saved ?? themeForHour(dubaiNow().hour);
+    const t = saved ?? DEFAULT_THEME;
     setTheme(t);
-    setManual(Boolean(saved));
     placeAt(ANGLE[THEMES.indexOf(t)]);
   }, []);
 
-  // Follow Dubai time until the visitor picks a theme.
-  useEffect(() => {
-    if (manual || !theme || !clock) return;
-    const t = themeForHour(clock.hour);
-    if (t !== theme) {
-      setTheme(t);
-      glide(ANGLE[THEMES.indexOf(t)]);
-    }
-  }, [clock, manual, theme, glide]);
 
   // Apply the theme and the tab icon; tell the clock and the phone bar.
   useEffect(() => {
@@ -268,7 +257,6 @@ export function ThemeDial() {
 
   const choose = useCallback((t: CsTheme) => {
     setTheme(t);
-    setManual(true);
     try {
       sessionStorage.setItem(KEY, t);
     } catch {
@@ -282,10 +270,8 @@ export function ThemeDial() {
     } catch {
       /* nothing saved */
     }
-    setManual(false);
-    const t = themeForHour(dubaiNow().hour);
-    setTheme(t);
-    glide(ANGLE[THEMES.indexOf(t)]);
+    setTheme(DEFAULT_THEME);
+    glide(ANGLE[THEMES.indexOf(DEFAULT_THEME)]);
   };
 
   const pointerAngle = (e: PointerEvent<HTMLDivElement>) => {
@@ -352,7 +338,7 @@ export function ThemeDial() {
       >
         <div className="cs-theme-head">
           <p className="cs-theme-title">Dubai, UAE</p>
-          <button type="button" className="cs-theme-reset" onClick={reset} aria-label="Match the time in Dubai">
+          <button type="button" className="cs-theme-reset" onClick={reset} aria-label="Back to the Light theme">
             <HugeiconsIcon icon={RefreshIcon} size={19} strokeWidth={1.5} aria-hidden />
           </button>
         </div>
