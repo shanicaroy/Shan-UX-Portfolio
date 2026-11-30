@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { siteConfig } from "@/content/config";
 import Reveal from "@/components/Reveal";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Briefcase01Icon, Location01Icon, UserIcon } from "@hugeicons/core-free-icons";
 
 export const metadata: Metadata = {
   title: "About",
@@ -23,6 +25,13 @@ const BODY = [
   "I am a lead product designer based in Dubai. I started my career in visual design, moved into UI/UX, and now I find myself exploring what it means to design experiences where AI agents act on our behalf. Through these shifts, “product designer” has felt like the most natural description of what I do.",
   "Much of my experience has been in large enterprise environments, including work at EY on cloud platforms for VMware, logistics tools for Dell, and support experiences for Oracle. Working in these firms taught me to consider business priorities, technical constraints, and human needs together, and to make thoughtful decisions when they compete.",
   "My interest in psychology and neuroscience keeps me curious about how people understand information, make decisions, and develop trust. As the work changes, I keep revisiting my assumptions, sharpening my craft, and building things that challenge what I know.",
+];
+
+// Role, place and years, moved here from the home page intro.
+const TAGS = [
+  { label: "Role", icon: UserIcon, value: "UX Design Lead" },
+  { label: "Based in", icon: Location01Icon, value: "Dubai, UAE" },
+  { label: "Experience", icon: Briefcase01Icon, value: "8 years in UX" },
 ];
 
 const FACTS = [
@@ -102,9 +111,26 @@ export default function AboutPage() {
         <Reveal
           as="h1"
           className="font-normal text-[#42444d]"
-          style={{ fontFamily: SERIF, fontSize: fluid(70, 38), lineHeight: 0.94, letterSpacing: "-0.04em", marginBottom: fluid(34, 22) }}
+          style={{ fontFamily: SERIF, fontSize: fluid(70, 38), lineHeight: 0.94, letterSpacing: "-0.04em", marginBottom: fluid(22, 16) }}
         >
           About
+        </Reveal>
+
+        <Reveal delay={60}>
+          <dl
+            className="flex flex-wrap items-center text-[#6e707b]"
+            style={{ fontFamily: ROBOTO, columnGap: fluid(36, 20), rowGap: 8, marginBottom: fluid(40, 26) }}
+          >
+            {TAGS.map((t) => (
+              <div key={t.label} className="flex items-center" style={{ gap: fluid(10, 7) }} title={t.label}>
+                <dt>
+                  <span className="sr-only">{t.label}</span>
+                  <HugeiconsIcon icon={t.icon} size={20} strokeWidth={1.5} aria-hidden style={{ width: fluid(22, 16), height: fluid(22, 16) }} />
+                </dt>
+                <dd style={{ fontSize: fluid(22, 14), letterSpacing: "-0.02em" }}>{t.value}</dd>
+              </div>
+            ))}
+          </dl>
         </Reveal>
 
         <div className="grid grid-cols-1 gap-y-10 lg:grid-cols-[834fr_682fr] lg:gap-y-0">

@@ -1,50 +1,21 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import Footer from "@/components/Footer";
-import CaseRail from "@/components/case/CaseRail";
-import { CaseBack, CaseIntro } from "@/components/case/CaseHeader";
-import { CaseThemeScript, ThemeDial, caseThemeCss } from "@/components/case/CaseTheme";
-import { caseStudyCss } from "@/content/case-study-styles";
+import RichCaseStudy, { type DepthConfig, type Section } from "@/components/case/RichCaseStudy";
+import { CLM_DIAGRAMS } from "@/content/clm-diagrams";
 
 /**
- * Bhanzu CLM case study.
- *
- * Built on the shared case-study template: the shared stylesheet
- * (`caseStudyCss`, which also holds the tables, lists, figures, placeholders,
- * paired and half-width media), the shared header (`CaseBack`, `CaseIntro`),
- * `CaseRail`, and the day/night theme (`CaseThemeScript`, `ThemeDial`). Only
- * the content and its layout blocks live here. Copy is transcribed verbatim
- * from the source file.
+ * Bhanzu CLM case study: the content and its reading levels. The page itself
+ * is the shared case-study template (RichCaseStudy). Copy is transcribed
+ * verbatim from the source file.
  */
-
-// ---------------------------------------------------------------------------
-// Content model
-// ---------------------------------------------------------------------------
-
-type TableData = { head?: string[]; rows: string[][] };
-// A figure is a real image (src = display webp, full = full-res original for the
-// lightbox) or a pending slot (no src; pendingName names the awaited file).
-type Figure = { src?: string; full?: string; alt: string; caption?: string; pendingName?: string };
-type Block =
-  | { t: "p"; text: string }
-  | { t: "h3"; text: string }
-  | { t: "ul"; items: string[] }
-  | { t: "ol"; items: string[] }
-  | ({ t: "table" } & TableData)
-  | ({ t: "figure" } & Figure)
-  | { t: "figpair"; items: [Figure, Figure] }
-  | { t: "figtext"; fig: Figure; text: string }
-  | { t: "ph"; n: number; name: string; desc: string };
-type Section = { id: string; label: string; heading: string; blocks: Block[] };
 
 // Overview area (above the sections): the cover, then the original horizontal
 // meta row filled from the file's "Project details" line.
 const META: { label: string; value: string; scope?: boolean }[] = [
   { label: "Role", value: "Design Lead" },
-  { label: "Timeline", value: "Mar - Dec 2022" },
+  { label: "Timeline", value: "2022" },
   { label: "Product", value: "Web, internal tool" },
-  { label: "Scope", value: "IVR-based routing, CLM ticket workspace, root and child tickets, status flows, batch and session tools, role-based dashboards, access states", scope: true },
+  { label: "Scope", value: "Routing, tickets, dashboards", scope: true },
   { label: "Team", value: "3 designers, 20 to 25 engineers, 2 product managers", scope: true },
 ];
 
@@ -630,229 +601,47 @@ const SECTIONS: Section[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Rendering
+// Reading depth (approved in the preview): the lowest level, 1 Skim to
+// 4 Everything, at which each part of the page appears.
 // ---------------------------------------------------------------------------
 
-// Render any [square-bracketed] note inline as a visible mark (none remain in
-// the current copy, kept as a safeguard). Copy is otherwise verbatim.
-function renderInline(text: string) {
-  const parts = text.split(/(\[[^\]]*\])/g);
-  return parts.map((p, i) =>
-    /^\[[^\]]*\]$/.test(p) ? (
-      <mark key={i} className="cs-todo-in" title="TODO: note to fill in">
-        {p}
-      </mark>
-    ) : (
-      <span key={i}>{p}</span>
-    )
-  );
-}
+const SUB_LEVELS: Record<string, Record<string, number>> = {
+  overview: { "My contribution": 1 },
+  context: { "Problems with the existing setup": 1 },
+  research: { "Calls with the operations executives": 3, "Communication channels": 4, "Session with the operations team lead": 3, "Market scan": 4, "From Zendesk to CLM": 4 },
+  "the-problem": { "The routing problem": 3, "The design problem": 3, "Problem statement": 1 },
+  "navigating-ambiguity": { "How a call reaches the right person": 2, "When a CLM needs another team": 2 },
+  "how-i-led-the-project": { "How the work was split": 2, "Operations in the sprints": 3, "Aligning product and engineering": 3 },
+  "core-flows": { "Entry points": 3, "Ticket lifecycle": 3 },
+  "explorations-and-design-decisions": { "1.": 2, "2.": 2, "3.": 3, "4.": 3, "5.": 3, "6.": 2, "7.": 2, "8.": 4 },
+  "final-design": { "The CLM dashboard": 2, "The ticket details page": 2, "Status flows and ticket history": 3, "Batches and sessions inside the ticket": 3, "Role-based dashboards": 3 },
+  outcome: { "What success looked like": 2 },
+};
+// Whole sections shown from this level (the rest from Skim).
+const SECTION_MIN: Record<string, number> = { research: 2, "navigating-ambiguity": 2, "how-i-led-the-project": 2, constraints: 3, "system-view": 2, "core-flows": 2, "explorations-and-design-decisions": 2, "information-architecture": 3, "testing-with-operations": 3 };
+// Tables before any subsection, shown from this level.
+const INTRO_TABLE: Record<string, number> = { "navigating-ambiguity": 3, constraints: 2, outcome: 1, "testing-with-operations": 3 };
+// "Learn more" cards: a subsection (by heading) folded into a card that expands in place.
+const MORE = [
+  { section: "research", h3: "Market scan", title: "Learn more: how three support platforms compare", keepHeading: false },
+  { section: "research", h3: "From Zendesk to CLM", title: "Learn more: every Zendesk workflow, mapped to CLM", keepHeading: false },
+  { section: "explorations-and-design-decisions", h3: "8.", title: "Learn more: an idea moved to version 2", keepHeading: true },
+];
 
-function Table({ head, rows }: TableData) {
-  return (
-    <div className="cs-tablewrap">
-      <table className="cs-table">
-        {head ? (
-          <thead>
-            <tr>
-              {head.map((h, i) => (
-                <th key={i}>{renderInline(h)}</th>
-              ))}
-            </tr>
-          </thead>
-        ) : null}
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i}>
-              {r.map((c, j) => (
-                <td key={j}>{renderInline(c)}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
 
-function Placeholder({ n, name, desc }: { n: number; name: string; desc: string }) {
-  const num = String(n).padStart(2, "0");
-  return (
-    <figure className="cs-ph" data-img={name} aria-label={`Image placeholder ${num}: ${desc}`}>
-      <div className="cs-ph-num">Image {num}</div>
-      <div className="cs-ph-desc">{desc}</div>
-      <div className="cs-ph-name">{name}</div>
-    </figure>
-  );
-}
+const DEPTH: DepthConfig = { subLevels: SUB_LEVELS, sectionMin: SECTION_MIN, introTable: INTRO_TABLE, more: MORE };
 
 export default function ClmCaseStudy() {
-  const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
-  const railSections = SECTIONS.map((s) => ({ id: s.id, label: s.label }));
-
-  const close = useCallback(() => setLightbox(null), []);
-  useEffect(() => {
-    if (!lightbox) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-    };
-    document.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [lightbox, close]);
-
-  // A figure: a real image (clickable, opens the full-res original in the
-  // lightbox) or a pending slot. A div (not a <button>) so it never sizes to the
-  // image's intrinsic width. Below-hero images lazy-load. No radius, no shadow.
-  const renderFigure = (fig: Figure, key: string | number) => {
-    if (!fig.src) {
-      return (
-        <figure key={key} className="cs-fig cs-fig-pending" aria-label={`Screen pending: ${fig.alt}`}>
-          <div className="cs-fig-pending-box">
-            <div className="cs-fig-pending-tag">Screen pending</div>
-            <div className="cs-fig-pending-name">{fig.pendingName}</div>
-          </div>
-          {fig.caption ? <figcaption>{fig.caption}</figcaption> : null}
-        </figure>
-      );
-    }
-    const full = fig.full ?? fig.src;
-    const open = () => setLightbox({ src: full, alt: fig.alt });
-    return (
-      <figure key={key} className="cs-fig">
-        <div
-          className="cs-fig-btn"
-          role="button"
-          tabIndex={0}
-          onClick={open}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              open();
-            }
-          }}
-          aria-label={`Open full size: ${fig.alt}`}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={fig.src} alt={fig.alt} loading="lazy" decoding="async" />
-          <span className="cs-fig-zoom" aria-hidden>
-            Click to enlarge
-          </span>
-        </div>
-        <figcaption>{fig.caption ?? fig.alt}</figcaption>
-      </figure>
-    );
-  };
-
-  const renderBlock = (b: Block, key: number) => {
-    switch (b.t) {
-      case "p":
-        return (
-          <div key={key} className="cs-body">
-            <p>{renderInline(b.text)}</p>
-          </div>
-        );
-      case "h3":
-        return (
-          <h3 key={key} className="cs-h3">
-            {b.text}
-          </h3>
-        );
-      case "ul":
-        return (
-          <ul key={key} className="cs-ul">
-            {b.items.map((it, i) => (
-              <li key={i}>{renderInline(it)}</li>
-            ))}
-          </ul>
-        );
-      case "ol":
-        return (
-          <ol key={key} className="cs-ol">
-            {b.items.map((it, i) => (
-              <li key={i}>{renderInline(it)}</li>
-            ))}
-          </ol>
-        );
-      case "table":
-        return <Table key={key} head={b.head} rows={b.rows} />;
-      case "ph":
-        return <Placeholder key={key} n={b.n} name={b.name} desc={b.desc} />;
-      case "figure":
-        return renderFigure(b, key);
-      case "figpair":
-        return (
-          <div key={key} className="cs-pair">
-            {renderFigure(b.items[0], 0)}
-            {renderFigure(b.items[1], 1)}
-          </div>
-        );
-      case "figtext":
-        return (
-          <div key={key} className="cs-halftext">
-            {renderFigure(b.fig, "fig")}
-            <div className="cs-halftext-body">
-              <p>{renderInline(b.text)}</p>
-            </div>
-          </div>
-        );
-      default:
-        return null;
-    }
-  };
-
   return (
-    <>
-      <style dangerouslySetInnerHTML={{ __html: caseStudyCss }} />
-      <style dangerouslySetInnerHTML={{ __html: caseThemeCss }} />
-      <CaseThemeScript />
-      <main className="cs" id="main">
-        <div className="cs-page">
-          <CaseBack />
-
-          <CaseRail sections={railSections} />
-
-          <div className="cs-content">
-            <CaseIntro
-              logo={{ src: "/hero/bhanzu-v2.svg", alt: "Bhanzu Customer Lifecycle Management Tool" }}
-              title="Bhanzu Customer Lifecycle Management Tool"
-              subtitle="An enterprise internal platform for support ticketing, IVR routing and SLA tracking"
-              meta={META}
-            />
-
-            {/* Cover, then (on NDA pages) the confidentiality notice */}
-            <video className="cs-hero" src="/projects/clm.mp4" autoPlay muted loop playsInline aria-hidden />
-
-            <div className="cs-sections">
-              {SECTIONS.map((s) => (
-                <section key={s.id} id={s.id} className="cs-section">
-                  <h2 className="cs-h2">{s.heading}</h2>
-                  {s.blocks.map((b, i) => renderBlock(b, i))}
-                </section>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="cs-footerwrap">
-          <Footer />
-        </div>
-        <ThemeDial />
-      </main>
-
-      {lightbox ? (
-        <div className="cs-lightbox" role="dialog" aria-modal="true" aria-label={lightbox.alt} onClick={close}>
-          <button type="button" className="cs-lightbox-close" onClick={close} aria-label="Close">
-            &times;
-          </button>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={lightbox.src} alt={lightbox.alt} onClick={(e) => e.stopPropagation()} />
-        </div>
-      ) : null}
-    </>
+    <RichCaseStudy
+      logo={{ src: "/hero/bhanzu-v2.svg", alt: "Bhanzu Customer Lifecycle Management Tool" }}
+      title="Bhanzu Customer Lifecycle Management Tool"
+      subtitle="An enterprise internal platform for support ticketing, IVR routing and SLA tracking"
+      hero={{ src: "/projects/clm.mp4", kind: "video" }}
+      meta={META}
+      sections={SECTIONS}
+      diagrams={CLM_DIAGRAMS}
+      depth={DEPTH}
+    />
   );
 }

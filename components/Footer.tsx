@@ -17,12 +17,11 @@ const LINKS = [
 ];
 
 /**
- * Footer, matching the Figma: a full-bleed line, then the copyright on the left
- * and the social links on the right (small edge padding, not the content
- * gutter). Links turn bold and accent-purple on hover — no underline — with a
- * reserved-width trick so the bold weight never shifts the row. The Email item
- * copies the address instead of opening a mail client and shows an on-theme
- * "Copy"/"Copied" tooltip.
+ * Footer: the copyright on the left and the social links on the right, all at
+ * the same size. On hover a link fades to the accent colour and an underline
+ * grows in from the left (no bold jump). The Email item copies the address
+ * instead of opening a mail client and shows an on-theme "Copy"/"Copied"
+ * tooltip. The hover styles live in globals.css (.ft-link).
  */
 export default function Footer() {
   const [copied, setCopied] = useState(false);
@@ -52,21 +51,17 @@ export default function Footer() {
         <p style={{ fontSize: fluid(21, 14) }}>&copy; Shanica Roy 2026</p>
 
         <nav aria-label="Social">
-          <ul className="flex flex-wrap items-center" style={{ columnGap: "clamp(18px, 1.91vw, 33px)", rowGap: "10px", fontSize: fluid(21, 15) }}>
+          <ul className="flex flex-wrap items-center" style={{ columnGap: "clamp(18px, 1.91vw, 33px)", rowGap: "10px", fontSize: fluid(21, 14) }}>
             {LINKS.map((link) =>
               "email" in link ? (
                 <li key="Email" className="relative">
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="group/email relative inline-grid text-left transition-colors duration-200"
+                    className="ft-link group/email relative inline-grid text-left"
                     aria-label={`Copy email address ${EMAIL}`}
                   >
-                    {/* reserved-width bold copy keeps the row from shifting on hover */}
-                    <span aria-hidden className="invisible col-start-1 row-start-1 font-bold">Email</span>
-                    <span className="col-start-1 row-start-1 transition-[font-weight,color] duration-200 group-hover/email:font-bold group-hover/email:text-accent">
-                      Email
-                    </span>
+                    <span className="col-start-1 row-start-1">Email</span>
                     <EmailTooltip copied={copied} />
                   </button>
                 </li>
@@ -76,12 +71,9 @@ export default function Footer() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/link relative inline-grid transition-colors duration-200"
+                    className="ft-link relative inline-grid"
                   >
-                    <span aria-hidden className="invisible col-start-1 row-start-1 font-bold">{link.label}</span>
-                    <span className="col-start-1 row-start-1 transition-[font-weight,color] duration-200 group-hover/link:font-bold group-hover/link:text-accent">
-                      {link.label}
-                    </span>
+                    <span className="col-start-1 row-start-1">{link.label}</span>
                   </a>
                 </li>
               )
@@ -98,7 +90,7 @@ function EmailTooltip({ copied }: { copied: boolean }) {
   return (
     <span className="pointer-events-none absolute bottom-[calc(100%+14px)] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap">
       <span
-        className="relative inline-flex translate-y-1 scale-95 items-center gap-1.5 rounded-[10px] bg-accent px-4 py-2.5 text-[14px] font-semibold text-white opacity-0 shadow-[0_12px_32px_rgba(122,90,178,0.34)] transition-all duration-200 ease-[cubic-bezier(.22,1,.36,1)] group-hover/email:translate-y-0 group-hover/email:scale-100 group-hover/email:opacity-100"
+        className="relative inline-flex translate-y-1 scale-95 items-center gap-1.5 rounded-[10px] bg-[color:var(--cs-ink,#1a1a1d)] px-4 py-2.5 text-[14px] font-semibold text-[color:var(--cs-bg,#ffffff)] opacity-0 transition-all duration-200 ease-[cubic-bezier(.22,1,.36,1)] group-hover/email:translate-y-0 group-hover/email:scale-100 group-hover/email:opacity-100"
         style={{ fontFamily: INTER }}
         role="status"
       >
@@ -114,7 +106,7 @@ function EmailTooltip({ copied }: { copied: boolean }) {
         </svg>
         {copied ? "Copied" : "Copy"}
       </span>
-      <span className="absolute -bottom-[6px] left-1/2 h-[13px] w-[13px] -translate-x-1/2 rotate-45 rounded-[3px] bg-accent opacity-0 transition-opacity duration-200 group-hover/email:opacity-100" />
+      <span className="absolute -bottom-[6px] left-1/2 h-[13px] w-[13px] -translate-x-1/2 rotate-45 rounded-[3px] bg-[color:var(--cs-ink,#1a1a1d)] opacity-0 transition-opacity duration-200 group-hover/email:opacity-100" />
     </span>
   );
 }

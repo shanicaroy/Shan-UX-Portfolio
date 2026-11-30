@@ -9,7 +9,8 @@ import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export type RailSection = { id: string; label: string };
+/** `hidden` hides a section that sits below the chosen reading depth. */
+export type RailSection = { id: string; label: string; hidden?: boolean };
 
 /**
  * Sticky section nav with scroll-spy. The active section is the one whose
@@ -43,11 +44,11 @@ export default function CaseRail({ sections }: { sections: readonly RailSection[
     let cur = sections[0]?.id ?? "";
     for (const s of sections) {
       const el = document.getElementById(s.id);
-      if (!el) continue;
+      if (!el || el.hidden || s.hidden) continue;
       if (el.getBoundingClientRect().top - L <= 1) cur = s.id;
     }
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-      cur = sections[sections.length - 1]?.id ?? cur;
+      cur = [...sections].reverse().find((s) => !s.hidden)?.id ?? cur;
     }
     setActive(cur);
   }, [sections, anchorLine]);
@@ -139,7 +140,7 @@ export default function CaseRail({ sections }: { sections: readonly RailSection[
     <nav ref={navRef} className={`cs-rail${single ? " single" : ""}`} aria-label="Case study sections">
       <ul>
         {sections.map((s) => (
-          <li key={s.id}>
+          <li key={s.id} hidden={s.hidden}>
             <a
               href={`#${s.id}`}
               data-id={s.id}

@@ -35,7 +35,7 @@ export default function EyCaseStudy() {
   return (
     <CaseStudy
       breadcrumb="EY"
-      logo={{ src: "/hero/ey-v2.svg", w: 40, h: 40 }}
+      logo={{ src: "/logos/ey.png", dark: "/logos/ey-dark.png", w: 40, h: 40 }}
       title="Data Product Marketplace Revamp"
       hero={{ src: "/projects/ey-data-product-factory.mp4", kind: "video" }}
       notice={NOTICE}

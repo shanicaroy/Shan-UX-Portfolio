@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import CaseRail from "@/components/case/CaseRail";
 import { CaseBack, CaseIntro } from "@/components/case/CaseHeader";
 import { CaseThemeScript, ThemeDial, caseThemeCss } from "@/components/case/CaseTheme";
+import CaseComments from "@/components/case/CaseComments";
 import { caseStudyCss } from "@/content/case-study-styles";
 
 /**
@@ -399,7 +400,7 @@ export default function VirtuboxCaseStudy() {
 
           <div className="cs-content">
             <CaseIntro
-              logo={{ src: "/hero/virtubox-v2.svg", alt: "VirtuBox" }}
+              logo={{ src: "/logos/virtubox.png", alt: "VirtuBox", w: 42, h: 40 }}
               title="VirtuBox Kiosk Design"
               meta={META}
             />
@@ -415,6 +416,7 @@ export default function VirtuboxCaseStudy() {
                 </section>
               ))}
             </div>
+            <CaseComments />
           </div>
         </div>
 

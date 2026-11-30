@@ -38,8 +38,8 @@ export default function UnlockForm({ slug, title }: { slug: string; title: strin
   return (
     <section className="mx-auto w-full max-w-[560px] px-6 pb-28 pt-20 md:pt-28">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden>
-        <rect x="4.5" y="10.5" width="15" height="10" rx="1.6" stroke="#7a5ab2" strokeWidth="1.7" />
-        <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke="#7a5ab2" strokeWidth="1.7" strokeLinecap="round" />
+        <rect x="4.5" y="10.5" width="15" height="10" rx="1.6" stroke="#1a1a1d" strokeWidth="1.7" />
+        <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke="#1a1a1d" strokeWidth="1.7" strokeLinecap="round" />
       </svg>
       <p className="mt-5 font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-accent">
         Password protected

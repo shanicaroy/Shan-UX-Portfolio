@@ -2,6 +2,7 @@ import Footer from "@/components/Footer";
 import CaseRail from "@/components/case/CaseRail";
 import { CaseBack, CaseIntro } from "@/components/case/CaseHeader";
 import { CaseThemeScript, ThemeDial, caseThemeCss } from "@/components/case/CaseTheme";
+import CaseComments from "@/components/case/CaseComments";
 import { caseStudyCss } from "@/content/case-study-styles";
 
 /**
@@ -21,7 +22,7 @@ export type CaseStat = { n: string; c: string };
 
 export type CaseStudyProps = {
   breadcrumb: string;
-  logo?: { src: string; w: number; h: number };
+  logo?: { src: string; w: number; h: number; dark?: string };
   title: string;
   subtitle?: string;
   hero: { src: string; kind: "img" | "video" };
@@ -63,7 +64,7 @@ export default function CaseStudy({ breadcrumb, logo, title, subtitle, hero, not
 
           <div className="cs-content">
               <CaseIntro
-                logo={logo ? { src: logo.src, alt: breadcrumb, w: logo.w, h: logo.h } : undefined}
+                logo={logo ? { src: logo.src, alt: breadcrumb, w: logo.w, h: logo.h, dark: logo.dark } : undefined}
                 title={title}
                 subtitle={subtitle}
                 meta={meta}
@@ -127,6 +128,7 @@ export default function CaseStudy({ breadcrumb, logo, title, subtitle, hero, not
                   </div>
                 ) : null}
               </div>
+              <CaseComments />
             </div>
           </div>
         <div className="cs-footerwrap">

@@ -43,7 +43,7 @@ export default function CaseSideNav({ sections }: { sections: readonly CaseSecti
         {sections.map((s) => {
           const isActive = s.id === active;
           return (
-            <li key={s.id} className="lg:border-l-2 lg:border-transparent lg:pl-4 lg:-ml-[2px]" style={isActive ? { borderColor: "#7a5ab2" } : undefined}>
+            <li key={s.id} className="lg:border-l-2 lg:border-transparent lg:pl-4 lg:-ml-[2px]" style={isActive ? { borderColor: "#1a1a1d" } : undefined}>
               <a
                 href={`#${s.id}`}
                 aria-current={isActive ? "true" : undefined}

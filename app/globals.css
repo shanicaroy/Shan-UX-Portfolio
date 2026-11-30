@@ -18,17 +18,17 @@
   --font-serif: "Times New Roman", Times, Georgia, serif;
 
   /* Color tokens — see DESIGN-TOKENS.md. Components never hard-code hex.
-     Palette set by Shanica: #7A5AB2 accent, #1A1A1D ink (a soft off-black,
+     Palette set by Shanica: black and grey only (no purple). The accent is
+     the ink colour, #1A1A1D ink (a soft off-black,
      never a harsh pure black), #FFFFFF ground,
-     #797979 grey. Greys stay neutral (no warm cast). The dark sections and
-     the accent band both resolve into this palette; --c-lime carries a
-     lighter tint of the accent so small text stays readable on black. */
+     #797979 grey. Greys stay neutral (no warm cast). --c-lime is a light
+     grey so small text stays readable on black. */
   --c-ground: #ffffff;
   --c-ink: #1a1a1d;
   --c-charcoal: #1a1a1d;
   --c-navy: #1a1a1d;
-  --c-lime: #a78bda;
-  --c-blue: #7a5ab2;
+  --c-lime: #d4d4d4;
+  --c-blue: #1a1a1d;
   --c-muted: #797979;
   --c-muted-dark: #a3a3a3;
   --c-rule: #e5e5e5;
@@ -128,3 +128,12 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Footer links: the same size as the copyright line; on hover the colour fades
+   to the accent and an underline grows in from the left (no bold jump). */
+/* footer links: grey, darker on hover, like the top navigation; no underline, no colour */
+.ft-link{ position:relative; padding:4px 8px; margin:-4px -8px; border-radius:8px; transition:color 160ms ease, background-color 160ms ease; }
+.ft-link:hover, .ft-link:focus-visible{ color:#1a1a1d; background:rgba(26,26,29,0.05); }
+.cs .ft-link:hover, .cs .ft-link:focus-visible{ color:var(--cs-ink); background:color-mix(in srgb, var(--cs-ink) 5%, transparent); }
+.ft-link:focus-visible{ outline:2px solid currentColor; outline-offset:2px; }
+@media (prefers-reduced-motion: reduce){ .ft-link{ transition:none; } }

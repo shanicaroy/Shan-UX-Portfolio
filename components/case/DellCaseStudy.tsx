@@ -2,6 +2,7 @@ import Footer from "@/components/Footer";
 import CaseRail from "@/components/case/CaseRail";
 import { CaseBack, CaseIntro } from "@/components/case/CaseHeader";
 import { CaseThemeScript, ThemeDial, caseThemeCss } from "@/components/case/CaseTheme";
+import CaseComments from "@/components/case/CaseComments";
 import { caseStudyCss } from "@/content/case-study-styles";
 
 /**
@@ -208,6 +209,7 @@ export default function DellCaseStudy() {
                 </section>
               ))}
             </div>
+            <CaseComments />
           </div>
         </div>
 

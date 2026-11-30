@@ -105,10 +105,10 @@ const bnavCss = `
   font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
   transition: max-width .32s cubic-bezier(.22,1,.36,1), opacity .22s ease, margin .32s ease;
 }
-.bnav-tab[aria-current="page"]{ background: var(--c-blue, #7a5ab2); color: #fff; padding: 0 16px; }
+.bnav-tab[aria-current="page"]{ background: var(--c-blue, #1a1a1d); color: #fff; padding: 0 16px; }
 .bnav-tab[aria-current="page"] .bnav-ico{ margin: 0; }
 .bnav-tab[aria-current="page"] .bnav-lbl{ max-width: 120px; opacity: 1; margin-left: 8px; }
-.bnav-tab:focus-visible{ outline: 2px solid var(--c-blue, #7a5ab2); outline-offset: 2px; }
+.bnav-tab:focus-visible{ outline: 2px solid var(--c-blue, #1a1a1d); outline-offset: 2px; }
 @media (min-width: 768px){ .bnav-dock{ display: none; } }
 @media (prefers-reduced-motion: reduce){
   .bnav-dock, .bnav-tab, .bnav-lbl{ transition: none !important; }

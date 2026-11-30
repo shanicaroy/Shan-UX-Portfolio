@@ -18,7 +18,7 @@ export const vmwareCaseStyles = `
     --sub:#797979;
     --line:#E5E5E5;
     --line2:#CFCFCF;
-    --accent:#7A5AB2;
+    --accent:#1A1A1D;
     --accent-soft:#F1ECF9;
     --warn-bg:#F5F5F5;
     --warn-line:#CFCFCF;
@@ -133,7 +133,7 @@ export const vmwareCaseStyles = `
   .vmw .nest .d1{margin-top:-12px;opacity:.45}
   .vmw .nest .d2{margin-left:22px;background:#F2F2F2}
   .vmw .nest .d3{margin-left:44px;background:#E5E5E5}
-  .vmw .nest .warn{color:#7A5AB2}
+  .vmw .nest .warn{color:#1A1A1D}
 
   /* diagram 3: composing from primitives */
   .vmw .compose{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
@@ -151,7 +151,7 @@ export const vmwareCaseStyles = `
   .vmw .band.tall{height:22px}
   .vmw .band.table{background:#B49BE0;height:34px;border-radius:4px}
   .vmw .frame.bad .band.table{opacity:.35}
-  .vmw .push{font-family:'Inter',sans-serif;font-size:10px;color:#7A5AB2;text-align:center;margin-top:4px}
+  .vmw .push{font-family:'Inter',sans-serif;font-size:10px;color:#1A1A1D;text-align:center;margin-top:4px}
   .vmw .ok{font-family:'Inter',sans-serif;font-size:10px;color:var(--accent);text-align:center;margin-top:4px}
 
   .vmw .warnbox{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:8px;padding:16px 20px;font-family:'Inter',sans-serif;font-size:14.5px;line-height:1.55;color:#4A4A4A;margin:26px 0}

@@ -33,7 +33,7 @@ export default function WritingSection() {
           className="font-normal text-[#323338]"
           style={{ fontFamily: SERIF, fontSize: fluid(60, 32), lineHeight: 0.94, letterSpacing: "-0.04em" }}
         >
-          Writing my mind <span className="font-bold text-[#7a5ab2]">. . .</span>
+          Writing my mind <span className="font-bold text-[#1a1a1d]">. . .</span>
         </h2>
         <p
           className="max-w-[1295px] text-[#323338]"
@@ -64,7 +64,7 @@ export default function WritingSection() {
                     {essay.eyebrow}
                   </span>
                   <span
-                    className="text-[#323338] transition-colors duration-200 group-hover:text-[#7a5ab2]"
+                    className="text-[#323338] transition-colors duration-200 group-hover:text-[#1a1a1d]"
                     style={{ fontFamily: INTER, fontSize: fluid(38, 22), lineHeight: 1.0, letterSpacing: "-0.03em" }}
                   >
                     {essay.title}
@@ -76,7 +76,7 @@ export default function WritingSection() {
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2.4"
-                  className="h-auto shrink-0 text-[#323338] transition-all duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-1 group-hover:text-[#7a5ab2]"
+                  className="h-auto shrink-0 text-[#323338] transition-all duration-300 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-x-1 group-hover:text-[#1a1a1d]"
                   style={{ width: "clamp(34px, 3vw, 53px)" }}
                 >
                   <path d="M2 18.5H50M37 7l13 11.5L37 30" strokeLinecap="round" strokeLinejoin="round" />
