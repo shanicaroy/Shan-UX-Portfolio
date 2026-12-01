@@ -5,13 +5,15 @@ import { useEffect } from "react";
 /**
  * Site Guard: makes casual copying of the site harder (the same layers as on
  * shanicaroy.com). It cannot make a website copy-proof; it closes the easy
- * ways in.
+ * ways in, on every device, and tells people when something is blocked.
  *
- * Owner pass: open any page with ?sr-owner=on to switch the desktop blocks off
- * in that browser, and ?sr-owner=off to switch them back on.
+ * Owner pass: sign in at /owner (COMMENTS_OWNER_PASSWORD). The server checks
+ * the sign-in cookie, and for the owner every block below switches off in
+ * that browser. There is no switch in the page's code anymore.
  */
 
 const CANONICAL = "https://work.shanicaroy.com";
+const PROTECTED_NOTE = "Content on this site is protected";
 
 function hostAllowed(host: string) {
   if (!host) return false;
@@ -33,16 +35,8 @@ function isField(target: EventTarget | null) {
   return target instanceof Element && !!target.closest("input, textarea, select, [contenteditable]:not([contenteditable='false'])");
 }
 
-function ownerPass() {
-  try {
-    const q = new URLSearchParams(location.search).get("sr-owner");
-    if (q === "on") localStorage.setItem("sr-owner", "1");
-    if (q === "off") localStorage.removeItem("sr-owner");
-    return localStorage.getItem("sr-owner") === "1";
-  } catch {
-    return false;
-  }
-}
+const LOCK_SVG =
+  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 
 export default function SiteGuard() {
   useEffect(() => {
@@ -76,38 +70,65 @@ export default function SiteGuard() {
       }
     }
 
-    // 3. Nothing can be dragged off the page (images, videos, sections)
-    on("dragstart", (e) => {
-      if (!isField(e.target)) e.preventDefault();
-    });
-
-    // 4. A note for anyone who opens the console
+    // 3. A note for anyone who opens the console
     console.log(
       "%cThis site's design, code and content are © Shanica Roy. Please don't copy them.",
       "font: 600 14px Inter, sans-serif; color: #7a5ab2"
     );
 
-    // Phones keep their normal long-press behaviour, and the owner can switch the rest off
-    const stop = () => {
-      w.__srGuard = false;
-      off.forEach((f) => f());
-    };
-    if (!window.matchMedia("(pointer: fine)").matches || ownerPass()) return stop;
+    // the old ?sr-owner switch is gone; clear what it left behind
+    try {
+      localStorage.removeItem("sr-owner");
+    } catch {
+      /* no-op */
+    }
 
-    // 5. Desktop: no right-click, no selecting or copying page text, no inspect,
-    //    view-source or save-page shortcuts. Form fields work as normal.
+    // 4. The protected-content note: a small toast in the site's own style (.ft-toast),
+    //    shown when right-click, copy, an image drag or a blocked shortcut is tried
+    let toast: HTMLParagraphElement | null = null;
+    let toastTimer = 0;
+    const note = () => {
+      const host = doc.querySelector(".cs-home") ?? doc.body;
+      if (!toast) {
+        toast = doc.createElement("p");
+        toast.className = "ft-toast sr-guard-toast";
+        toast.setAttribute("role", "status");
+        toast.setAttribute("aria-live", "polite");
+        toast.innerHTML = `${LOCK_SVG}<span>${PROTECTED_NOTE}</span>`;
+      }
+      if (toast.parentNode !== host) host.appendChild(toast);
+      window.clearTimeout(toastTimer);
+      requestAnimationFrame(() => toast?.classList.add("is-on"));
+      toastTimer = window.setTimeout(() => toast?.classList.remove("is-on"), 2200);
+    };
+    off.push(() => {
+      window.clearTimeout(toastTimer);
+      toast?.remove();
+      toast = null;
+    });
+
+    // 5. Every device: no right-click or long-press menu, no selecting or copying page
+    //    text, nothing dragged off the page. Form fields work as normal.
     const block = (e: Event) => {
       if (!isField(e.target)) e.preventDefault();
     };
-    on("contextmenu", block);
-    on("selectstart", block);
-    on("copy", block);
-    on("cut", block);
+    const blockAndNote = (e: Event) => {
+      if (isField(e.target)) return;
+      e.preventDefault();
+      note();
+    };
+    on("contextmenu", blockAndNote);
+    on("copy", blockAndNote);
+    on("cut", blockAndNote);
+    on("dragstart", blockAndNote);
+    on("selectstart", block); // a plain click starts a selection too, so no note here
     const style = doc.createElement("style");
     style.textContent =
-      "body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}img,video{-webkit-user-drag:none}";
+      "body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img,video{-webkit-user-drag:none;-webkit-touch-callout:none}";
     doc.head.appendChild(style);
     off.push(() => style.remove());
+
+    // 6. No inspect, view-source or save-page shortcuts (desktops and tablets with keyboards)
     on("keydown", (e) => {
       const mod = e.ctrlKey || e.metaKey;
       const c = e.code;
@@ -119,58 +140,81 @@ export default function SiteGuard() {
       if (devtools || source) {
         e.preventDefault();
         e.stopPropagation();
+        note();
       }
     });
 
-    // 6. Inspector trap: if the developer tools are opened from the browser menu, the page
-    //    keeps pausing, and once it resumes the page content is taken out until they close.
-    let hidden: { node: Element; parent: Node; next: Node | null } | null = null;
-    let notice: HTMLDivElement | null = null;
-    const hide = () => {
-      if (hidden) return;
-      const main = doc.getElementById("main");
-      if (!main || !main.parentNode) return;
-      hidden = { node: main, parent: main.parentNode, next: main.nextSibling };
-      main.remove();
-      notice = doc.createElement("div");
-      notice.setAttribute(
-        "style",
-        "position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#0f0f11;color:rgba(255,255,255,0.68);font:500 16px/1.5 Inter,system-ui,sans-serif;text-align:center;z-index:2147483647"
-      );
-      notice.textContent = "Inspecting is turned off on this site. Close the developer tools to keep browsing.";
-      doc.body.appendChild(notice);
-      try {
-        console.clear();
-      } catch {
-        /* no-op */
-      }
-    };
-    const show = () => {
-      if (!hidden) return;
-      hidden.parent.insertBefore(hidden.node, hidden.next && hidden.next.parentNode === hidden.parent ? hidden.next : null);
-      hidden = null;
-      notice?.remove();
-      notice = null;
-    };
-    const pause = (() => {
-      try {
-        return new Function("debugger") as () => void;
-      } catch {
-        return () => {};
-      }
-    })();
-    const timer = window.setInterval(() => {
-      const t = performance.now();
-      pause();
-      if (performance.now() - t > 120) hide();
-      else show();
-    }, 1500);
-    off.push(() => {
-      window.clearInterval(timer);
-      show();
-    });
+    // 7. Desktop only: if the developer tools are opened from the browser menu, the page keeps
+    //    pausing, and once it resumes the page content is taken out until they close. Phones
+    //    and tablets skip this: they have no developer tools, and a slow phone could trip it.
+    if (window.matchMedia("(pointer: fine)").matches) {
+      let hidden: { node: Element; parent: Node; next: Node | null } | null = null;
+      let notice: HTMLDivElement | null = null;
+      const hide = () => {
+        if (hidden) return;
+        const main = doc.getElementById("main");
+        if (!main || !main.parentNode) return;
+        hidden = { node: main, parent: main.parentNode, next: main.nextSibling };
+        main.remove();
+        notice = doc.createElement("div");
+        notice.setAttribute(
+          "style",
+          "position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#0f0f11;color:rgba(255,255,255,0.68);font:500 16px/1.5 Inter,system-ui,sans-serif;text-align:center;z-index:2147483647"
+        );
+        notice.textContent = "Inspecting is turned off on this site. Close the developer tools to keep browsing.";
+        doc.body.appendChild(notice);
+        try {
+          console.clear();
+        } catch {
+          /* no-op */
+        }
+      };
+      const show = () => {
+        if (!hidden) return;
+        hidden.parent.insertBefore(hidden.node, hidden.next && hidden.next.parentNode === hidden.parent ? hidden.next : null);
+        hidden = null;
+        notice?.remove();
+        notice = null;
+      };
+      const pause = (() => {
+        try {
+          return new Function("debugger") as () => void;
+        } catch {
+          return () => {};
+        }
+      })();
+      const timer = window.setInterval(() => {
+        const t = performance.now();
+        pause();
+        if (performance.now() - t > 120) hide();
+        else show();
+      }, 1500);
+      off.push(() => {
+        window.clearInterval(timer);
+        show();
+      });
+    }
 
-    return stop;
+    const stop = () => {
+      w.__srGuard = false;
+      off.forEach((f) => f());
+    };
+
+    // 8. Owner pass: the server says whether this browser is signed in as the owner
+    let alive = true;
+    fetch("/api/owner", { cache: "no-store", credentials: "same-origin" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { owner?: boolean } | null) => {
+        if (alive && d?.owner) stop();
+      })
+      .catch(() => {
+        /* stays protected */
+      });
+
+    return () => {
+      alive = false;
+      stop();
+    };
   }, []);
 
   return null;

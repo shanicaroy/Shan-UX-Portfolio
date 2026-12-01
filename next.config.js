@@ -14,6 +14,8 @@ const nextConfig = {
           { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // asks AI tools not to train on the pages or images (honoured by some, ignored by others)
+          { key: "X-Robots-Tag", value: "noai, noimageai" },
         ],
       },
     ];

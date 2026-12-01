@@ -1,7 +1,15 @@
 import { NextResponse } from "next/server";
-import { OWNER_COOKIE, ownerToken, passwordMatches } from "@/lib/comments";
+import { cookies } from "next/headers";
+import { OWNER_COOKIE, isOwnerToken, ownerToken, passwordMatches } from "@/lib/comments";
 
 export const dynamic = "force-dynamic";
+
+/** GET /api/owner  Whether this browser is signed in as the owner (the copy protection stays off for the owner). */
+export async function GET() {
+  const store = await cookies();
+  const owner = isOwnerToken(store.get(OWNER_COOKIE)?.value);
+  return NextResponse.json({ owner }, { headers: { "Cache-Control": "private, no-store" } });
+}
 
 /** POST /api/owner { password }  Signs the owner in for comment moderation (180 days). */
 export async function POST(req: Request) {
