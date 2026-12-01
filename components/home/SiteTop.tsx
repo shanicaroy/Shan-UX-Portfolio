@@ -7,9 +7,9 @@ import { RESUME } from "@/components/home/home-data";
 /**
  * The top bar of the home and About pages: the live Dubai time on the left
  * (it opens the theme dial) and the site links on the right. Work is the home
- * page itself ("/"), About is "/about"; no link carries a #fragment.
+ * page itself ("/"), About is "/about", Writing is "/writing"; no link carries a #fragment.
  */
-export default function SiteTop({ current }: { current: "work" | "about" }) {
+export default function SiteTop({ current }: { current: "work" | "about" | "writing" }) {
   return (
     <header className="cs-breadcrumb">
       <DubaiClock />
@@ -19,6 +19,9 @@ export default function SiteTop({ current }: { current: "work" | "about" }) {
         </Link>
         <Link href="/about" aria-current={current === "about" ? "page" : undefined}>
           About
+        </Link>
+        <Link href="/writing" aria-current={current === "writing" ? "page" : undefined}>
+          Writing
         </Link>
         <a href={RESUME} target="_blank" rel="noopener noreferrer">
           Resume

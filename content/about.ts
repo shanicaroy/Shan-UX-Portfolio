@@ -1,0 +1,158 @@
+// ---------------------------------------------------------------------------
+// About page content (Dec 2026 redesign). The words are the page's existing
+// content, plus her own "How I work" and "How I lead design" copy from the
+// earlier site (content/leadership.ts). Adjusted on purpose:
+//  - the LinkedIn follower count is out (job credibility, not creator numbers)
+//  - "Currently: UX Design Lead, EY" reads "Most recently", since she has left EY
+//  - talks: "20+ talks and workshops", her latest figure
+// ---------------------------------------------------------------------------
+
+import type { LogoKey } from "@/components/home/home-data";
+import { howILead, howIWork, leaderLifecycle } from "@/content/leadership";
+
+export const ABOUT_LEAD = howIWork.support;
+
+export const ABOUT_BODY = [
+  "I am a lead product designer based in Dubai. I started my career in visual design, moved into UI/UX, and now I find myself exploring what it means to design experiences where AI agents act on our behalf. Through these shifts, “product designer” has felt like the most natural description of what I do.",
+  "Much of my experience has been in large enterprise environments, including work at EY on cloud platforms for VMware, logistics tools for Dell, and support experiences for Oracle. Working in these firms taught me to consider business priorities, technical constraints, and human needs together, and to make thoughtful decisions when they compete.",
+  "My interest in psychology and neuroscience keeps me curious about how people understand information, make decisions, and develop trust. As the work changes, I keep revisiting my assumptions, sharpening my craft, and building things that challenge what I know.",
+];
+
+export const ABOUT_TAGS = [
+  { label: "Role", value: "UX Design Lead" },
+  { label: "Based in", value: "Dubai, UAE" },
+  { label: "Experience", value: "8 years in UX" },
+] as const;
+
+export type Shot = { src: string; w: number; h: number; meta: string; title: string };
+export const SHOTS: Record<"portal" | "booth" | "demo" | "sprints" | "roundtable" | "desk", Shot> = {
+  portal: { src: "/about/01-vmware-portal.webp", w: 759, h: 534, meta: "VMware - 2023", title: "Cloud Service Portal (Enterprise Saas Solution)" },
+  booth: { src: "/about/02-maze-booth.webp", w: 656, h: 682, meta: "UXDX Berlin - 2023", title: "Maze Booth" },
+  demo: { src: "/about/03-live-demo.webp", w: 589, h: 753, meta: "Future Product Days - 2023", title: "Live demo design discussion" },
+  sprints: { src: "/about/04-design-sprints.webp", w: 824, h: 601, meta: "Bhanzu - 2023", title: "Facilitating UX Design Sprints" },
+  roundtable: { src: "/about/05-roundtable.webp", w: 865, h: 650, meta: "EY - 2023", title: "Roundtable discussion" },
+  desk: { src: "/about/06-desk.webp", w: 559, h: 650, meta: "Bhanzu - 2023", title: "How my desk looks like" },
+};
+
+export const PEOPLE = {
+  title: "People Leadership",
+  intro: "Design leadership compounds when knowledge, judgment, and confidence move through a team.",
+  numbers: [
+    { value: "5,000+", label: "designers taught and mentored" },
+    { value: "20+", label: "talks and workshops" },
+  ],
+  notes: [
+    "Teaching design through structured programs, workshops, critique, and practical project work.",
+    "Mentoring designers across UX craft, product thinking, portfolios, career decisions, and professional growth.",
+    "Building spaces where designers can learn from one another and develop stronger professional judgment.",
+  ],
+};
+
+export const PHILOSOPHY = [
+  "My approach to design is greatly influenced by my background from earlier in my career as a front-end developer, which is to say that I leverage systems thinking wherever possible – and think about each design decision within the context of the rest of the product.",
+  "I particularly excel where I can lead projects that impact multiple surfaces of the product or organization. Whether it’s helping shape product strategy, conducting research, prototyping interface, pairing directly with analysts or engineers, QAing the product, or simply iterating on feature releases: I enjoy working across the product lifecycle in whatever format is necessary for the team.",
+  "I strive to create design that is backed in discovery, data, a strong understanding of technical constraints, and the priorities of the business.",
+];
+
+export const HOW_I_WORK = howIWork.principles;
+export const HOW_I_LEAD = howILead;
+export const LIFECYCLE = leaderLifecycle.steps;
+
+// ---------------------------------------------------------------------------
+// Experience, the way LinkedIn lists it: the company with its logo, each role
+// under it with years and one line on the work. From her own record: EY
+// (Senior UX Designer from June 2023 on Fortune 500 client work, UX Design Lead
+// from June 2025 on EY's internal platforms), Bhanzu (design system, CLM, Parent
+// App), VirtuBox (six-month contract, sole designer on the kiosk), Unschool.
+// TODO(Shanica): exact months for the LinkedIn-style dates, if wanted.
+// ---------------------------------------------------------------------------
+
+export type Role = { title: string; years: string; type?: string; note: string; clients?: LogoKey[] };
+export type Company = { logo: LogoKey; company: string; roles: Role[] };
+
+export const EXPERIENCE_FULL: Company[] = [
+  {
+    logo: "ey",
+    company: "Ernst & Young",
+    roles: [
+      { title: "UX Design Lead", years: "2025", note: "Led UX on EY’s internal platforms." },
+      { title: "Senior UX Designer", years: "2023 – 2025", note: "Fortune 500 client work across cloud, logistics, CRM and design systems.", clients: ["vmware", "dell", "oracle", "bunge"] },
+    ],
+  },
+  { logo: "bhanzu", company: "Bhanzu", roles: [{ title: "UX Designer", years: "2021", note: "Designed Bhanzu’s design system, the CLM tool and the Parent App." }] },
+  { logo: "virtubox", company: "Virtubox Infotech", roles: [{ title: "UI/UX Designer", years: "2020", type: "Contract", note: "Sole designer on the VirtuBox mall kiosk, a wayfinding guide for shoppers." }] },
+  { logo: "unschool", company: "Unschool", roles: [{ title: "Graphic Design Instructor", years: "2019", note: "Taught graphic design and mentored students." }] },
+];
+
+// Her tool stack (Shanica, 1 and 2 Dec 2026), grouped. Logos in /public/tools/
+// are the official marks from open icon sets (svg-logos, Simple Icons).
+// `dark` says how a dark logo shows on the Dark theme.
+export type Tool = { name: string; logo?: string; dark?: "invert" | "light" };
+export const TOOLS: { group: string; tools: Tool[] }[] = [
+  {
+    group: "Design",
+    tools: [
+      { name: "Figma", logo: "/tools/figma.svg" },
+      { name: "Miro", logo: "/tools/miro.svg" },
+      { name: "Adobe Creative Cloud", logo: "/tools/adobe-creative-cloud.svg" },
+      { name: "Framer", logo: "/tools/framer.svg", dark: "invert" },
+    ],
+  },
+  {
+    group: "Research and testing",
+    tools: [
+      { name: "Maze", logo: "/tools/maze.svg", dark: "invert" },
+      { name: "Hotjar", logo: "/tools/hotjar.svg" },
+      { name: "Dovetail", logo: "/tools/dovetail.svg", dark: "light" },
+    ],
+  },
+  {
+    group: "AI and build",
+    tools: [
+      { name: "Claude Code", logo: "/tools/claude-code.svg" },
+      { name: "Codex", logo: "/tools/codex.svg", dark: "invert" },
+      { name: "Cursor", logo: "/tools/cursor.svg", dark: "invert" },
+      { name: "v0", logo: "/tools/v0.svg", dark: "invert" },
+      { name: "Lovable", logo: "/tools/lovable.svg" },
+      { name: "Replit", logo: "/tools/replit.svg" },
+      { name: "GitHub", logo: "/tools/github.svg", dark: "invert" },
+    ],
+  },
+  {
+    group: "Front-end",
+    tools: [
+      { name: "HTML", logo: "/tools/html.svg" },
+      { name: "CSS", logo: "/tools/css.svg" },
+      { name: "JavaScript", logo: "/tools/javascript.svg" },
+    ],
+  },
+  {
+    group: "Product and documentation",
+    tools: [
+      { name: "Jira", logo: "/tools/jira.svg" },
+      { name: "Confluence", logo: "/tools/confluence.svg" },
+      { name: "Notion", logo: "/tools/notion.svg" },
+    ],
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Upcoming talks, a small section on About (not on Writing). Future Product
+// Days 2027 in Berlin (talk and workshop) and Friends of Figma Singapore (date
+// and topic to come). London is left out for now.
+// ---------------------------------------------------------------------------
+
+export type Talk = { event: string; place: string; when: string; sessions: { kind: "Talk" | "Workshop"; title: string }[] };
+
+export const TALKS: Talk[] = [
+  {
+    event: "Future Product Days 2027",
+    place: "CityCube, Berlin",
+    when: "22 and 23 September 2027",
+    sessions: [
+      { kind: "Talk", title: "Agent Experience: The Next Layer of Product Design" },
+      { kind: "Workshop", title: "Agent Experience: Evolving Your Product Design Practice" },
+    ],
+  },
+  { event: "Friends of Figma Singapore", place: "Singapore", when: "Date to be announced", sessions: [] },
+];

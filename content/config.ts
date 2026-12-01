@@ -27,7 +27,7 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/in/shanica-roy-19a42814b/",
     email: "shanicaroy22@gmail.com", // plain address — the footer copies it, never opens a mail client
     x: "https://x.com/ShanicaRoy",
-    medium: "[MEDIUM_URL]", // PLACEHOLDER
+    medium: "https://medium.com/@shanicaroy",
     github: "https://github.com/shanicaroy",
   },
 

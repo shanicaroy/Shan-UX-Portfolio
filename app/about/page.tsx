@@ -4,12 +4,16 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Briefcase01Icon, Location01Icon, UserIcon } from "@hugeicons/core-free-icons";
 import { siteConfig } from "@/content/config";
 import Footer from "@/components/Footer";
+import HeadingChips from "@/components/case/HeadingChips";
 import { CaseThemeScript, ThemeDial, caseThemeCss } from "@/components/case/CaseTheme";
 import { caseStudyCss } from "@/content/case-study-styles";
 import { homeCss } from "@/components/home/home-styles";
 import { aboutCss } from "@/components/home/about-styles";
 import HomeTabBar from "@/components/home/HomeTabBar";
 import SiteTop from "@/components/home/SiteTop";
+import ExperienceTools from "@/components/about/ExperienceTools";
+import UpcomingTalks from "@/components/about/UpcomingTalks";
+import { ABOUT_BODY, ABOUT_LEAD, ABOUT_TAGS, HOW_I_LEAD, HOW_I_WORK, LIFECYCLE, PEOPLE, PHILOSOPHY, SHOTS, type Shot } from "@/content/about";
 
 export const metadata: Metadata = {
   title: "About",
@@ -17,68 +21,22 @@ export const metadata: Metadata = {
 };
 
 /**
- * About, in the same system as the home page and the case studies: the same
- * top bar and footer, the one type scale (12 / 14 / 16 / 18 / 20 / 24, Inter),
- * the same side gutters, themes and theme dial. The content is the page's
- * existing content; only the style and the layout changed (Dec 2026).
+ * About (editorial, Dec 2026): the portrait beside the bio, experience with
+ * company logos and the tool stack, one large photo, how I work, how I lead
+ * (the steps and four principles from the profile option), people leadership,
+ * upcoming talks, moments in a masonry grid, and the design philosophy with a
+ * pull line. Same system as every page: top bar, footer, type scale, themes,
+ * purple section lines, and blocks that arrive as they scroll into view.
  */
 
-const BODY = [
-  "I am a lead product designer based in Dubai. I started my career in visual design, moved into UI/UX, and now I find myself exploring what it means to design experiences where AI agents act on our behalf. Through these shifts, “product designer” has felt like the most natural description of what I do.",
-  "Much of my experience has been in large enterprise environments, including work at EY on cloud platforms for VMware, logistics tools for Dell, and support experiences for Oracle. Working in these firms taught me to consider business priorities, technical constraints, and human needs together, and to make thoughtful decisions when they compete.",
-  "My interest in psychology and neuroscience keeps me curious about how people understand information, make decisions, and develop trust. As the work changes, I keep revisiting my assumptions, sharpening my craft, and building things that challenge what I know.",
-];
+const TAG_ICONS = { Role: UserIcon, "Based in": Location01Icon, Experience: Briefcase01Icon } as const;
 
-const TAGS = [
-  { label: "Role", icon: UserIcon, value: "UX Design Lead" },
-  { label: "Based in", icon: Location01Icon, value: "Dubai, UAE" },
-  { label: "Experience", icon: Briefcase01Icon, value: "8 years in UX" },
-];
-
-const FACTS = [
-  { label: "Currently", value: "UX Design Lead, EY" },
-  { label: "Previously", value: "Senior UX Designer, EY" },
-  { label: "Expertise", value: "Enterprise SaaS, design systems and AI experiences" },
-  { label: "Based in", value: "Dubai" },
-];
-
-// Three rows of two photos; each photo keeps its own shape, and the pair
-// shares the row in proportion to its width (the original layout's rhythm).
-type Shot = { src: string; w: number; h: number; meta: string; title: string };
-const GALLERY: { align: "start" | "end"; left: Shot; right: Shot }[] = [
-  {
-    align: "start",
-    left: { src: "/about/01-vmware-portal.webp", w: 759, h: 534, meta: "VMware - 2023", title: "Cloud Service Portal (Enterprise Saas Solution)" },
-    right: { src: "/about/02-maze-booth.webp", w: 656, h: 682, meta: "UXDX Berlin - 2023", title: "Maze Booth" },
-  },
-  {
-    align: "end",
-    left: { src: "/about/03-live-demo.webp", w: 589, h: 753, meta: "Future Product Days - 2023", title: "Live demo design discussion" },
-    right: { src: "/about/04-design-sprints.webp", w: 824, h: 601, meta: "Bhanzu - 2023", title: "Facilitating UX Design Sprints" },
-  },
-  {
-    align: "end",
-    left: { src: "/about/05-roundtable.webp", w: 865, h: 650, meta: "EY - 2023", title: "Roundtable discussion" },
-    right: { src: "/about/06-desk.webp", w: 559, h: 650, meta: "Bhanzu - 2023", title: "How my desk looks like" },
-  },
-];
-
-const PILLARS = [
-  { cat: "Talks", impact: "15+", label: "Talks delivered", desc: "Mentoring designers across UX craft, product thinking, portfolios, career decisions, and professional growth." },
-  { cat: "Mentorship", impact: "5,000+", label: "people taught", desc: "Teaching design through structured programs, workshops, critique, and practical project work." },
-  { cat: "Community", impact: "49,000+", label: "LinkedIn", desc: "Building spaces where designers can learn from one another and develop stronger professional judgment." },
-];
-
-const PHILOSOPHY = [
-  "My approach to design is greatly influenced by my background from earlier in my career as a front-end developer, which is to say that I leverage systems thinking wherever possible – and think about each design decision within the context of the rest of the product.",
-  "I particularly excel where I can lead projects that impact multiple surfaces of the product or organization. Whether it’s helping shape product strategy, conducting research, prototyping interface, pairing directly with analysts or engineers, QAing the product, or simply iterating on feature releases: I enjoy working across the product lifecycle in whatever format is necessary for the team.",
-  "I strive to create design that is backed in discovery, data, a strong understanding of technical constraints, and the priorities of the business.",
-];
-
-function Photo({ shot }: { shot: Shot }) {
+function Photo({ shot, className, eager }: { shot: Shot; className?: string; eager?: boolean }) {
   return (
-    <figure className="ab-shot" style={{ flexGrow: shot.w, flexBasis: 0 }}>
-      <img src={shot.src} alt={shot.title} width={shot.w} height={shot.h} loading="lazy" decoding="async" />
+    <figure className={`ab-shot ${className ?? ""}`} data-reveal>
+      <span className="ab-img">
+        <img src={shot.src} alt={shot.title} width={shot.w} height={shot.h} loading={eager ? "eager" : "lazy"} decoding="async" />
+      </span>
       <figcaption className="h-cap">
         <span className="h-meta">{shot.meta}</span>
         <span className="h-title">{shot.title}</span>
@@ -88,6 +46,7 @@ function Photo({ shot }: { shot: Shot }) {
 }
 
 export default function AboutPage() {
+  const [pull, ...rest] = PHILOSOPHY;
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: caseStudyCss }} />
@@ -95,94 +54,159 @@ export default function AboutPage() {
       <style dangerouslySetInnerHTML={{ __html: homeCss }} />
       <style dangerouslySetInnerHTML={{ __html: aboutCss }} />
       <CaseThemeScript />
-      <main className="cs cs-home cs-about" id="main">
+      <main className="cs cs-home cs-about aa" id="main">
         <div className="cs-page">
           <SiteTop current="about" />
 
           <div className="cs-content">
-            {/* intro: heading, details and text on the left, the desk photo on the right */}
-            <section className="ab-hero" aria-labelledby="ab-title">
-              <div className="ab-head">
-                <h1 className="cs-h1" id="ab-title">
+            {/* the bio beside the portrait */}
+            <section className="aa-hero" aria-labelledby="aa-title">
+              <div className="aa-intro">
+                <h1 className="cs-h1" id="aa-title" data-reveal>
                   About
                 </h1>
-                <dl className="cs-meta ab-tags">
-                  {TAGS.map((t) => (
+                <p className="cs-subtitle aa-lead" data-reveal>
+                  {ABOUT_LEAD}
+                </p>
+                <dl className="cs-meta aa-tags" data-reveal>
+                  {ABOUT_TAGS.map((t) => (
                     <div key={t.label} className="cs-meta-item" title={t.label}>
                       <dt>
                         <span className="cs-sr">{t.label}</span>
-                        <HugeiconsIcon icon={t.icon} size={16} strokeWidth={1.5} className="cs-meta-icon" aria-hidden />
+                        <HugeiconsIcon icon={TAG_ICONS[t.label]} size={16} strokeWidth={1.5} className="cs-meta-icon" aria-hidden />
                       </dt>
                       <dd>{t.value}</dd>
                     </div>
                   ))}
                 </dl>
-              </div>
-
-              <div className="ab-text">
-                <div className="ab-body">
-                  {BODY.map((p, i) => (
-                    <p key={i}>{p}</p>
+                <div className="ab-body aa-body">
+                  {ABOUT_BODY.map((p, i) => (
+                    <p key={i} data-reveal>
+                      {p}
+                    </p>
                   ))}
                 </div>
-                <dl className="ab-facts">
-                  {FACTS.map((f) => (
-                    <div key={f.label}>
-                      <dt>{f.label}</dt>
-                      <dd>{f.value}</dd>
-                    </div>
-                  ))}
-                </dl>
               </div>
-
-              <div className="ab-photo">
+              <figure className="aa-portrait" data-reveal>
                 <img src="/about/intro.webp" alt="Shanica Roy at her desk" width={682} height={724} />
-              </div>
+              </figure>
             </section>
 
-            {/* photos: three rows of two */}
-            <section className="ab-gallery" aria-label="Photos">
-              {GALLERY.map((row, i) => (
-                <div key={i} className={`ab-row is-${row.align}`}>
-                  <Photo shot={row.left} />
-                  <Photo shot={row.right} />
-                </div>
-              ))}
+            {/* experience with company logos, and the tool stack (two layouts to choose from) */}
+            <ExperienceTools />
+
+            {/* one large photo */}
+            <Photo shot={SHOTS.portal} className="aa-wide" />
+
+            {/* how I work */}
+            <section className="cs-section aa-sec" aria-labelledby="aa-work">
+              <h2 className="cs-h2" id="aa-work">
+                How I work
+              </h2>
+              <ol className="aa-principles sr-skip">
+                {HOW_I_WORK.map((p, i) => (
+                  <li key={p.title} data-reveal>
+                    <span className="aa-num" aria-hidden>
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3>{p.title.replace(/\.$/, "")}</h3>
+                    <p>{p.body}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            {/* how I lead: the work I do as a leader, step by step, then four principles */}
+            <section className="cs-section aa-sec" aria-labelledby="aa-lead">
+              <h2 className="cs-h2" id="aa-lead">
+                How I lead
+              </h2>
+              <p className="aa-sublead">{HOW_I_LEAD.heading}</p>
+              <p className="aa-lead-p">{HOW_I_LEAD.support}</p>
+              <ol className="aa-steps sr-skip" aria-label="The work I do as a leader">
+                {LIFECYCLE.map((st) => (
+                  <li key={st.title} data-reveal>
+                    <span className="aa-dot" aria-hidden />
+                    <strong>{st.title}</strong>
+                    <span>{st.body}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="aa-lead-grid sr-skip">
+                {HOW_I_LEAD.principles.map((pr) => (
+                  <div key={pr.kicker} data-reveal>
+                    <span className="aa-kicker">{pr.kicker}</span>
+                    <h3>{pr.title}</h3>
+                    <p>{pr.body}</p>
+                  </div>
+                ))}
+              </div>
             </section>
 
             {/* people leadership */}
-            <section className="ab-section" aria-labelledby="ab-lead">
-              <h2 className="cs-h2" id="ab-lead">
-                People Leadership
+            <section className="cs-section aa-sec" aria-labelledby="aa-people">
+              <h2 className="cs-h2" id="aa-people">
+                {PEOPLE.title}
               </h2>
-              <p className="ab-intro">Design leadership compounds when knowledge, judgment, and confidence move through a team.</p>
-              <ul className="ab-pillars">
-                {PILLARS.map((p) => (
-                  <li key={p.cat}>
-                    <span className="ab-cat">{p.cat}</span>
-                    <strong className="ab-num">{p.impact}</strong>
-                    <span className="ab-label">{p.label}</span>
-                    <p>{p.desc}</p>
-                  </li>
-                ))}
-              </ul>
+              <p className="aa-sublead" data-reveal>
+                {PEOPLE.intro}
+              </p>
+              <div className="aa-people sr-skip">
+                <dl className="aa-numbers">
+                  {PEOPLE.numbers.map((n) => (
+                    <div key={n.label} data-reveal>
+                      <dt>{n.value}</dt>
+                      <dd>{n.label}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <ul className="aa-notes">
+                  {PEOPLE.notes.map((n) => (
+                    <li key={n} data-reveal>
+                      {n}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </section>
 
-            {/* design philosophy: text on the left, photo on the right */}
-            <section className="ab-section ab-philo" aria-labelledby="ab-philo">
+            {/* upcoming talks, small (three layouts to choose from) */}
+            <UpcomingTalks />
+
+            {/* moments: a masonry grid, each photo at its own shape */}
+            <section className="cs-section aa-sec" aria-labelledby="aa-moments">
+              <h2 className="cs-h2" id="aa-moments">
+                Moments
+              </h2>
+              <div className="aa-moments sr-skip">
+                <Photo shot={SHOTS.sprints} />
+                <Photo shot={SHOTS.booth} />
+                <Photo shot={SHOTS.demo} />
+                <Photo shot={SHOTS.roundtable} />
+                <Photo shot={SHOTS.desk} />
+              </div>
+            </section>
+
+            {/* design philosophy, with its first line pulled out */}
+            <section className="cs-section aa-sec aa-philo" aria-labelledby="aa-philo">
               <div>
-                <h2 className="cs-h2" id="ab-philo">
+                <h2 className="cs-h2" id="aa-philo" data-reveal>
                   My Design Philosophy
                 </h2>
+                <p className="aa-pull" data-reveal>
+                  {pull}
+                </p>
                 <div className="ab-body">
-                  {PHILOSOPHY.map((p, i) => (
-                    <p key={i}>{p}</p>
+                  {rest.map((p, i) => (
+                    <p key={i} data-reveal>
+                      {p}
+                    </p>
                   ))}
                 </div>
               </div>
-              <div className="ab-photo">
+              <figure className="aa-philo-photo" data-reveal>
                 <img src="/about/philosophy.webp" alt="Shanica Roy working" width={702} height={677} loading="lazy" decoding="async" />
-              </div>
+              </figure>
             </section>
           </div>
         </div>
@@ -192,6 +216,7 @@ export default function AboutPage() {
         </div>
         <ThemeDial />
         <HomeTabBar current="about" />
+        <HeadingChips />
       </main>
     </>
   );

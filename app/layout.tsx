@@ -3,6 +3,8 @@ import "./globals.css";
 import { siteConfig } from "@/content/config";
 import NoHashLinks from "@/components/NoHashLinks";
 import SiteGuard from "@/components/SiteGuard";
+import ScrollReveal from "@/components/ScrollReveal";
+import { REVEAL_HEAD_SCRIPT } from "@/lib/reveal";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -35,8 +37,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* hides the blocks that reveal on scroll before the first paint, so nothing flashes */}
+        <script dangerouslySetInnerHTML={{ __html: REVEAL_HEAD_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -54,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <NoHashLinks />
         <SiteGuard />
+        <ScrollReveal />
         {/* ownership mark: in every page's HTML, invisible on screen and to screen readers;
             search the web for the code now and then to find copies of the site */}
         <div

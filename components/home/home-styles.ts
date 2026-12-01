@@ -277,16 +277,10 @@ a.h-card:hover .h-title{ color:color-mix(in srgb, var(--cs-ink) 72%, var(--cs-bg
 @media (max-width: 767px){
   .h-work, .h-tm{ margin-top:56px; }
 }
-/* the intro rises in on load, as on the first portfolio (26px, 1.05s, staggered) */
+/* the colour band fades in on load; everything else arrives on scroll (lib/reveal.ts) */
 .cs-home .h-band{ animation:cs-fade 0.9s ease both; }
-.cs-home .h-intro > *, .cs-home .h-xp, .cs-home .h-work{ animation:cs-rise 1.05s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.cs-home .h-intro > :nth-child(1){ animation-delay:0.08s; }
-.cs-home .h-intro > :nth-child(2){ animation-delay:0.24s; }
-.cs-home .h-intro > :nth-child(3), .cs-home .h-xp{ animation-delay:0.4s; }
-.cs-home .h-intro > :nth-child(4){ animation-delay:0.58s; }
-.cs-home .h-work{ animation-delay:0.74s; }
 @media (prefers-reduced-motion: reduce){
-  .cs-home .h-band, .cs-home .h-intro > *, .cs-home .h-xp, .cs-home .h-work{ animation:none; }
+  .cs-home .h-band{ animation:none; }
 }
 
 /* ---------- testimonials (option A, chosen 1 Dec 2026): a count and two arrows beside
@@ -363,4 +357,6 @@ html[data-cs-theme="dark"] .lk-go{ color:#0f0f11; }
 .lk-ask + .lk-link, .lk-actions + .lk-link{ margin-top:10px; }
 @media (max-width: 599px){ .lk-s{ display:none; } .lk{ padding:12px; } .lk-ic{ width:34px; height:34px; } }
 @media (prefers-reduced-motion: reduce){ .lk, .lk-view{ transition:none; } .lk.is-on .lk-view[aria-hidden="false"], .lk-form.is-shaking{ animation:none; } }
+/* phone tab bar with five items (Work, About, Writing, Resume, Theme): narrower items so it fits a 360px screen */
+@media (max-width: 767px){ .h-tabbar a, .h-tabbar button{ min-width:64px; padding-left:6px; padding-right:6px; } }
 `);

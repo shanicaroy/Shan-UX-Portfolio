@@ -12,17 +12,16 @@ import { COMPANY, type Testimonial } from "@/components/home/home-data";
  * two arrows sit beside the heading; below, where we worked together, the quote
  * word for word, then the person and their LinkedIn.
  *
- * The quotes move on by themselves, one after another, and a longer quote stays
- * up longer. A thin purple ring on the Next arrow shows the time left. Hovering
+ * The quotes move on by themselves every 3 seconds. A thin purple ring on the
+ * Next arrow shows the time left. Hovering
  * the section, or moving keyboard focus into it, freezes it so a quote can be
  * read in full. The arrows always work, and the timer starts again on the quote
  * they land on. Nothing moves on its own with reduced motion, while the section
  * is off screen, or while the tab is in the background.
  */
 
-const words = (s: string) => s.trim().split(/\s+/).length;
-/** 7s for a short quote, about 15s for a hundred words, never more than 16s. */
-const dwell = (t: Testimonial) => Math.min(16000, Math.max(7000, 2500 + words(t.quote) * 120));
+/** Each quote stays up 3 seconds unless the visitor is hovering over the section (Dec 2026). */
+const DWELL = 3000;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 function Avatar({ t, size }: { t: Testimonial; size: number }) {
@@ -156,7 +155,7 @@ export default function HomeTestimonials({ items }: { items: Testimonial[] }) {
                     height="34.5"
                     rx="7.25"
                     pathLength={1}
-                    style={{ animationDuration: `${dwell(items[cur])}ms` }}
+                    style={{ animationDuration: `${DWELL}ms` }}
                     onAnimationEnd={() => go(cur + 1, false)}
                   />
                 </svg>

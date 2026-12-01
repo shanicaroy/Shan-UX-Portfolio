@@ -37,11 +37,10 @@ export function dubaiNow() {
     timeZone: "Asia/Dubai",
     hour: "2-digit",
     minute: "2-digit",
-    second: "2-digit",
     hourCycle: "h23",
   }).formatToParts(new Date());
   const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "00";
-  return { hour: Number(get("hour")), hms: `${get("hour")}:${get("minute")}:${get("second")}` };
+  return { hour: Number(get("hour")), hm: `${get("hour")}:${get("minute")}` };
 }
 
 /** Runs before the page paints, so the first frame is already in the right theme. */
@@ -68,17 +67,27 @@ function setTabIcon(t: CsTheme) {
   });
 }
 
-/** The time in Dubai, updated on every second. */
+/** The time in Dubai, hours and minutes, updated the moment each minute turns. */
 export function useDubaiClock() {
-  const [clock, setClock] = useState<{ hour: number; hms: string } | null>(null);
+  const [clock, setClock] = useState<{ hour: number; hm: string } | null>(null);
   useEffect(() => {
     let timer = 0;
     const tick = () => {
       setClock(dubaiNow());
-      timer = window.setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+      timer = window.setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
+    };
+    // a tab in the background can hold timers back, so catch up on return
+    const onShow = () => {
+      if (document.visibilityState !== "visible") return;
+      window.clearTimeout(timer);
+      tick();
     };
     tick();
-    return () => window.clearTimeout(timer);
+    document.addEventListener("visibilitychange", onShow);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onShow);
+    };
   }, []);
   return clock;
 }
@@ -141,7 +150,7 @@ export function DubaiClock() {
     >
       <ThemeIcon theme={theme} size={15} />
       <span className="h-place-text">
-        Dubai, <time suppressHydrationWarning>{clock ? clock.hms : "--:--:--"}</time> GST
+        Dubai, <time suppressHydrationWarning>{clock ? clock.hm : "--:--"}</time> GST
       </span>
     </button>
   );
@@ -347,7 +356,7 @@ export function ThemeDial() {
         <div className="cs-theme-details">
           <p>
             <HugeiconsIcon icon={Clock01Icon} size={16} strokeWidth={1.5} aria-hidden />
-            <span suppressHydrationWarning>{clock ? `${clock.hms} GST` : "--:--:-- GST"}</span>
+            <span suppressHydrationWarning>{clock ? `${clock.hm} GST` : "--:-- GST"}</span>
           </p>
           <p>
             <ThemeIcon theme={current} size={16} />
@@ -465,7 +474,8 @@ html[data-cs-theme="dark"] .ti-contrast .ti-rot{ transform:rotate(180deg); }
   transition:background-color 500ms;
 }
 .cs-theme-dial input{ position:absolute; top:50%; left:50%; width:1px; height:1px; margin:0; opacity:0.01; }
-.cs-theme-dial:focus-within{ outline:1px solid color-mix(in srgb, var(--cs-ink) 48%, transparent); outline-offset:5px; }
+/* no outline when the dial opens or is used with a mouse; a ring only for keyboard focus */
+.cs-theme-dial:has(input:focus-visible){ outline:1px solid color-mix(in srgb, var(--cs-ink) 48%, transparent); outline-offset:5px; }
 
 /* live Dubai time in the top bar: opens the dial */
 .h-place{ appearance:none; display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:0; border:0; background:none; font:inherit; font-family:var(--inter); font-weight:500; font-size:12px; line-height:1.2; color:var(--cs-muted); cursor:pointer; transition:color 160ms; }

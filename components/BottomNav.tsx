@@ -1,6 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { File01Icon } from "@hugeicons/core-free-icons";
 import { useEffect, useState } from "react";
 
 const RESUME = "https://drive.google.com/file/d/1zGPlamzV_6P_B7D8OPNq-CXjuq-McGtJ/view";
@@ -48,11 +50,7 @@ const ITEMS: Item[] = [
     href: RESUME,
     external: true,
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" className="bnav-ico" aria-hidden>
-        <path d="M12 4v11" />
-        <path d="M7.5 10.5 12 15l4.5-4.5" />
-        <path d="M5 19.5h14" />
-      </svg>
+      <HugeiconsIcon icon={File01Icon} size={21} strokeWidth={sw} className="bnav-ico" aria-hidden />
     ),
   },
 ];

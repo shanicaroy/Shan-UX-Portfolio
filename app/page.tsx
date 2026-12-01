@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Files02Icon, Linkedin01Icon } from "@hugeicons/core-free-icons";
+import { File01Icon, Linkedin01Icon } from "@hugeicons/core-free-icons";
 import Footer from "@/components/Footer";
 import { CaseThemeScript, ThemeDial, caseThemeCss } from "@/components/case/CaseTheme";
 import { caseStudyCss } from "@/content/case-study-styles";
@@ -71,7 +71,7 @@ export default function Home() {
                   <CopyEmail />
                   <span className="h-sep" aria-hidden />
                   <a className="h-link" href={RESUME} target="_blank" rel="noopener noreferrer">
-                    <HugeiconsIcon icon={Files02Icon} size={20} strokeWidth={1.5} aria-hidden />
+                    <HugeiconsIcon icon={File01Icon} size={20} strokeWidth={1.5} aria-hidden />
                     <span className="h-lbl">Resume</span>
                     <span className="cs-sr"> (opens in a new tab)</span>
                   </a>

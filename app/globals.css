@@ -146,3 +146,9 @@ body {
 @media (max-width: 767px){ .cs-home .ft-toast{ bottom:calc(96px + env(safe-area-inset-bottom)); } }
 @media (max-width: 399px){ .ft-toast-addr{ display:none; } }
 @media (prefers-reduced-motion: reduce){ .ft-toast{ transition:none; } }
+
+
+/* Scroll reveal (lib/reveal.ts): blocks fade and slide up as they scroll into view */
+html.sr-ready :is(.h-intro > *, .h-xp > h2, .h-exp > li, .h-work > .cs-h2, .h-tabs, .h-card, .tm-head, .tm-stage, .cs:not(.cs-home) .cs-content > :not(.cs-logo):not(.cs-sections):not(.orbit), .cs-rail, .cs-section > :not(.sr-skip), .orbit .cs-part > :not(.cs-sec):not(.cmp), .orbit .cs-sec > *, .orbit .cmp > *, .cs-footerwrap > footer, [data-reveal]):not(.sr-in){ opacity:0; transform:translateY(22px); }
+html.sr-on :is(.h-intro > *, .h-xp > h2, .h-exp > li, .h-work > .cs-h2, .h-tabs, .h-card, .tm-head, .tm-stage, .cs:not(.cs-home) .cs-content > :not(.cs-logo):not(.cs-sections):not(.orbit), .cs-rail, .cs-section > :not(.sr-skip), .orbit .cs-part > :not(.cs-sec):not(.cmp), .orbit .cs-sec > *, .orbit .cmp > *, .cs-footerwrap > footer, [data-reveal]):not(.sr-done){ transition:opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-d, 0s), transform 1s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-d, 0s); }
+@media (prefers-reduced-motion: reduce){ html.sr-ready :is(.h-intro > *, .h-xp > h2, .h-exp > li, .h-work > .cs-h2, .h-tabs, .h-card, .tm-head, .tm-stage, .cs:not(.cs-home) .cs-content > :not(.cs-logo):not(.cs-sections):not(.orbit), .cs-rail, .cs-section > :not(.sr-skip), .orbit .cs-part > :not(.cs-sec):not(.cmp), .orbit .cs-sec > *, .orbit .cmp > *, .cs-footerwrap > footer, [data-reveal]){ opacity:1 !important; transform:none !important; } }
