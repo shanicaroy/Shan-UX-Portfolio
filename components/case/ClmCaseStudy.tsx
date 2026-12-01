@@ -13,7 +13,7 @@ import { CLM_DIAGRAMS } from "@/content/clm-diagrams";
 // meta row filled from the file's "Project details" line.
 const META: { label: string; value: string; scope?: boolean }[] = [
   { label: "Role", value: "Design Lead" },
-  { label: "Timeline", value: "2022" },
+  { label: "Timeline", value: "Mar to Dec 2022" },
   { label: "Product", value: "Web, internal tool" },
   { label: "Scope", value: "Routing, tickets, dashboards", scope: true },
   { label: "Team", value: "3 designers, 20 to 25 engineers, 2 product managers", scope: true },

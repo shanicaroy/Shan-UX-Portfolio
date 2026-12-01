@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Clock01Icon, Moon02Icon, RefreshIcon, Sun03Icon, SunCloud02Icon } from "@hugeicons/core-free-icons";
+import { minCss } from "@/lib/min-css";
 
 /**
  * Light / Warm / Dark theme, on Dubai time.
@@ -405,7 +406,7 @@ export function ThemeDial() {
   );
 }
 
-export const caseThemeCss = `
+export const caseThemeCss = minCss(`
 /* bottom-right button: one contrast icon whose filled half turns with the theme; flat, no shadow */
 .cs-theme{ position:fixed; right:18px; bottom:18px; z-index:60; font-family:var(--inter); color:var(--cs-ink); }
 .cs-theme-trigger{
@@ -478,4 +479,4 @@ html[data-cs-theme="dark"] .ti-contrast .ti-rot{ transform:rotate(180deg); }
   .cs-theme-trigger, .cs-theme-panel, .ti, .ti-contrast .ti-rot{ transition:none !important; }
   .cs-theme-ic{ animation:none; }
 }
-`;
+`);

@@ -5,6 +5,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type Keyboar
 import { HugeiconsIcon } from "@hugeicons/react";
 import { AiMagicIcon, Building03Icon, SquareLock02Icon } from "@hugeicons/core-free-icons";
 import { CORPORATE, PERSONAL, type HomeCard } from "@/components/home/home-data";
+import HomeCover from "@/components/home/HomeCover";
+import LockedCard from "@/components/home/LockedCard";
 
 /**
  * Selected work: Corporate work and Personal builds, as two tabs (the open one
@@ -14,70 +16,35 @@ import { CORPORATE, PERSONAL, type HomeCard } from "@/components/home/home-data"
  */
 
 const TABS = [
-  { id: "corporate", hash: "corporate-work", label: "Corporate work", icon: Building03Icon, cards: CORPORATE },
-  { id: "personal", hash: "personal-builds", label: "Personal builds", icon: AiMagicIcon, cards: PERSONAL },
+  { id: "corporate", label: "Corporate work", icon: Building03Icon, cards: CORPORATE },
+  { id: "personal", label: "Personal builds", icon: AiMagicIcon, cards: PERSONAL },
 ];
 
-function Cover({ card }: { card: HomeCard }) {
-  if (card.shan) {
-    return (
-      <div className="h-cover" role="img" aria-label="Shan 2.0 cover: a glowing yellow orb with two white eyes">
-        <div className="shan-stage" aria-hidden>
-          <span className="shan-orb">
-            <i />
-            <i />
+function Card({ card, index, animate }: { card: HomeCard; index: number; animate: boolean }) {
+  const caption = (
+    <div className="h-cap">
+      <p className="h-meta">{card.meta}</p>
+      <div className="h-titlerow">
+        <h3 className="h-title">{card.title}</h3>
+        {card.nda ? (
+          <span className="h-nda" aria-label="Under NDA">
+            <HugeiconsIcon icon={SquareLock02Icon} size={14} strokeWidth={1.5} aria-hidden />
+            NDA
           </span>
-          <span className="shan-word">
-            <b>Shan 2.0</b>
-            <span>An AI agent that answers on my behalf</span>
-          </span>
-        </div>
+        ) : null}
       </div>
-    );
-  }
-  if (card.image) {
-    return (
-      <div className="h-cover">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/covers/${card.image}`} alt={`${card.title}, case study cover`} loading="lazy" decoding="async" />
-      </div>
-    );
-  }
-  return (
-    <div className="h-cover">
-      <video
-        muted
-        loop
-        playsInline
-        preload="none"
-        poster={`/covers/${card.video}.jpg`}
-        data-src={`/covers/${card.video}.mp4`}
-        aria-label={`${card.title}, case study cover`}
-      />
     </div>
   );
-}
-
-function Card({ card, index, animate }: { card: HomeCard; index: number; animate: boolean }) {
   const body = (
     <>
-      <Cover card={card} />
-      <div className="h-cap">
-        <p className="h-meta">{card.meta}</p>
-        <div className="h-titlerow">
-          <h3 className="h-title">{card.title}</h3>
-          {card.nda ? (
-            <span className="h-nda" aria-label="Under NDA">
-              <HugeiconsIcon icon={SquareLock02Icon} size={14} strokeWidth={1.5} aria-hidden />
-              NDA
-            </span>
-          ) : null}
-        </div>
-      </div>
+      <HomeCover card={card} />
+      {caption}
     </>
   );
   const cls = `h-card${animate ? " is-in" : ""}`;
   const style = { ["--i" as string]: index };
+  // VMware and EY: a password panel over the cover before the case study opens
+  if (card.locked && card.href) return <LockedCard card={card} className={cls} style={style} caption={caption} />;
   // no case study page yet: the card is shown, but it is not a link
   if (!card.href) {
     return (
@@ -117,15 +84,6 @@ export default function HomeWork() {
       ind.style.transition = "";
     }
   }, [open]);
-
-  // Open the tab named in the address (#personal-builds), once.
-  useEffect(() => {
-    const i = TABS.findIndex((t) => `#${t.hash}` === window.location.hash);
-    if (i > 0) {
-      setOpen(i);
-      requestAnimationFrame(() => sectionRef.current?.scrollIntoView());
-    }
-  }, []);
 
   useLayoutEffect(() => {
     moveInd(!animate);
@@ -172,11 +130,6 @@ export default function HomeWork() {
       if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: y, behavior: "instant" as ScrollBehavior });
     });
     if (focus) tabRefs.current[i]?.focus();
-    try {
-      history.replaceState(null, "", `#${TABS[i].hash}`);
-    } catch {
-      /* no-op */
-    }
   };
 
   const onKey = (e: KeyboardEvent, i: number) => {

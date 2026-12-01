@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { DashboardSquare01Icon, File01Icon, UserIcon } from "@hugeicons/core-free-icons";
@@ -11,17 +12,18 @@ import { RESUME } from "@/components/home/home-data";
  * highlight slides to the active item; Theme (the contrast icon) opens the
  * Dubai, UAE dial.
  */
-export default function HomeTabBar() {
+export default function HomeTabBar({ current = "work" }: { current?: "work" | "about" }) {
   const { open, toggle } = useThemeState();
   const barRef = useRef<HTMLElement>(null);
   const indRef = useRef<HTMLSpanElement>(null);
   const workRef = useRef<HTMLAnchorElement>(null);
+  const aboutRef = useRef<HTMLAnchorElement>(null);
   const themeRef = useRef<HTMLButtonElement>(null);
 
   const move = useCallback((instant: boolean) => {
     const bar = barRef.current;
     const ind = indRef.current;
-    const el = open ? themeRef.current : workRef.current;
+    const el = open ? themeRef.current : current === "about" ? aboutRef.current : workRef.current;
     if (!bar || !ind || !el || getComputedStyle(bar).display === "none") return;
     if (instant) ind.style.transition = "none";
     ind.style.width = `${el.offsetWidth}px`;
@@ -30,7 +32,7 @@ export default function HomeTabBar() {
       void ind.offsetWidth;
       ind.style.transition = "";
     }
-  }, [open]);
+  }, [open, current]);
 
   useLayoutEffect(() => move(false), [move]);
   useEffect(() => {
@@ -45,14 +47,24 @@ export default function HomeTabBar() {
   return (
     <nav ref={barRef} className="h-tabbar" aria-label="Site">
       <span ref={indRef} className="h-tabbar-ind" aria-hidden />
-      <a ref={workRef} href="#main" aria-current="page" className={open ? "" : "is-on"}>
+      <Link
+        ref={workRef}
+        href="/"
+        aria-current={current === "work" ? "page" : undefined}
+        className={!open && current === "work" ? "is-on" : ""}
+      >
         <HugeiconsIcon icon={DashboardSquare01Icon} size={24} strokeWidth={1.5} aria-hidden />
         Work
-      </a>
-      <a href="/about">
+      </Link>
+      <Link
+        ref={aboutRef}
+        href="/about"
+        aria-current={current === "about" ? "page" : undefined}
+        className={!open && current === "about" ? "is-on" : ""}
+      >
         <HugeiconsIcon icon={UserIcon} size={24} strokeWidth={1.5} aria-hidden />
         About
-      </a>
+      </Link>
       <a href={RESUME} target="_blank" rel="noopener noreferrer">
         <HugeiconsIcon icon={File01Icon} size={24} strokeWidth={1.5} aria-hidden />
         Resume

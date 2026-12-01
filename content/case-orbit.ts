@@ -1,12 +1,16 @@
-// -------------------------------------------------------------------------
-// ORBIT DESIGN SYSTEM CASE STUDY (v2 content)
-// The author's own design-system document, re-themed to the portfolio brand
-// via CSS-variable overrides (serif display, Inter body, Roboto Mono tokens,
-// off-black inks, accent purple, white surfaces) and poured into the
-// portfolio left-nav shell. Behaviour is in components/CaseToc.tsx.
-// -------------------------------------------------------------------------
+import { minCss } from "@/lib/min-css";
+// ---------------------------------------------------------------------------
+// Orbit Design System case study, on the shared case-study template (Dec 2026).
+//
+// orbitCaseStyles: Orbit's own design-system CSS for the live specimens (its
+// page tokens renamed --ob-* so they never shadow the site's --cs-* theme
+// tokens), then the rules that set the writing in the site's type, colours
+// and spacing. orbitCaseBody: the case study's sections (the old page shell,
+// side menu and header removed; the header's facts became the details row and
+// its table the Overview). orbitRail: the left rail, grouped as before.
+// ---------------------------------------------------------------------------
 
-export const orbitCaseStyles = `.orbit{
+export const orbitCaseStyles = minCss(`.orbit{
   
   --uxp-blue-50:#EFF6FF; --uxp-blue-100:#DBEDFF; --uxp-blue-200:#B5DBFF; --uxp-blue-300:#82C6FF; --uxp-blue-400:#3FB2FF;
   --uxp-blue-500:#00A7FF; --uxp-blue-600:#0A7FEA; --uxp-blue-700:#0068C8; --uxp-blue-800:#0A54A6; --uxp-blue-900:#133F80;
@@ -150,59 +154,59 @@ export const orbitCaseStyles = `.orbit{
   overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
 }.orbit{
   color-scheme: light;
-  --cs-bg: #FFFFFF;
-  --cs-bg-2: #FAFAFC;
-  --cs-panel: #F5F5F7;
-  --cs-text: #1D1D1F;
-  --cs-text-2: #6E6E73;
-  --cs-rule: #E8E8ED;
-  --cs-rule-strong: #C7C7CC;
-  --cs-link: #006CD8;
-  --cs-link-hover: #8E25AA;
-  --cs-focus: #006CD8;
-  --cs-code-bg: #F2F2F5;
-  --cs-pass: #1E7D46;
-  --cs-fail: #C62828;
+  --ob-bg: #FFFFFF;
+  --ob-bg-2: #FAFAFC;
+  --ob-panel: #F5F5F7;
+  --ob-text: #1D1D1F;
+  --ob-text-2: #6E6E73;
+  --ob-rule: #E8E8ED;
+  --ob-rule-strong: #C7C7CC;
+  --ob-link: #006CD8;
+  --ob-link-hover: #8E25AA;
+  --ob-focus: #006CD8;
+  --ob-code-bg: #F2F2F5;
+  --ob-pass: #1E7D46;
+  --ob-fail: #C62828;
 }
 @media (prefers-color-scheme: dark) {.orbit :root:not([data-theme="light"]){
     color-scheme: dark;
-    --cs-bg: #141416; --cs-bg-2: #18181B; --cs-panel: #1C1C1F;
-    --cs-text: #EDEDEA; --cs-text-2: #A6A6A1; --cs-rule: #2E2E32; --cs-rule-strong: #48484A;
-    --cs-link: #5CC6FF; --cs-link-hover: #E6ACF3; --cs-focus: #5CC6FF; --cs-code-bg: #232327;
-    --cs-pass: #6FD39A; --cs-fail: #FF8A8A;
+    --ob-bg: #141416; --ob-bg-2: #18181B; --ob-panel: #1C1C1F;
+    --ob-text: #EDEDEA; --ob-text-2: #A6A6A1; --ob-rule: #2E2E32; --ob-rule-strong: #48484A;
+    --ob-link: #5CC6FF; --ob-link-hover: #E6ACF3; --ob-focus: #5CC6FF; --ob-code-bg: #232327;
+    --ob-pass: #6FD39A; --ob-fail: #FF8A8A;
   }
 }.orbit :root[data-theme="dark"]{
   color-scheme: dark;
-  --cs-bg: #141416; --cs-bg-2: #18181B; --cs-panel: #1C1C1F;
-  --cs-text: #EDEDEA; --cs-text-2: #A6A6A1; --cs-rule: #2E2E32; --cs-rule-strong: #48484A;
-  --cs-link: #5CC6FF; --cs-link-hover: #E6ACF3; --cs-focus: #5CC6FF; --cs-code-bg: #232327;
-  --cs-pass: #6FD39A; --cs-fail: #FF8A8A;
+  --ob-bg: #141416; --ob-bg-2: #18181B; --ob-panel: #1C1C1F;
+  --ob-text: #EDEDEA; --ob-text-2: #A6A6A1; --ob-rule: #2E2E32; --ob-rule-strong: #48484A;
+  --ob-link: #5CC6FF; --ob-link-hover: #E6ACF3; --ob-focus: #5CC6FF; --ob-code-bg: #232327;
+  --ob-pass: #6FD39A; --ob-fail: #FF8A8A;
 }.orbit *, .orbit *::before, .orbit *::after{ box-sizing: border-box; }.orbit [hidden]{ display: none !important; }.orbit{ box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }.orbit{ scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px)); -webkit-text-size-adjust: 100%; }
-@media (prefers-reduced-motion: no-preference) {.orbit{ scroll-behavior: smooth; } }.orbit{ margin: 0; background: var(--cs-bg); color: var(--cs-text); font: 400 1rem/1.65 var(--uxp-font-body); text-rendering: optimizeLegibility; }.orbit img, .orbit svg{ max-width: 100%; }.orbit a{ color: var(--cs-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }.orbit a:hover{ color: var(--cs-link-hover); text-decoration-thickness: 2px; }.orbit :focus-visible{ outline: 2px solid var(--cs-focus); outline-offset: 2px; }.orbit code, .orbit .cs-mono{ font-family: var(--uxp-font-mono); font-size: 0.875em; }.orbit code{ background: var(--cs-code-bg); padding: 0.1em 0.35em; word-break: break-word; }.orbit p{ margin: 0 0 1em; }.orbit h1, .orbit h2, .orbit h3, .orbit h4, .orbit h5{ margin: 0; color: var(--cs-text); }.orbit ul, .orbit ol{ padding-inline-start: 1.25em; margin: 0 0 1em; }.orbit li{ margin-bottom: 0.35em; }.orbit strong{ font-weight: 600; }.orbit .cs-skip{
+@media (prefers-reduced-motion: no-preference) {.orbit{ scroll-behavior: smooth; } }.orbit{ margin: 0; background: var(--ob-bg); color: var(--ob-text); font: 400 1rem/1.65 var(--uxp-font-body); text-rendering: optimizeLegibility; }.orbit img, .orbit svg{ max-width: 100%; }.orbit a{ color: var(--ob-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }.orbit a:hover{ color: var(--ob-link-hover); text-decoration-thickness: 2px; }.orbit :focus-visible{ outline: 2px solid var(--ob-focus); outline-offset: 2px; }.orbit code, .orbit .cs-mono{ font-family: var(--uxp-font-mono); font-size: 0.875em; }.orbit code{ background: var(--ob-code-bg); padding: 0.1em 0.35em; word-break: break-word; }.orbit p{ margin: 0 0 1em; }.orbit h1, .orbit h2, .orbit h3, .orbit h4, .orbit h5{ margin: 0; color: var(--ob-text); }.orbit ul, .orbit ol{ padding-inline-start: 1.25em; margin: 0 0 1em; }.orbit li{ margin-bottom: 0.35em; }.orbit strong{ font-weight: 600; }.orbit .cs-skip{
   position: absolute; inset-inline-start: 16px; top: -100px; z-index: 1000;
   background: var(--uxp-color-bg-inverse); color: var(--uxp-color-text-inverse); padding: 12px 16px; font-weight: 600; text-decoration: none;
-}.orbit .cs-skip:focus{ top: calc(12px + env(safe-area-inset-top, 0px)); color: var(--uxp-color-text-inverse); outline-color: var(--cs-focus); }.orbit .cs-topbar{
+}.orbit .cs-skip:focus{ top: calc(12px + env(safe-area-inset-top, 0px)); color: var(--uxp-color-text-inverse); outline-color: var(--ob-focus); }.orbit .cs-topbar{
   position: fixed; top: 0; inset-inline: 0; z-index: 900;
   padding-top: env(safe-area-inset-top, 0px);
-  background: var(--cs-bg); border-bottom: 1px solid var(--cs-rule);
+  background: var(--ob-bg); border-bottom: 1px solid var(--ob-rule);
 }.orbit .cs-topbar__inner{
   max-width: 1440px; margin: 0 auto; height: 56px; padding: 0 clamp(16px, 4vw, 48px);
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-}.orbit .cs-topbar a{ color: var(--cs-text); text-decoration: none; font-weight: 500; font-size: 0.9375rem; display: inline-flex; align-items: center; min-height: 44px; }.orbit .cs-topbar a:hover{ color: var(--cs-link-hover); }.orbit .cs-topbar__title{ font: 500 0.8125rem/1 var(--uxp-font-mono); color: var(--cs-text-2); }.orbit .cs-progress{ position: absolute; inset-inline-start: 0; bottom: -1px; height: 2px; width: 100%; background: var(--uxp-gradient-brand); transform-origin: left center; transform: scaleX(0); }.orbit [dir="rtl"] .cs-progress{ transform-origin: right center; }.orbit .cs-hero{ max-width: 1440px; margin: 0 auto; padding: calc(56px + clamp(56px, 10vw, 128px)) clamp(16px, 4vw, 48px) clamp(48px, 7vw, 96px); }.orbit .cs-hero__kicker{ font: 500 0.8125rem/1.4 var(--uxp-font-mono); color: var(--cs-text-2); margin: 0 0 24px; }.orbit .cs-hero h1{ margin: 0 0 clamp(24px, 4vw, 40px); max-width: 12ch; }.orbit .cs-hero__thesis{ font: 400 clamp(1.125rem, 1.8vw, 1.375rem)/1.55 var(--uxp-font-body); max-width: 46ch; margin: 0 0 clamp(40px, 6vw, 72px); }.orbit .cs-hero__band{ height: 6px; background: var(--uxp-gradient-brand); margin-bottom: 40px; max-width: 100%; }.orbit .cs-facts{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; margin: 0 0 48px; border-top: 1px solid var(--cs-rule-strong); }.orbit .cs-facts div{ padding: 20px 24px 20px 0; border-bottom: 1px solid var(--cs-rule); }.orbit .cs-facts dt{ font: 500 0.8125rem/1.4 var(--uxp-font-mono); color: var(--cs-text-2); margin-bottom: 8px; }.orbit .cs-facts dd{ margin: 0; font-size: 0.9375rem; line-height: 1.55; }.orbit .cs-shell{ max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) 96px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
+}.orbit .cs-topbar a{ color: var(--ob-text); text-decoration: none; font-weight: 500; font-size: 0.9375rem; display: inline-flex; align-items: center; min-height: 44px; }.orbit .cs-topbar a:hover{ color: var(--ob-link-hover); }.orbit .cs-topbar__title{ font: 500 0.8125rem/1 var(--uxp-font-mono); color: var(--ob-text-2); }.orbit .cs-progress{ position: absolute; inset-inline-start: 0; bottom: -1px; height: 2px; width: 100%; background: var(--uxp-gradient-brand); transform-origin: left center; transform: scaleX(0); }.orbit [dir="rtl"] .cs-progress{ transform-origin: right center; }.orbit .cs-hero{ max-width: 1440px; margin: 0 auto; padding: calc(56px + clamp(56px, 10vw, 128px)) clamp(16px, 4vw, 48px) clamp(48px, 7vw, 96px); }.orbit .cs-hero__kicker{ font: 500 0.8125rem/1.4 var(--uxp-font-mono); color: var(--ob-text-2); margin: 0 0 24px; }.orbit .cs-hero h1{ margin: 0 0 clamp(24px, 4vw, 40px); max-width: 12ch; }.orbit .cs-hero__thesis{ font: 400 clamp(1.125rem, 1.8vw, 1.375rem)/1.55 var(--uxp-font-body); max-width: 46ch; margin: 0 0 clamp(40px, 6vw, 72px); }.orbit .cs-hero__band{ height: 6px; background: var(--uxp-gradient-brand); margin-bottom: 40px; max-width: 100%; }.orbit .cs-facts{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; margin: 0 0 48px; border-top: 1px solid var(--ob-rule-strong); }.orbit .cs-facts div{ padding: 20px 24px 20px 0; border-bottom: 1px solid var(--ob-rule); }.orbit .cs-facts dt{ font: 500 0.8125rem/1.4 var(--uxp-font-mono); color: var(--ob-text-2); margin-bottom: 8px; }.orbit .cs-facts dd{ margin: 0; font-size: 0.9375rem; line-height: 1.55; }.orbit .cs-shell{ max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) 96px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
 @media (min-width: 1024px) {.orbit .cs-shell{ grid-template-columns: 232px minmax(0, 1fr); gap: 64px; } }.orbit .cs-toc{ display: none; }
 @media (min-width: 1024px) {.orbit .cs-toc{ display: block; position: sticky; top: calc(80px + env(safe-area-inset-top, 0px)); align-self: start; max-height: calc(100vh - 100px); overflow-y: auto; padding-bottom: 24px; }
-}.orbit .cs-toc__g{ font: 500 0.8125rem/1.4 var(--uxp-font-mono); color: var(--cs-text-2); margin: 24px 0 8px; }.orbit .cs-toc__g:first-child{ margin-top: 0; }.orbit .cs-toc ul{ list-style: none; padding: 0; margin: 0; }.orbit .cs-toc li{ margin: 0; }.orbit .cs-toc a{ display: block; padding: 6px 0 6px 12px; border-inline-start: 2px solid transparent; color: var(--cs-text-2); text-decoration: none; font-size: 0.875rem; line-height: 1.35; }.orbit .cs-toc a:hover{ color: var(--cs-text); }.orbit .cs-toc a[aria-current="true"]{ color: var(--cs-text); border-inline-start-color: var(--cs-text); font-weight: 600; }.orbit .cs-toc-mobile{ border: 1px solid var(--cs-rule); margin-bottom: 8px; }
-@media (min-width: 1024px) {.orbit .cs-toc-mobile{ display: none; } }.orbit .cs-toc-mobile summary{ cursor: pointer; padding: 12px 16px; font-weight: 600; min-height: 44px; display: flex; align-items: center; }.orbit .cs-toc-mobile .cs-toc{ display: block; position: static; max-height: none; padding: 0 16px 16px; }.orbit .cs-main{ min-width: 0; }.orbit .cs-part{ padding-top: 24px; margin-top: 48px; border-top: 1px solid var(--cs-rule-strong); }.orbit .cs-part:first-child{ margin-top: 0; }.orbit .cs-part__label{ font: 500 0.8125rem/1.4 var(--uxp-font-mono); color: var(--cs-text-2); margin: 0 0 16px; }.orbit .cs-part > h2{ margin-bottom: 20px; max-width: 22ch; }.orbit .cs-lede{ font-size: 1.125rem; line-height: 1.6; max-width: 62ch; color: var(--cs-text); }.orbit .cs-sec{ margin-top: clamp(56px, 7vw, 88px); }.orbit .cs-sec > h3{ margin-bottom: 16px; max-width: 28ch; }.orbit .cs-sec h4{ font: 700 1.125rem/1.35 var(--uxp-font-body); margin: 36px 0 12px; }.orbit .cs-sec h5{ font: 600 1rem/1.4 var(--uxp-font-body); margin: 24px 0 8px; }.orbit .cs-prose{ max-width: 68ch; }.orbit .cs-note{ border-inline-start: 3px solid var(--cs-rule-strong); padding: 4px 0 4px 20px; margin: 24px 0; max-width: 68ch; }.orbit .cs-note p:last-child{ margin-bottom: 0; }.orbit .cs-meta{ font: 500 0.8125rem/1.5 var(--uxp-font-mono); color: var(--cs-text-2); }.orbit .cs-two{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 40px; }
+}.orbit .cs-toc__g{ font: 500 0.8125rem/1.4 var(--uxp-font-mono); color: var(--ob-text-2); margin: 24px 0 8px; }.orbit .cs-toc__g:first-child{ margin-top: 0; }.orbit .cs-toc ul{ list-style: none; padding: 0; margin: 0; }.orbit .cs-toc li{ margin: 0; }.orbit .cs-toc a{ display: block; padding: 6px 0 6px 12px; border-inline-start: 2px solid transparent; color: var(--ob-text-2); text-decoration: none; font-size: 0.875rem; line-height: 1.35; }.orbit .cs-toc a:hover{ color: var(--ob-text); }.orbit .cs-toc a[aria-current="true"]{ color: var(--ob-text); border-inline-start-color: var(--ob-text); font-weight: 600; }.orbit .cs-toc-mobile{ border: 1px solid var(--ob-rule); margin-bottom: 8px; }
+@media (min-width: 1024px) {.orbit .cs-toc-mobile{ display: none; } }.orbit .cs-toc-mobile summary{ cursor: pointer; padding: 12px 16px; font-weight: 600; min-height: 44px; display: flex; align-items: center; }.orbit .cs-toc-mobile .cs-toc{ display: block; position: static; max-height: none; padding: 0 16px 16px; }.orbit .cs-main{ min-width: 0; }.orbit .cs-part{ padding-top: 24px; margin-top: 48px; border-top: 1px solid var(--ob-rule-strong); }.orbit .cs-part:first-child{ margin-top: 0; }.orbit .cs-part__label{ font: 500 0.8125rem/1.4 var(--uxp-font-mono); color: var(--ob-text-2); margin: 0 0 16px; }.orbit .cs-part > h2{ margin-bottom: 20px; max-width: 22ch; }.orbit .cs-lede{ font-size: 1.125rem; line-height: 1.6; max-width: 62ch; color: var(--ob-text); }.orbit .cs-sec{ margin-top: clamp(56px, 7vw, 88px); }.orbit .cs-sec > h3{ margin-bottom: 16px; max-width: 28ch; }.orbit .cs-sec h4{ font: 700 1.125rem/1.35 var(--uxp-font-body); margin: 36px 0 12px; }.orbit .cs-sec h5{ font: 600 1rem/1.4 var(--uxp-font-body); margin: 24px 0 8px; }.orbit .cs-prose{ max-width: 68ch; }.orbit .cs-note{ border-inline-start: 3px solid var(--ob-rule-strong); padding: 4px 0 4px 20px; margin: 24px 0; max-width: 68ch; }.orbit .cs-note p:last-child{ margin-bottom: 0; }.orbit .ob-kicker{ font: 500 0.8125rem/1.5 var(--uxp-font-mono); color: var(--ob-text-2); }.orbit .cs-two{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 40px; }
 @media (min-width: 768px) {.orbit .cs-two{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }.orbit .cs-three{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
-@media (min-width: 768px) {.orbit .cs-three{ grid-template-columns: repeat(3, minmax(0, 1fr)); } }.orbit .cs-block{ border-top: 1px solid var(--cs-rule); padding-top: 16px; }.orbit .cs-block h4, .orbit .cs-block h5{ margin-top: 0; }.orbit .cs-block > h3{ margin: 0 0 var(--uxp-space-2); }.orbit .cs-table-wrap{ position: relative; overflow-x: auto; margin: 20px 0 8px; border-top: 1px solid var(--cs-rule-strong); }.orbit .cs-table-wrap:focus-visible{ outline-offset: 4px; }.orbit .cs-table{ width: 100%; border-collapse: collapse; font-size: 0.9063rem; line-height: 1.5; min-width: 560px; }.orbit .cs-table caption{ text-align: start; font: 500 0.8125rem/1.4 var(--uxp-font-mono); color: var(--cs-text-2); padding: 12px 0; caption-side: top; }.orbit .cs-table th, .orbit .cs-table td{ text-align: start; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--cs-rule); }.orbit .cs-table thead th{ font-weight: 600; font-size: 0.8125rem; color: var(--cs-text-2); }.orbit .cs-table tbody th{ font-weight: 600; }.orbit .cs-table td.num, .orbit .cs-table th.num{ text-align: end; font-family: var(--uxp-font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }.orbit .cs-table code{ white-space: nowrap; }.orbit .cs-pass{ color: var(--cs-pass); font-weight: 600; }.orbit .cs-fail{ color: var(--cs-fail); font-weight: 600; }.orbit .spec{
+@media (min-width: 768px) {.orbit .cs-three{ grid-template-columns: repeat(3, minmax(0, 1fr)); } }.orbit .cs-block{ border-top: 1px solid var(--ob-rule); padding-top: 16px; }.orbit .cs-block h4, .orbit .cs-block h5{ margin-top: 0; }.orbit .cs-block > h3{ margin: 0 0 var(--uxp-space-2); }.orbit .cs-table-wrap{ position: relative; overflow-x: auto; margin: 20px 0 8px; border-top: 1px solid var(--ob-rule-strong); }.orbit .cs-table-wrap:focus-visible{ outline-offset: 4px; }.orbit .cs-table{ width: 100%; border-collapse: collapse; font-size: 0.9063rem; line-height: 1.5; min-width: 560px; }.orbit .cs-table caption{ text-align: start; font: 500 0.8125rem/1.4 var(--uxp-font-mono); color: var(--ob-text-2); padding: 12px 0; caption-side: top; }.orbit .cs-table th, .orbit .cs-table td{ text-align: start; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--ob-rule); }.orbit .cs-table thead th{ font-weight: 600; font-size: 0.8125rem; color: var(--ob-text-2); }.orbit .cs-table tbody th{ font-weight: 600; }.orbit .cs-table td.num, .orbit .cs-table th.num{ text-align: end; font-family: var(--uxp-font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }.orbit .cs-table code{ white-space: nowrap; }.orbit .cs-pass{ color: var(--ob-pass); font-weight: 600; }.orbit .cs-fail{ color: var(--ob-fail); font-weight: 600; }.orbit .spec{
   background: var(--uxp-color-bg-surface); color: var(--uxp-color-text-primary);
-  border: 1px solid var(--cs-rule); margin: 24px 0 12px; font-family: var(--uxp-font-body);
+  border: 1px solid var(--ob-rule); margin: 24px 0 12px; font-family: var(--uxp-font-body);
   color-scheme: light;
 }.orbit .spec :is(h1, .orbit h2, .orbit h3, .orbit h4, .orbit h5, .orbit h6), .orbit .o-modal :is(h1, .orbit h2, .orbit h3, .orbit h4, .orbit h5, .orbit h6){ color: var(--uxp-color-text-primary); }.orbit .spec code, .orbit .o-modal code{ background: var(--uxp-color-bg-subtle); color: var(--uxp-color-text-primary); }.orbit .spec__body{ padding: clamp(20px, 4vw, 40px); }.orbit .spec__body--muted{ background: var(--uxp-color-bg-muted); }.orbit .spec__cap{ margin: 0; padding: 10px 16px; border-top: 1px solid var(--uxp-color-border-subtle); font: 500 0.75rem/1.5 var(--uxp-font-mono); color: var(--uxp-color-text-secondary); background: var(--uxp-color-bg-surface); }.orbit .spec :focus-visible{ outline: var(--uxp-focus-ring-width) solid var(--uxp-focus-ring-color); outline-offset: var(--uxp-focus-ring-offset); }.orbit .spec a{ color: var(--uxp-color-text-link); }.orbit .spec a:hover{ color: var(--uxp-color-text-link-hover); }.orbit .spec-row{ display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }.orbit .spec-row + .spec-row{ margin-top: 20px; }.orbit .spec-stack > * + *{ margin-top: 20px; }.orbit .spec-label{ display: block; font: 500 0.75rem/1.4 var(--uxp-font-mono); color: var(--uxp-color-text-secondary); margin-top: 8px; }.orbit .sw-ramp{ display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0; margin: 12px 0 4px; }
-@media (max-width: 640px) {.orbit .sw-ramp{ grid-template-columns: repeat(5, minmax(0, 1fr)); } }.orbit .sw{ display: flex; flex-direction: column; gap: 2px; font: 500 0.6875rem/1.35 var(--uxp-font-mono); color: var(--uxp-color-text-secondary); }.orbit .sw__fill{ height: 56px; margin-bottom: 6px; }.orbit .sw-ramp .sw:first-child .sw__fill{ border-radius: var(--uxp-radius-sm) 0 0 var(--uxp-radius-sm); }.orbit .sw-ramp .sw:last-child .sw__fill{ border-radius: 0 var(--uxp-radius-sm) var(--uxp-radius-sm) 0; }.orbit .sw--brand{ font-weight: 700; color: var(--uxp-color-text-primary); }.orbit .sw-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }.orbit .sw-chip{ border: 1px solid var(--uxp-color-border-subtle); }.orbit .sw-chip__fill{ height: 72px; }.orbit .sw-chip__meta{ padding: 10px 12px; font-size: 0.8125rem; line-height: 1.45; }.orbit .sw-chip__meta code{ background: none; padding: 0; font-size: 0.75rem; color: var(--uxp-color-text-secondary); }.orbit .grad-bar{ height: 40px; margin: 8px 0; }.orbit .space-bar{ height: 12px; background: var(--uxp-color-action-primary); }.orbit .aa{ margin: 28px 0 0; }.orbit .aa h4{ display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }.orbit .aa .cs-table{ min-width: 520px; }.orbit .aa .cs-table th[scope="row"]{ width: 30%; font-weight: 600; }.orbit .aa .cs-table th[scope="row"] span{ display: block; font: 500 0.75rem/1.4 var(--uxp-font-mono); color: var(--cs-text-2); margin-top: 2px; }.orbit .cmp{ margin-top: clamp(64px, 8vw, 104px); padding-top: 24px; border-top: 1px solid var(--cs-rule); }.orbit .cmp__group{ font: 500 0.8125rem/1.4 var(--uxp-font-mono); color: var(--cs-text-2); margin: 0 0 8px; }.orbit .cmp > h3{ margin-bottom: 8px; }.orbit .cmp__purpose{ font-size: 1.0625rem; max-width: 62ch; }.orbit .cmp dl.cmp__spec{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 24px 0 0; border-top: 1px solid var(--cs-rule); }
-@media (min-width: 768px) {.orbit .cmp dl.cmp__spec{ grid-template-columns: 160px minmax(0, 1fr); } }.orbit .cmp__spec dt{ font-weight: 600; padding: 12px 16px 0 0; }.orbit .cmp__spec dd{ margin: 0; padding: 4px 0 12px; border-bottom: 1px solid var(--cs-rule); max-width: 72ch; }
-@media (min-width: 768px) {.orbit .cmp__spec dt{ padding: 12px 16px 12px 0; border-bottom: 1px solid var(--cs-rule); }.orbit .cmp__spec dd{ padding: 12px 0; } }.orbit .cmp__use{ margin-top: 28px; }.orbit .cmp__use h4{ margin-top: 0; }.orbit .cmp__use ul{ margin-bottom: 0; }.orbit .tok-list{ display: flex; flex-wrap: wrap; gap: 6px 8px; list-style: none; padding: 0; margin: 12px 0 0; }.orbit .tok-list li{ margin: 0; }.orbit .tok-list code{ white-space: nowrap; font-size: 0.75rem; }.orbit .cs-steps{ counter-reset: step; list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 0; border-top: 1px solid var(--cs-rule-strong); }.orbit .cs-steps li{ counter-increment: step; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--cs-rule); margin: 0; }.orbit .cs-steps li::before{ content: counter(step); font: 500 0.875rem/1.6 var(--uxp-font-mono); color: var(--cs-text-2); }.orbit .cs-steps strong{ display: block; }.orbit .cs-roadmap{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--cs-rule-strong); margin-top: 24px; }
-@media (min-width: 768px) {.orbit .cs-roadmap{ grid-template-columns: repeat(3, minmax(0, 1fr)); }.orbit .cs-roadmap > div + div{ border-inline-start: 1px solid var(--cs-rule); padding-inline-start: 24px; } }.orbit .cs-roadmap > div{ padding: 20px 24px 20px 0; border-bottom: 1px solid var(--cs-rule); }.orbit .cs-roadmap h4{ margin: 4px 0 8px; font: 700 1.125rem/1.35 var(--uxp-font-body); }.orbit .cs-colophon{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 24px; }.orbit .cs-colophon dt{ font: 500 0.8125rem/1.4 var(--uxp-font-mono); color: var(--cs-text-2); margin-bottom: 6px; }.orbit .cs-colophon dd{ margin: 0; }.orbit .cs-footer{ max-width: 1440px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 48px) 48px; border-top: 1px solid var(--cs-rule); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; color: var(--cs-text-2); font-size: 0.875rem; }.orbit .cs-footer a{ display: inline-flex; min-height: 44px; align-items: center; }.orbit .o-icon{ width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }.orbit .o-icon *{ vector-effect: non-scaling-stroke; }.orbit .o-icon--20{ width: 20px; height: 20px; }.orbit .o-icon--24{ width: 24px; height: 24px; }.orbit .o-icon--32{ width: 32px; height: 32px; }.orbit .o-icon--48{ width: 48px; height: 48px; }.orbit .o-icon--fill{ fill: currentColor; stroke: none; }.orbit [dir="rtl"] .o-icon--mirror{ transform: scaleX(-1); }.orbit .o-btn{
+@media (max-width: 640px) {.orbit .sw-ramp{ grid-template-columns: repeat(5, minmax(0, 1fr)); } }.orbit .sw{ display: flex; flex-direction: column; gap: 2px; font: 500 0.6875rem/1.35 var(--uxp-font-mono); color: var(--uxp-color-text-secondary); }.orbit .sw__fill{ height: 56px; margin-bottom: 6px; }.orbit .sw-ramp .sw:first-child .sw__fill{ border-radius: var(--uxp-radius-sm) 0 0 var(--uxp-radius-sm); }.orbit .sw-ramp .sw:last-child .sw__fill{ border-radius: 0 var(--uxp-radius-sm) var(--uxp-radius-sm) 0; }.orbit .sw--brand{ font-weight: 700; color: var(--uxp-color-text-primary); }.orbit .sw-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }.orbit .sw-chip{ border: 1px solid var(--uxp-color-border-subtle); }.orbit .sw-chip__fill{ height: 72px; }.orbit .sw-chip__meta{ padding: 10px 12px; font-size: 0.8125rem; line-height: 1.45; }.orbit .sw-chip__meta code{ background: none; padding: 0; font-size: 0.75rem; color: var(--uxp-color-text-secondary); }.orbit .grad-bar{ height: 40px; margin: 8px 0; }.orbit .space-bar{ height: 12px; background: var(--uxp-color-action-primary); }.orbit .aa{ margin: 28px 0 0; }.orbit .aa h4{ display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }.orbit .aa .cs-table{ min-width: 520px; }.orbit .aa .cs-table th[scope="row"]{ width: 30%; font-weight: 600; }.orbit .aa .cs-table th[scope="row"] span{ display: block; font: 500 0.75rem/1.4 var(--uxp-font-mono); color: var(--ob-text-2); margin-top: 2px; }.orbit .cmp{ margin-top: clamp(64px, 8vw, 104px); padding-top: 24px; border-top: 1px solid var(--ob-rule); }.orbit .cmp__group{ font: 500 0.8125rem/1.4 var(--uxp-font-mono); color: var(--ob-text-2); margin: 0 0 8px; }.orbit .cmp > h3{ margin-bottom: 8px; }.orbit .cmp__purpose{ font-size: 1.0625rem; max-width: 62ch; }.orbit .cmp dl.cmp__spec{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 24px 0 0; border-top: 1px solid var(--ob-rule); }
+@media (min-width: 768px) {.orbit .cmp dl.cmp__spec{ grid-template-columns: 160px minmax(0, 1fr); } }.orbit .cmp__spec dt{ font-weight: 600; padding: 12px 16px 0 0; }.orbit .cmp__spec dd{ margin: 0; padding: 4px 0 12px; border-bottom: 1px solid var(--ob-rule); max-width: 72ch; }
+@media (min-width: 768px) {.orbit .cmp__spec dt{ padding: 12px 16px 12px 0; border-bottom: 1px solid var(--ob-rule); }.orbit .cmp__spec dd{ padding: 12px 0; } }.orbit .cmp__use{ margin-top: 28px; }.orbit .cmp__use h4{ margin-top: 0; }.orbit .cmp__use ul{ margin-bottom: 0; }.orbit .tok-list{ display: flex; flex-wrap: wrap; gap: 6px 8px; list-style: none; padding: 0; margin: 12px 0 0; }.orbit .tok-list li{ margin: 0; }.orbit .tok-list code{ white-space: nowrap; font-size: 0.75rem; }.orbit .cs-steps{ counter-reset: step; list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 0; border-top: 1px solid var(--ob-rule-strong); }.orbit .cs-steps li{ counter-increment: step; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--ob-rule); margin: 0; }.orbit .cs-steps li::before{ content: counter(step); font: 500 0.875rem/1.6 var(--uxp-font-mono); color: var(--ob-text-2); }.orbit .cs-steps strong{ display: block; }.orbit .cs-roadmap{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--ob-rule-strong); margin-top: 24px; }
+@media (min-width: 768px) {.orbit .cs-roadmap{ grid-template-columns: repeat(3, minmax(0, 1fr)); }.orbit .cs-roadmap > div + div{ border-inline-start: 1px solid var(--ob-rule); padding-inline-start: 24px; } }.orbit .cs-roadmap > div{ padding: 20px 24px 20px 0; border-bottom: 1px solid var(--ob-rule); }.orbit .cs-roadmap h4{ margin: 4px 0 8px; font: 700 1.125rem/1.35 var(--uxp-font-body); }.orbit .cs-colophon{ display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 24px; }.orbit .cs-colophon dt{ font: 500 0.8125rem/1.4 var(--uxp-font-mono); color: var(--ob-text-2); margin-bottom: 6px; }.orbit .cs-colophon dd{ margin: 0; }.orbit .cs-footer{ max-width: 1440px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 48px) 48px; border-top: 1px solid var(--ob-rule); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; color: var(--ob-text-2); font-size: 0.875rem; }.orbit .cs-footer a{ display: inline-flex; min-height: 44px; align-items: center; }.orbit .o-icon{ width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }.orbit .o-icon *{ vector-effect: non-scaling-stroke; }.orbit .o-icon--20{ width: 20px; height: 20px; }.orbit .o-icon--24{ width: 24px; height: 24px; }.orbit .o-icon--32{ width: 32px; height: 32px; }.orbit .o-icon--48{ width: 48px; height: 48px; }.orbit .o-icon--fill{ fill: currentColor; stroke: none; }.orbit [dir="rtl"] .o-icon--mirror{ transform: scaleX(-1); }.orbit .o-btn{
   position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: var(--uxp-space-2);
   min-height: var(--uxp-target-md); padding: var(--uxp-space-3) var(--uxp-space-6);
   border: var(--uxp-border-1) solid transparent; border-radius: var(--uxp-radius-sm);
@@ -244,149 +248,387 @@ export const orbitCaseStyles = `.orbit{
 @media print {
   @page { size: letter; margin: 0.6in 0.65in 0.75in; }.orbit, .orbit :root:not([data-theme="light"]), .orbit :root[data-theme="dark"]{
     color-scheme: light;
-    --cs-bg: #FFFFFF; --cs-bg-2: #FAFAFC; --cs-panel: #F5F5F7; --cs-text: #1D1D1F; --cs-text-2: #6E6E73;
-    --cs-rule: #E8E8ED; --cs-rule-strong: #C7C7CC; --cs-link: #006CD8; --cs-link-hover: #8E25AA;
-    --cs-focus: #006CD8; --cs-code-bg: #F2F2F5; --cs-pass: #1E7D46; --cs-fail: #C62828;
-  }.orbit{ padding: 0; }.orbit{ font-size: 14.67px; scroll-padding-top: 0; }.orbit{ background: #FFFFFF; color: #1A1A1A; -webkit-print-color-adjust: exact; print-color-adjust: exact; }.orbit .cs-topbar, .orbit .cs-toc, .orbit .cs-toc-mobile, .orbit .cs-skip, .orbit .o-toast-region, .orbit .o-search__kbd, .orbit .cap-screen, .orbit [data-banner-restore], .orbit .cs-footer a{ display: none !important; }.orbit .cs-footer{ padding: 24px 0 0; }.orbit .print-only{ display: block; }.orbit .gt-css{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }.orbit .gt-svg{ display: block; width: 100%; height: 1.08em; overflow: visible; font: inherit; font-weight: 900; letter-spacing: inherit; }.orbit .gt-svg text{ font: inherit; font-weight: 900; letter-spacing: inherit; }.orbit .cap-print{ display: inline; }.orbit .cs-hero{ padding: 0; }.orbit .cs-hero__kicker{ margin-bottom: 14px; }.orbit .cs-hero h1{ max-width: none; font-size: 3.5rem; margin-bottom: 18px; }.orbit .cs-hero__thesis{ font-size: 1.0625rem; margin-bottom: 18px; max-width: 60ch; }.orbit .cs-hero__band{ margin-bottom: 16px; height: 5px; }.orbit .cs-facts{ margin-bottom: 8px; }.orbit .cs-facts div{ padding: 12px 18px 12px 0; }.orbit .cs-hero .cs-table th, .orbit .cs-hero .cs-table td{ padding: 6px 12px 6px 0; }.orbit .cs-hero__print{ font: 500 0.8125rem/1.5 var(--uxp-font-mono); color: #595959; margin: 0 0 20px; }.orbit .cs-shell{ display: block; padding: 0; }.orbit .cs-main{ display: block; }.orbit .cs-part{ break-before: page; border-top: 0; margin-top: 0; padding-top: 0; }.orbit .cmp{ break-before: page; border-top: 0; margin-top: 0; padding-top: 0; }.orbit #f-color, .orbit #f-type, .orbit #f-icons, .orbit #f-writing, .orbit #next{ break-before: page; margin-top: 0; }.orbit .o-card__media{ aspect-ratio: 3 / 1; }.orbit .cs-sec{ margin-top: 40px; }.orbit h1, .orbit h2, .orbit h3, .orbit h4, .orbit h5, .orbit .cs-part__label, .orbit .cmp__group{ break-after: avoid; }.orbit .cs-note, .orbit .cs-block, .orbit .cs-facts div, .orbit .sw-chip, .orbit figure, .orbit .o-banner, .orbit .cs-roadmap > div, .orbit .cs-steps li, .orbit .o-field, .orbit .o-summary, .orbit .spec-row, .orbit .o-modal, .orbit .o-table tr, .orbit .o-acc__item, .orbit .o-fieldset, .orbit .o-cards, .orbit .sw-ramp, .orbit .grid-spec, .orbit .icon-grid figure, .orbit .o-btnbar, .orbit .cs-table tr, .orbit .tok-list, .orbit .o-card, .orbit .elev-row, .orbit .type-faces, .orbit .grad-bar{ break-inside: avoid; }.orbit .aa h4, .orbit .cmp__use h4, .orbit .cmp > h4{ break-after: avoid; }.orbit p, .orbit li{ orphans: 3; widows: 3; }.orbit .cs-two{ grid-template-columns: repeat(2, minmax(0, 1fr)); }.orbit .cs-three{ grid-template-columns: repeat(3, minmax(0, 1fr)); }.orbit .cmp dl.cmp__spec{ grid-template-columns: 130px minmax(0, 1fr); }.orbit .cmp__spec dt{ padding: 8px 16px 8px 0; border-bottom: 1px solid var(--cs-rule); }.orbit .cmp__spec dd{ padding: 8px 0; }.orbit .cs-roadmap{ grid-template-columns: repeat(3, minmax(0, 1fr)); }.orbit .cs-roadmap > div + div{ border-inline-start: 1px solid var(--cs-rule); padding-inline-start: 20px; }.orbit .sw-ramp{ grid-template-columns: repeat(10, minmax(0, 1fr)); }.orbit .sw{ font-size: 0.5625rem; }.orbit .sw__fill{ height: 44px; }.orbit .grid-spec{ grid-template-columns: repeat(12, minmax(0, 1fr)); }.orbit .grid-spec span:nth-child(n+5){ display: flex; }.orbit .cs-table-wrap, .orbit .o-table-scroll{ overflow: visible; }.orbit .cs-table, .orbit .o-table, .orbit .aa .cs-table{ min-width: 0; }.orbit .cs-table{ font-size: 0.8438rem; }.orbit .cs-table th, .orbit .cs-table td{ padding: 8px 12px 8px 0; }.orbit .cs-table code{ white-space: normal; word-break: break-word; }.orbit #f-writing .cs-table th, .orbit #f-writing .cs-table td{ padding: 6px 12px 6px 0; }.orbit #principles .cs-two{ gap: 14px 32px; margin-top: 20px !important; }.orbit #principles .cs-block{ padding-top: 12px; }.orbit #principles .cs-block p{ margin-bottom: 0; }.orbit .o-table td:first-child, .orbit .o-table th:first-child, .orbit .o-table th:nth-child(2), .orbit .o-table td:nth-child(2){ position: static; }.orbit .spec{ margin: 16px 0 10px; break-inside: auto; }.orbit .spec__cap{ break-before: avoid; }.orbit .cmp__purpose{ break-after: avoid; }.orbit .aa{ margin-top: 18px; }.orbit .aa .cs-table th, .orbit .aa .cs-table td{ padding: 6px 12px 6px 0; }.orbit .cmp__use{ margin-top: 18px; }.orbit .cmp > h4{ margin-top: 14px !important; margin-bottom: 0; }.orbit .tok-list{ margin-top: 8px; }.orbit .cs-sec > h3, .orbit .cs-part > h2{ break-inside: avoid; padding-bottom: 150px; margin-bottom: -134px; }.orbit .cs-sec h4, .orbit .cmp__use h4, .orbit .aa h4{ break-inside: avoid; padding-bottom: 90px; margin-bottom: -80px; }.orbit .spec__body{ padding: 20px 24px; }.orbit .icon-grid figure{ padding: 10px 6px; gap: 6px; }.orbit .o-banner{ padding: 12px 14px; }.orbit .o-banner + .o-banner{ margin-top: 8px; }.orbit .o-card{ padding: 20px; }.orbit .o-card--feature{ padding: 24px; }.orbit .spec__body[style*="min-height"]{ min-height: 0 !important; }.orbit .spec__body[style*="padding-top"]{ padding-top: 56px !important; }.orbit .o-lang__list{ display: block !important; position: static; margin-top: 8px; box-shadow: var(--uxp-elevation-1); }.orbit .o-tip__bubble[role="tooltip"]{ display: block !important; }.orbit #mn1{ display: block !important; position: static; margin-top: var(--uxp-space-2); box-shadow: var(--uxp-elevation-1); }.orbit .o-tip{ margin-inline-end: 24px; }.orbit #dlg-delete{ display: block; position: static; margin: 0 28px 28px; width: auto; max-width: 400px; box-shadow: var(--uxp-elevation-2); border: 1px solid var(--uxp-color-border-subtle); }.orbit .o-toast{ animation: none; }.orbit .o-btn__spinner{ animation: none; }.orbit .cs-main ul:not([class]):not([data-loadmore-list]) > li::marker{ content: "-  "; color: #1A1A1A; }.orbit .cs-main ol:not([class]) > li::marker{ content: counter(list-item) "  "; font-family: var(--uxp-font-mono); }
+    --ob-bg: #FFFFFF; --ob-bg-2: #FAFAFC; --ob-panel: #F5F5F7; --ob-text: #1D1D1F; --ob-text-2: #6E6E73;
+    --ob-rule: #E8E8ED; --ob-rule-strong: #C7C7CC; --ob-link: #006CD8; --ob-link-hover: #8E25AA;
+    --ob-focus: #006CD8; --ob-code-bg: #F2F2F5; --ob-pass: #1E7D46; --ob-fail: #C62828;
+  }.orbit{ padding: 0; }.orbit{ font-size: 14.67px; scroll-padding-top: 0; }.orbit{ background: #FFFFFF; color: #1A1A1A; -webkit-print-color-adjust: exact; print-color-adjust: exact; }.orbit .cs-topbar, .orbit .cs-toc, .orbit .cs-toc-mobile, .orbit .cs-skip, .orbit .o-toast-region, .orbit .o-search__kbd, .orbit .cap-screen, .orbit [data-banner-restore], .orbit .cs-footer a{ display: none !important; }.orbit .cs-footer{ padding: 24px 0 0; }.orbit .print-only{ display: block; }.orbit .gt-css{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }.orbit .gt-svg{ display: block; width: 100%; height: 1.08em; overflow: visible; font: inherit; font-weight: 900; letter-spacing: inherit; }.orbit .gt-svg text{ font: inherit; font-weight: 900; letter-spacing: inherit; }.orbit .cap-print{ display: inline; }.orbit .cs-hero{ padding: 0; }.orbit .cs-hero__kicker{ margin-bottom: 14px; }.orbit .cs-hero h1{ max-width: none; font-size: 3.5rem; margin-bottom: 18px; }.orbit .cs-hero__thesis{ font-size: 1.0625rem; margin-bottom: 18px; max-width: 60ch; }.orbit .cs-hero__band{ margin-bottom: 16px; height: 5px; }.orbit .cs-facts{ margin-bottom: 8px; }.orbit .cs-facts div{ padding: 12px 18px 12px 0; }.orbit .cs-hero .cs-table th, .orbit .cs-hero .cs-table td{ padding: 6px 12px 6px 0; }.orbit .cs-hero__print{ font: 500 0.8125rem/1.5 var(--uxp-font-mono); color: #595959; margin: 0 0 20px; }.orbit .cs-shell{ display: block; padding: 0; }.orbit .cs-main{ display: block; }.orbit .cs-part{ break-before: page; border-top: 0; margin-top: 0; padding-top: 0; }.orbit .cmp{ break-before: page; border-top: 0; margin-top: 0; padding-top: 0; }.orbit #f-color, .orbit #f-type, .orbit #f-icons, .orbit #f-writing, .orbit #next{ break-before: page; margin-top: 0; }.orbit .o-card__media{ aspect-ratio: 3 / 1; }.orbit .cs-sec{ margin-top: 40px; }.orbit h1, .orbit h2, .orbit h3, .orbit h4, .orbit h5, .orbit .cs-part__label, .orbit .cmp__group{ break-after: avoid; }.orbit .cs-note, .orbit .cs-block, .orbit .cs-facts div, .orbit .sw-chip, .orbit figure, .orbit .o-banner, .orbit .cs-roadmap > div, .orbit .cs-steps li, .orbit .o-field, .orbit .o-summary, .orbit .spec-row, .orbit .o-modal, .orbit .o-table tr, .orbit .o-acc__item, .orbit .o-fieldset, .orbit .o-cards, .orbit .sw-ramp, .orbit .grid-spec, .orbit .icon-grid figure, .orbit .o-btnbar, .orbit .cs-table tr, .orbit .tok-list, .orbit .o-card, .orbit .elev-row, .orbit .type-faces, .orbit .grad-bar{ break-inside: avoid; }.orbit .aa h4, .orbit .cmp__use h4, .orbit .cmp > h4{ break-after: avoid; }.orbit p, .orbit li{ orphans: 3; widows: 3; }.orbit .cs-two{ grid-template-columns: repeat(2, minmax(0, 1fr)); }.orbit .cs-three{ grid-template-columns: repeat(3, minmax(0, 1fr)); }.orbit .cmp dl.cmp__spec{ grid-template-columns: 130px minmax(0, 1fr); }.orbit .cmp__spec dt{ padding: 8px 16px 8px 0; border-bottom: 1px solid var(--ob-rule); }.orbit .cmp__spec dd{ padding: 8px 0; }.orbit .cs-roadmap{ grid-template-columns: repeat(3, minmax(0, 1fr)); }.orbit .cs-roadmap > div + div{ border-inline-start: 1px solid var(--ob-rule); padding-inline-start: 20px; }.orbit .sw-ramp{ grid-template-columns: repeat(10, minmax(0, 1fr)); }.orbit .sw{ font-size: 0.5625rem; }.orbit .sw__fill{ height: 44px; }.orbit .grid-spec{ grid-template-columns: repeat(12, minmax(0, 1fr)); }.orbit .grid-spec span:nth-child(n+5){ display: flex; }.orbit .cs-table-wrap, .orbit .o-table-scroll{ overflow: visible; }.orbit .cs-table, .orbit .o-table, .orbit .aa .cs-table{ min-width: 0; }.orbit .cs-table{ font-size: 0.8438rem; }.orbit .cs-table th, .orbit .cs-table td{ padding: 8px 12px 8px 0; }.orbit .cs-table code{ white-space: normal; word-break: break-word; }.orbit #f-writing .cs-table th, .orbit #f-writing .cs-table td{ padding: 6px 12px 6px 0; }.orbit #principles .cs-two{ gap: 14px 32px; margin-top: 20px !important; }.orbit #principles .cs-block{ padding-top: 12px; }.orbit #principles .cs-block p{ margin-bottom: 0; }.orbit .o-table td:first-child, .orbit .o-table th:first-child, .orbit .o-table th:nth-child(2), .orbit .o-table td:nth-child(2){ position: static; }.orbit .spec{ margin: 16px 0 10px; break-inside: auto; }.orbit .spec__cap{ break-before: avoid; }.orbit .cmp__purpose{ break-after: avoid; }.orbit .aa{ margin-top: 18px; }.orbit .aa .cs-table th, .orbit .aa .cs-table td{ padding: 6px 12px 6px 0; }.orbit .cmp__use{ margin-top: 18px; }.orbit .cmp > h4{ margin-top: 14px !important; margin-bottom: 0; }.orbit .tok-list{ margin-top: 8px; }.orbit .cs-sec > h3, .orbit .cs-part > h2{ break-inside: avoid; padding-bottom: 150px; margin-bottom: -134px; }.orbit .cs-sec h4, .orbit .cmp__use h4, .orbit .aa h4{ break-inside: avoid; padding-bottom: 90px; margin-bottom: -80px; }.orbit .spec__body{ padding: 20px 24px; }.orbit .icon-grid figure{ padding: 10px 6px; gap: 6px; }.orbit .o-banner{ padding: 12px 14px; }.orbit .o-banner + .o-banner{ margin-top: 8px; }.orbit .o-card{ padding: 20px; }.orbit .o-card--feature{ padding: 24px; }.orbit .spec__body[style*="min-height"]{ min-height: 0 !important; }.orbit .spec__body[style*="padding-top"]{ padding-top: 56px !important; }.orbit .o-lang__list{ display: block !important; position: static; margin-top: 8px; box-shadow: var(--uxp-elevation-1); }.orbit .o-tip__bubble[role="tooltip"]{ display: block !important; }.orbit #mn1{ display: block !important; position: static; margin-top: var(--uxp-space-2); box-shadow: var(--uxp-elevation-1); }.orbit .o-tip{ margin-inline-end: 24px; }.orbit #dlg-delete{ display: block; position: static; margin: 0 28px 28px; width: auto; max-width: 400px; box-shadow: var(--uxp-elevation-2); border: 1px solid var(--uxp-color-border-subtle); }.orbit .o-toast{ animation: none; }.orbit .o-btn__spinner{ animation: none; }.orbit .cs-main ul:not([class]):not([data-loadmore-list]) > li::marker{ content: "-  "; color: #1A1A1A; }.orbit .cs-main ol:not([class]) > li::marker{ content: counter(list-item) "  "; font-family: var(--uxp-font-mono); }
 }
 
-
-
-/* ===== portfolio branding re-theme (Orbit v1 case study) ===== */
+/* =====================================================================
+   Orbit in the shared case-study template (Dec 2026): the same top bar,
+   rail, type scale (12 / 14 / 16 / 18 / 20 / 24, Inter), column, colours,
+   themes and footer as every other case study. The specimens keep Orbit's
+   own look on a white card, as the design system they document.
+   ===================================================================== */
 .orbit{
-  --uxp-font-display:"Newsreader",Georgia,"Times New Roman",serif;
-  --uxp-font-body:"Inter","Helvetica Neue",Arial,sans-serif;
-  --uxp-font-mono:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --uxp-ink-900:#1a1a1d;--uxp-ink-700:#42444d;--uxp-ink-500:#797979;--uxp-ink-400:#a3a3a3;
-  --uxp-color-text-primary:#1a1a1d;
-  --uxp-color-text-link:#7a5ab2;--uxp-color-text-link-hover:#5f4593;--uxp-color-text-link-visited:#5f4593;
-  --cs-bg:#ffffff;--cs-text:#1a1a1d;--cs-text-2:#797979;--cs-rule:#e5e5e5;--cs-rule-strong:#d7d7db;--cs-accent:#7a5ab2;
-  background:#fff;color:#1a1a1d;min-height:100vh;
+  --uxp-font-display: var(--inter);
+  --uxp-font-body: var(--inter);
+  --uxp-font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* the writing around the specimens follows the site's theme */
+  --ob-bg: transparent; --ob-bg-2: var(--cs-surface); --ob-panel: var(--cs-surface);
+  --ob-text: var(--cs-ink); --ob-text-2: var(--cs-muted);
+  --ob-rule: var(--cs-line); --ob-rule-strong: var(--cs-line);
+  --ob-link: var(--cs-ink); --ob-link-hover: var(--cs-chip); --ob-focus: var(--accent);
+  --ob-code-bg: color-mix(in srgb, var(--cs-ink) 7%, transparent);
+  --ob-pass: #1e7d46; --ob-fail: #c62828;
+  margin: 0; padding: 0; background: transparent; color: var(--cs-ink);
+  font: 500 var(--fs-body)/1.62 var(--inter); letter-spacing: -0.018em; scroll-padding-top: 0;
 }
-.orbit, .orbit *{box-sizing:border-box}
-.orbit a{color:#7a5ab2}
-/* editorial heading scale, tuned to the reading column + no pure black */
-.orbit .uxp-text-display-xl{font-size:clamp(40px,6vw,76px)!important;line-height:1.03!important;letter-spacing:-.02em!important;color:#1a1a1d}
-.orbit .uxp-text-heading-1{font-size:clamp(28px,3.6vw,42px)!important;line-height:1.1!important;color:#1a1a1d}
-.orbit .uxp-text-heading-2{font-size:clamp(23px,2.7vw,31px)!important;line-height:1.16!important;color:#1a1a1d}
-.orbit main h4{font-family:var(--uxp-font-body);font-weight:600;color:#42444d}
-/* ===== portfolio case-study shell ===== */
-.orbit .progress{position:fixed;top:0;left:0;height:2px;width:0;background:#7a5ab2;z-index:60}
-.orbit .shellc{max-width:1208px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:250px 1fr;gap:56px}
-@media(max-width:960px){.orbit .shellc{grid-template-columns:1fr;gap:0;padding:0 20px}}
-.orbit aside{position:sticky;top:0;align-self:start;height:100vh;padding:40px 0;display:flex;flex-direction:column;overflow-y:auto}
-.orbit aside::-webkit-scrollbar{width:0}
-@media(max-width:960px){.orbit aside{position:sticky;top:0;z-index:50;height:auto;padding:12px 0;border-bottom:1px solid #e5e5e5;overflow:visible;background:#fff}}
-.orbit .backlink{font-family:'Inter',"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#797979;margin-bottom:14px;display:block;text-decoration:none;transition:color .15s}
-.orbit .backlink:hover{color:#1a1a1d}
-.orbit .kicker{font-family:'Inter',"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7a5ab2;margin-bottom:26px}
-@media(max-width:960px){.orbit .backlink{display:inline;margin:0 16px 0 0}.orbit .kicker{display:inline;margin:0}}
-.orbit .secnav{min-width:0}
-.orbit .secnav summary{display:none;font-family:'Inter',sans-serif;font-size:13px;color:#1a1a1d;cursor:pointer;padding:8px 0;list-style:none}
-.orbit .secnav summary::-webkit-details-marker{display:none}
-@media(max-width:960px){.orbit .secnav summary{display:block}.orbit .secnav summary::after{content:" \\2193";color:#797979}.orbit .secnav[open] summary::after{content:" \\2191"}}
-.orbit .toc{min-width:0}
-.orbit .toc ul{list-style:none;margin:0 0 2px;padding:0;display:flex;flex-direction:column;gap:1px}
-.orbit .toc .cs-toc__g{font-family:'Inter',"Helvetica Neue",Arial,sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#a9a9a9;margin:20px 0 7px;padding-left:14px}
-.orbit .toc .cs-toc__g:first-child{margin-top:0}
-.orbit .toc a{font-family:'Inter',"Helvetica Neue",Arial,sans-serif;font-size:13.5px;color:#797979;display:block;padding:5px 0;border-left:2px solid transparent;padding-left:14px;margin-left:-2px;text-decoration:none;transition:color .15s,border-color .15s;line-height:1.3}
-.orbit .toc a:hover{color:#1a1a1d}
-.orbit .toc a.active{color:#1a1a1d;border-color:#7a5ab2;font-weight:500}
-.orbit main{min-width:0;max-width:820px;padding:44px 0 120px}
-@media(max-width:960px){.orbit main{padding-top:28px}}
-.orbit main .cs-hero{max-width:none!important;margin:0!important;padding:0 0 8px!important}
-.orbit main .cs-hero h1{max-width:none!important}
-.orbit main .cs-part,.orbit main .cmp{margin-top:56px;padding-top:28px;border-top:1px solid #e5e5e5;background:transparent!important}
-.orbit main > .cs-hero + .cs-part,.orbit main .cs-part:first-of-type{border-top:0}
-.orbit main section{background:transparent!important;scroll-margin-top:20px}
-/* kill any leftover doc chrome if present */
-.orbit .cs-topbar{display:none!important}
-.orbit .cs-hero .uxp-text-style-title-gradient,.orbit .cs-hero .gt-css{background:none!important;-webkit-text-fill-color:#1a1a1d!important;color:#1a1a1d!important}
+html[data-cs-theme="dark"] .orbit{ --ob-pass: #6fd39a; --ob-fail: #ff8a8a; }
+.orbit a{ text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
 
-/* ============================================================
-   NARRATIVE LAYER -> case-study template typography.
-   Shanica's writing (breadcrumb, nav, prose, headings, captions,
-   metadata) is aligned to the locked template. The design-system
-   SPECIMENS (.spec/.o-*/.cmp demos, type/color/contrast tables and
-   the .uxp-text-* type specimens) are intentionally left untouched.
-   ============================================================ */
-/* fonts are written as literal stacks (custom props don't resolve in this injected sheet) */
-/* breadcrumb — matches the locked template */
-.orbit .cs-bc{ display:flex; align-items:center; gap:7px; white-space:nowrap; margin-bottom:26px; font-family:Inter, "Helvetica Neue", Arial, sans-serif; }
-.orbit .cs-bc-link{ display:inline-flex; align-items:center; gap:7px; color:#a2a2a2; text-decoration:none; font-size:16px; }
-.orbit .cs-bc-link:hover{ color:#7a5ab2; }
-.orbit .cs-bc-arrow{ width:19px; height:19px; flex:none; }
-.orbit .cs-bc-sep{ color:#cccccc; font-size:16px; }
-.orbit .cs-bc-current{ color:#202124; font-weight:500; font-size:16px; }
-@media(max-width:960px){ .orbit .cs-bc{ display:inline-flex; margin:0 16px 0 0; } }
-/* left section nav — template nav typography */
-.orbit .toc .cs-toc__g{ font-family:Inter, "Helvetica Neue", Arial, sans-serif; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#969696; margin:22px 0 8px; padding-left:0; }
-.orbit .toc .cs-toc__g:first-child{ margin-top:0; }
-.orbit .toc a{ font-family:Inter, "Helvetica Neue", Arial, sans-serif; font-weight:500; font-size:16px; line-height:1.3; color:#acacac; padding:5px 0; border-left:0; margin-left:0; padding-left:0; }
-.orbit .toc a:hover{ color:#7a5ab2; }
-.orbit .toc a.active{ color:#7a5ab2; border-color:transparent; font-weight:500; }
-.orbit .secnav summary{ font-family:Inter, "Helvetica Neue", Arial, sans-serif; }
-/* metadata facts — template label/value */
-.orbit .cs-facts dt{ font-family:Inter, "Helvetica Neue", Arial, sans-serif; font-weight:600; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#969696; }
-.orbit .cs-facts dd{ font-family:Roboto, "Helvetica Neue", Arial, sans-serif; font-size:17px; line-height:1.45; color:#4f4f4f; }
-/* part label + hero kicker */
-.orbit .cs-part__label, .orbit .cs-hero__kicker{ font-family:Inter, "Helvetica Neue", Arial, sans-serif; font-weight:600; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#969696; }
-/* narrative headings -> Georgia. Tag selectors, specimens excluded. */
-.orbit main h1:not(.spec *):not(.o-modal *):not(.cmp *){ font-family:Georgia, "Gelasio", "Times New Roman", serif!important; font-weight:400!important; font-size:44px!important; line-height:1.15!important; letter-spacing:-0.5px!important; color:#42444d!important; }
-.orbit main h2:not(.spec *):not(.o-modal *){ font-family:Georgia, "Gelasio", "Times New Roman", serif!important; font-weight:400!important; font-size:30px!important; line-height:1.2!important; letter-spacing:-0.3px!important; color:#42444d!important; }
-.orbit main h3:not(.spec *):not(.o-modal *){ font-family:Georgia, "Gelasio", "Times New Roman", serif!important; font-weight:400!important; font-size:22px!important; line-height:1.3!important; letter-spacing:-0.2px!important; color:#42444d!important; }
-.orbit main h4:not(.spec *):not(.o-modal *):not(.cmp *){ font-family:Inter, "Helvetica Neue", Arial, sans-serif!important; font-weight:600!important; font-size:15px!important; color:#42444d!important; }
-/* narrative prose -> Times (template body). */
-.orbit .cs-hero__thesis{ font-family:"Times New Roman", "Tinos", Times, serif; font-size:20px; line-height:1.55; color:#464646; }
-.orbit .cs-lede{ font-family:"Times New Roman", "Tinos", Times, serif; font-size:20px; line-height:1.6; color:#464646; }
-.orbit .cs-prose, .orbit .cs-prose p, .orbit .cs-note p, .orbit .cs-part > p{ font-family:"Times New Roman", "Tinos", Times, serif; font-size:18px; line-height:1.6; color:#464646; }
-/* narrative table captions (the .cs-* tables, not .o-table specimens) */
-.orbit .cs-table caption{ font-family:Inter, "Helvetica Neue", Arial, sans-serif; color:#969696; }
-/* narrative inline links use the template accent */
-.orbit .cs-prose a, .orbit .cs-note a, .orbit .cs-lede a, .orbit .cs-hero__thesis a{ color:#7a5ab2; }
-`;
+/* parts and sections: the part title is a section heading (20px, purple chip); its sections are 18px */
+.orbit .cs-part{ margin-top: 80px; padding-top: 0; border-top: 0; }
+.orbit .cs-part:first-child{ margin-top: 0; }
+.orbit .cs-part > .cs-h2{ max-width: none; margin: 0; }
+.orbit .cs-part > .cs-h2 + *{ margin-top: 20px; }
+.orbit .cs-sec{ margin-top: 64px; scroll-margin-top: 112px; }
+.orbit .cs-part > .cs-h2 + .cs-sec{ margin-top: 32px; }
+.orbit h3.ob-h3{ max-width: none; margin: 0 0 14px; font: 600 var(--fs-lead)/1.4 var(--inter); letter-spacing: -0.02em; color: var(--cs-ink); }
+.orbit .cs-sec h4, .orbit .cs-block h4, .orbit .cs-roadmap h4, .orbit .aa h4, .orbit .cmp__use h4{ margin: 32px 0 10px; font: 600 var(--fs-body)/1.4 var(--inter); letter-spacing: -0.02em; color: var(--cs-ink); }
+.orbit .cs-block h4, .orbit .cs-roadmap h4{ margin-top: 0; }
+.orbit .cs-sec h5{ margin: 24px 0 8px; font: 600 var(--fs-sm)/1.4 var(--inter); color: var(--cs-ink); }
 
-export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
-<div class="shellc">
-  <aside>
-    <nav class="cs-bc" aria-label="Breadcrumb"><a class="cs-bc-link" href="/#work"><svg class="cs-bc-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 19l-7-7 7-7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>Work</a><span class="cs-bc-sep" aria-hidden="true">/</span><span class="cs-bc-current">Orbit</span></nav>
-    <details class="secnav" open>
-      <summary>Sections</summary>
-      <nav class="toc" aria-label="Case study sections"><p class="cs-toc__g">Why Orbit exists</p><ul><li><a href="#problem">The gradient problem</a></li><li><a href="#threshold">When to systematize</a></li><li><a href="#scope">Scope of the library</a></li><li><a href="#where">Architecture</a></li></ul><p class="cs-toc__g">Foundations</p><ul><li><a href="#f-tokens">Tokens</a></li><li><a href="#f-a11y">Accessibility</a></li><li><a href="#f-color">Color</a></li><li><a href="#f-type">Typography</a></li><li><a href="#f-space">Spacing</a></li><li><a href="#f-layout">Layout and direction</a></li><li><a href="#f-shape">Shape</a></li><li><a href="#f-elevation">Elevation and layers</a></li><li><a href="#f-motion">Motion</a></li><li><a href="#f-icons">Icons</a></li><li><a href="#f-writing">Writing</a></li></ul><p class="cs-toc__g">Components</p><ul><li><a href="#c-button">Button</a></li><li><a href="#c-link">Link</a></li><li><a href="#c-menu">Menu</a></li><li><a href="#c-tabs">Tabs</a></li><li><a href="#c-side-nav">Side nav</a></li><li><a href="#c-pagination">Pagination</a></li><li><a href="#c-language-switcher">Language switcher</a></li><li><a href="#c-text-field">Text field</a></li><li><a href="#c-select">Select</a></li><li><a href="#c-checkbox">Checkbox</a></li><li><a href="#c-radio-group">Radio group</a></li><li><a href="#c-switch">Switch</a></li><li><a href="#c-segmented-control">Segmented control</a></li><li><a href="#c-search">Search</a></li><li><a href="#c-banner">Banner</a></li><li><a href="#c-toast">Toast</a></li><li><a href="#c-badge">Badge</a></li><li><a href="#c-tooltip">Tooltip</a></li><li><a href="#c-card">Card</a></li><li><a href="#c-accordion">Accordion</a></li><li><a href="#c-modal">Modal</a></li><li><a href="#c-data-table">Data table</a></li></ul><p class="cs-toc__g">Governance</p><ul><li><a href="#gov-roles">Roles</a></li><li><a href="#gov-flow">Contribution process</a></li><li><a href="#gov-gates">Contribution criteria</a></li><li><a href="#gov-lifecycle">Component lifecycle</a></li><li><a href="#waitlist">Component backlog</a></li><li><a href="#gov-measure">Adoption metrics</a></li></ul><p class="cs-toc__g">Adoption and impact</p><ul><li><a href="#adoption">Adoption</a></li><li><a href="#changed">Impact</a></li><li><a href="#learned">Learnings</a></li><li><a href="#next">Roadmap</a></li></ul></nav>
-    </details>
-  </aside>
-  <main>
-<header class="cs-hero" id="top">
-  <p class="cs-hero__kicker">Case study / UXPective design system</p>
-  <h1 class="uxp-text-display-xl"><span class="uxp-text-style-title-gradient gt-css">Orbit Design System</span><svg class="gt-svg" aria-hidden="true" focusable="false"><defs><linearGradient id="gt-hero" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#008AD1"/><stop offset="0.5" stop-color="#C648E6"/><stop offset="1" stop-color="#C86E00"/></linearGradient></defs><text x="0" y="0.82em" fill="url(#gt-hero)">Orbit Design System</text></svg></h1>
-  <p class="cs-hero__thesis">Orbit is the design system behind UXPective: the foundations, components and rules every UXPective screen is built from. It is built to WCAG 2.1 AA for text, keyboard, focus and screen readers, with a lighter brand palette where the look calls for it.</p>
-  <p class="print-only cs-hero__print">Interactive version, with every specimen live: work.shanicaroy.com/work/orbit-design-system</p>
-  <div class="cs-hero__band" aria-hidden="true"></div>
-  <dl class="cs-facts">
-    <div><dt>Role</dt><dd>Designer and maintainer of Orbit, founder of UXPective</dd></div>
-    <div><dt>Surfaces</dt><dd>UXPective website, cohort landing pages and the cohort application form</dd></div>
-    <div><dt>Scope</dt><dd>11 foundations, 22 components, 182 tokens and a contribution model</dd></div>
-    <div><dt>Source</dt><dd>One token file feeding the Figma library and the coded components</dd></div>
-    <div><dt>Accessibility</dt><dd>WCAG 2.1 AA for text, keyboard, focus and screen readers, with 6 documented color exceptions</dd></div>
-  </dl>
+/* text: the same body as the other case studies */
+.orbit .cs-prose, .orbit .cs-note, .orbit .cs-part > p{ max-width: none; }
+.orbit .cs-prose, .orbit .cs-prose p, .orbit .cs-note p, .orbit .cs-part > p, .orbit .cs-block p, .orbit .cs-roadmap p, .orbit .cmp__use li, .orbit .cs-sec > ul li, .orbit .cs-sec > ol li{
+  font: 500 var(--fs-body)/1.62 var(--inter); letter-spacing: -0.018em; color: var(--cs-ink);
+}
+.orbit .cs-part > p.cs-part__label{ margin: 0 0 6px; font: 500 var(--fs-sm)/1.4 var(--inter); letter-spacing: 0; text-transform: none; color: var(--cs-muted); }
+.orbit .cs-prose p{ margin: 0; }
+.orbit .cs-prose p + p{ margin-top: 16px; }
+.orbit p.cs-prose{ margin: 16px 0 0; }
+.orbit .cs-lede{ max-width: none; font: 400 var(--fs-lead)/1.5 var(--inter); letter-spacing: -0.02em; color: var(--cs-muted); }
+.orbit .cs-note{ margin: 24px 0 0; padding: 16px 20px; border: 0; border-radius: var(--r-group, 12px); background: color-mix(in srgb, var(--cs-ink) 4%, transparent); }
+.orbit .cs-note strong{ font-weight: 600; }
+.orbit .ob-kicker, .orbit .cmp__group, .orbit .cs-colophon dt{ margin: 0 0 6px; font: 500 var(--fs-cap)/1.4 var(--inter); letter-spacing: 0; color: var(--cs-muted); }
+.orbit code{ font-size: var(--fs-sm); border-radius: 6px; }
+.orbit .cs-table code, .orbit .tok-list code, .orbit .spec code, .orbit .spec__cap code, .orbit .cmp__spec code{ font-size: var(--fs-cap); }
+
+/* side-by-side blocks: no rules above them, only space */
+.orbit .cs-two, .orbit .cs-three{ margin-top: 24px; gap: 24px 32px; }
+.orbit .cs-block{ border-top: 0; padding-top: 0; }
+.orbit .cs-roadmap{ border-top: 0; gap: 24px 32px; }
+.orbit .cs-roadmap > div{ border: 0 !important; padding: 0 !important; }
+.orbit .cs-colophon{ gap: 16px 32px; }
+.orbit .cs-colophon dd{ margin: 0; font: 500 var(--fs-body)/1.5 var(--inter); color: var(--cs-ink); }
+
+/* tables: the site's table, at 14px for these denser ones */
+.orbit .cs-table-wrap{ margin: 24px 0 0; border-top: 0; }
+.orbit .cs-table{ font: 500 var(--fs-sm)/1.5 var(--inter); letter-spacing: -0.01em; }
+.orbit .cs-table caption{ padding: 0 0 10px; font: 500 var(--fs-cap)/1.4 var(--inter); color: var(--cs-muted); }
+.orbit .cs-table th, .orbit .cs-table td{ padding: 12px 16px 12px 0; border-bottom: 1px solid var(--cs-line); font: 500 var(--fs-sm)/1.5 var(--inter); letter-spacing: -0.01em; color: var(--cs-ink); }
+.orbit .cs-table tbody th, .orbit .cs-table td:first-child{ font-weight: 600; }
+.orbit .cs-table thead th{ font-weight: 600; font-size: var(--fs-sm); color: var(--cs-muted); }
+.orbit .cs-table tbody tr:last-child > *{ border-bottom: 0; }
+.orbit .cs-table td.num, .orbit .cs-table th.num{ font-family: var(--inter); font-variant-numeric: tabular-nums; }
+
+/* component pages */
+.orbit .cmp{ margin-top: 80px; padding-top: 0; border-top: 0; scroll-margin-top: 112px; }
+.orbit .cmp > h3.ob-h3{ margin-bottom: 8px; }
+.orbit .cmp__purpose{ max-width: none; margin: 0; font: 400 var(--fs-lead)/1.5 var(--inter); letter-spacing: -0.02em; color: var(--cs-muted); }
+.orbit .cmp__spec dt{ font: 600 var(--fs-sm)/1.5 var(--inter); color: var(--cs-ink); }
+.orbit .cmp__spec dd{ font: 500 var(--fs-body)/1.6 var(--inter); color: var(--cs-ink); }
+
+/* specimens: Orbit's own look on a white card with the site's hairline, square corners;
+   the caption sits on the card in the site's caption type */
+.orbit .spec{ margin: 24px 0 0; border-radius: 0; }
+.orbit .spec__cap{ font: 500 var(--fs-cap)/1.5 var(--inter); letter-spacing: 0; }
+.orbit .spec-label{ font-family: var(--inter); }
+.orbit .spec + .spec{ margin-top: 16px; }
+.orbit [id]{ scroll-margin-top: 112px; }
+
+@media (max-width: 767px){
+  .orbit .cs-part{ margin-top: 72px; }
+  .orbit .cs-sec{ margin-top: 48px; }
+  .orbit .cmp{ margin-top: 56px; }
+}
+`);
+
+export const orbitSubtitle = "Orbit is the design system behind UXPective: the foundations, components and rules every UXPective screen is built from.";
+
+export const orbitMeta = [
+  {
+    "label": "Role",
+    "value": "Designer and maintainer of Orbit, founder of UXPective"
+  },
+  {
+    "label": "Surfaces",
+    "value": "UXPective website, cohort landing pages and the cohort application form"
+  },
+  {
+    "label": "Scope",
+    "value": "11 foundations, 22 components, 182 tokens and a contribution model"
+  },
+  {
+    "label": "Source",
+    "value": "One token file feeding the Figma library and the coded components"
+  },
+  {
+    "label": "Accessibility",
+    "value": "WCAG 2.1 AA for text, keyboard, focus and screen readers, with 6 documented color exceptions"
+  }
+] as const;
+
+export const orbitRail = [
+  {
+    "id": "overview",
+    "label": "Overview"
+  },
+  {
+    "id": "problem",
+    "label": "The gradient problem",
+    "group": "Why Orbit exists"
+  },
+  {
+    "id": "threshold",
+    "label": "When to systematize",
+    "group": "Why Orbit exists"
+  },
+  {
+    "id": "scope",
+    "label": "Scope of the library",
+    "group": "Why Orbit exists"
+  },
+  {
+    "id": "where",
+    "label": "Architecture",
+    "group": "Why Orbit exists"
+  },
+  {
+    "id": "f-tokens",
+    "label": "Tokens",
+    "group": "Foundations"
+  },
+  {
+    "id": "f-a11y",
+    "label": "Accessibility",
+    "group": "Foundations"
+  },
+  {
+    "id": "f-color",
+    "label": "Color",
+    "group": "Foundations"
+  },
+  {
+    "id": "f-type",
+    "label": "Typography",
+    "group": "Foundations"
+  },
+  {
+    "id": "f-space",
+    "label": "Spacing",
+    "group": "Foundations"
+  },
+  {
+    "id": "f-layout",
+    "label": "Layout and direction",
+    "group": "Foundations"
+  },
+  {
+    "id": "f-shape",
+    "label": "Shape",
+    "group": "Foundations"
+  },
+  {
+    "id": "f-elevation",
+    "label": "Elevation and layers",
+    "group": "Foundations"
+  },
+  {
+    "id": "f-motion",
+    "label": "Motion",
+    "group": "Foundations"
+  },
+  {
+    "id": "f-icons",
+    "label": "Icons",
+    "group": "Foundations"
+  },
+  {
+    "id": "f-writing",
+    "label": "Writing",
+    "group": "Foundations"
+  },
+  {
+    "id": "c-button",
+    "label": "Button",
+    "group": "Components"
+  },
+  {
+    "id": "c-link",
+    "label": "Link",
+    "group": "Components"
+  },
+  {
+    "id": "c-menu",
+    "label": "Menu",
+    "group": "Components"
+  },
+  {
+    "id": "c-tabs",
+    "label": "Tabs",
+    "group": "Components"
+  },
+  {
+    "id": "c-side-nav",
+    "label": "Side nav",
+    "group": "Components"
+  },
+  {
+    "id": "c-pagination",
+    "label": "Pagination",
+    "group": "Components"
+  },
+  {
+    "id": "c-language-switcher",
+    "label": "Language switcher",
+    "group": "Components"
+  },
+  {
+    "id": "c-text-field",
+    "label": "Text field",
+    "group": "Components"
+  },
+  {
+    "id": "c-select",
+    "label": "Select",
+    "group": "Components"
+  },
+  {
+    "id": "c-checkbox",
+    "label": "Checkbox",
+    "group": "Components"
+  },
+  {
+    "id": "c-radio-group",
+    "label": "Radio group",
+    "group": "Components"
+  },
+  {
+    "id": "c-switch",
+    "label": "Switch",
+    "group": "Components"
+  },
+  {
+    "id": "c-segmented-control",
+    "label": "Segmented control",
+    "group": "Components"
+  },
+  {
+    "id": "c-search",
+    "label": "Search",
+    "group": "Components"
+  },
+  {
+    "id": "c-banner",
+    "label": "Banner",
+    "group": "Components"
+  },
+  {
+    "id": "c-toast",
+    "label": "Toast",
+    "group": "Components"
+  },
+  {
+    "id": "c-badge",
+    "label": "Badge",
+    "group": "Components"
+  },
+  {
+    "id": "c-tooltip",
+    "label": "Tooltip",
+    "group": "Components"
+  },
+  {
+    "id": "c-card",
+    "label": "Card",
+    "group": "Components"
+  },
+  {
+    "id": "c-accordion",
+    "label": "Accordion",
+    "group": "Components"
+  },
+  {
+    "id": "c-modal",
+    "label": "Modal",
+    "group": "Components"
+  },
+  {
+    "id": "c-data-table",
+    "label": "Data table",
+    "group": "Components"
+  },
+  {
+    "id": "gov-roles",
+    "label": "Roles",
+    "group": "Governance"
+  },
+  {
+    "id": "gov-flow",
+    "label": "Contribution process",
+    "group": "Governance"
+  },
+  {
+    "id": "gov-gates",
+    "label": "Contribution criteria",
+    "group": "Governance"
+  },
+  {
+    "id": "gov-lifecycle",
+    "label": "Component lifecycle",
+    "group": "Governance"
+  },
+  {
+    "id": "waitlist",
+    "label": "Component backlog",
+    "group": "Governance"
+  },
+  {
+    "id": "gov-measure",
+    "label": "Adoption metrics",
+    "group": "Governance"
+  },
+  {
+    "id": "adoption",
+    "label": "Adoption",
+    "group": "Adoption and impact"
+  },
+  {
+    "id": "changed",
+    "label": "Impact",
+    "group": "Adoption and impact"
+  },
+  {
+    "id": "learned",
+    "label": "Learnings",
+    "group": "Adoption and impact"
+  },
+  {
+    "id": "next",
+    "label": "Roadmap",
+    "group": "Adoption and impact"
+  }
+];
+
+export const orbitCaseBody = `<section class="cs-part cs-section" id="overview" aria-labelledby="overview-h">
+  <h2 id="overview-h" class="cs-h2">Overview</h2>
+  <div class="cs-prose"><p>It is built to WCAG 2.1 AA for text, keyboard, focus and screen readers, with a lighter brand palette where the look calls for it.</p></div>
   <div class="cs-table-wrap" role="region" tabindex="0" aria-label="What Orbit changed"><table class="cs-table "><caption>What Orbit changed</caption><thead><tr><th scope="col">Measure</th><th scope="col" class="num">Before Orbit</th><th scope="col" class="num">With Orbit</th></tr></thead><tbody><tr><th scope="row">Blues shipping across screens</th><td class="num">3</td><td class="num">1</td></tr>
 <tr><th scope="row">Text field versions in use</th><td class="num">3</td><td class="num">1</td></tr>
 <tr><th scope="row">Days to compose a new screen from existing parts</th><td class="num">5</td><td class="num">1</td></tr>
 <tr><th scope="row">Components with an accessibility checklist</th><td class="num">None</td><td class="num">22 of 22</td></tr>
 <tr><th scope="row">Contrast pairs at WCAG 2.1 AA (the rest documented as exceptions)</th><td class="num">Unchecked</td><td class="num">28 of 34</td></tr>
 </tbody></table></div>
-</header>
+</section>
 
-  
-  <div class="cs-main">
-    <details class="cs-toc-mobile"><summary>Sections</summary></details>
-    
-<section class="cs-part" id="framing" aria-labelledby="framing-h">
+<section class="cs-part cs-section" id="framing" aria-labelledby="framing-h">
   <p class="cs-part__label">Part 1 of 5</p>
-  <h2 id="framing-h" class="uxp-text-heading-1">Why Orbit exists</h2>
+  <h2 id="framing-h" class="cs-h2">Why Orbit exists</h2>
 
   <div class="cs-sec" id="problem">
-    <h3 class="uxp-text-heading-2">The gradient problem</h3>
+    <h3 class="ob-h3">The gradient problem</h3>
     <div class="cs-prose">
       <p>On one screen the brand gradient ran blue to purple to orange. On the next it ran orange to purple to blue. Same three colors, reversed, three weeks apart, both designed by me.</p>
       <p>That was the symptom that stopped feeling like a one-off. Once I started looking, it kept happening. Three near-identical blues were drifting across screens. Form fields were rebuilt every time a new screen needed one, with different padding, different focus rings and three different ideas of what “required” looked like. The logo’s three colors were being pulled apart and used as flat palettes, as if the gradient between them had never existed.</p>
@@ -414,7 +656,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
   </div>
 
   <div class="cs-sec" id="threshold">
-    <h3 class="uxp-text-heading-2">When to systematize</h3>
+    <h3 class="ob-h3">When to systematize</h3>
     <p class="cs-prose">Most small projects don’t earn one. A design system has to be built, maintained and documented, and that only pays back once the cost of not having one crosses a threshold. Three signals made the threshold clear.</p>
     <div class="cs-three">
       <div class="cs-block"><h4>Surfaces I maintained alone</h4><p>Up to three or four, I could hold the whole UI in my head. Past that, every new screen started from a screenshot of the last one and inherited every uncorrected error in it.</p></div>
@@ -425,7 +667,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
   </div>
 
   <div class="cs-sec" id="scope">
-    <h3 class="uxp-text-heading-2">Scope of the library</h3>
+    <h3 class="ob-h3">Scope of the library</h3>
     <p class="cs-prose">Orbit holds foundations (the decisions every screen depends on) and components (patterns that recur). Everything else stays local to its screen.</p>
     <div class="cs-two">
       <div class="cs-block"><h4>In the system</h4><ul><li>11 foundations, starting with tokens and accessibility</li><li>22 components, each documented the same way and each with an accessibility checklist</li><li>Gradient tokens: the brand mark belongs here, not in pages</li><li>Form patterns: labels, validation, error summary</li><li>Interface writing rules</li><li>A contribution process and a component lifecycle</li></ul></div>
@@ -435,7 +677,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
   </div>
 
   <div class="cs-sec" id="where">
-    <h3 class="uxp-text-heading-2">Architecture</h3>
+    <h3 class="ob-h3">Architecture</h3>
     <p class="cs-prose">One token source feeds two consumers, and names match across all three. If the code button has <code>variant="primary"</code>, the Figma component’s variant is Primary. A Figma-only variant for a single mock is the first step of drift, so new variants follow the same contribution process in both places.</p>
     <div class="cs-table-wrap" role="region" tabindex="0" aria-label="Orbit’s layers"><table class="cs-table "><caption>Orbit’s layers</caption><thead><tr><th scope="col">Layer</th><th scope="col">Lives in</th><th scope="col">Who changes it</th></tr></thead><tbody><tr><th scope="row">Token source</th><td>One JSON file, primitives and semantics</td><td>Owner</td></tr>
 <tr><th scope="row">Design library</th><td>Figma variables, text styles and components</td><td>Owner and contributors, against the acceptance criteria</td></tr>
@@ -446,14 +688,14 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
   </div>
 </section>
     
-<section class="cs-part" id="foundations" aria-labelledby="found-h">
+<section class="cs-part cs-section" id="foundations" aria-labelledby="found-h">
   <p class="cs-part__label">Part 2 of 5</p>
-  <h2 id="found-h" class="uxp-text-heading-1">Eleven foundations</h2>
+  <h2 id="found-h" class="cs-h2">Eleven foundations</h2>
   <p class="cs-lede">Tokens, accessibility, color, typography, spacing, layout and direction, shape, elevation and layers, motion, icons and writing. Every component is composed from these, so a change here reaches every component.</p>
   
 <div class="cs-sec" id="f-tokens">
   <p class="cmp__group">Foundation 1 of 11</p>
-  <h3 class="uxp-text-heading-2">Tokens</h3>
+  <h3 class="ob-h3">Tokens</h3>
   
   <p class="cs-prose">Every visual decision in Orbit is a token, and every token sits in one of three tiers. Components and screens only ever reach the middle one.</p>
   <div class="cs-table-wrap" role="region" tabindex="0" aria-label="Token tiers"><table class="cs-table "><caption>Token tiers</caption><thead><tr><th scope="col">Tier</th><th scope="col">What it holds</th><th scope="col">Example</th><th scope="col">Who uses it</th></tr></thead><tbody><tr><th scope="row">Primitive</th><td>Raw values with no opinion</td><td><code>uxp-blue-700</code>, <code>uxp-space-4</code></td><td>Semantic tokens only</td></tr>
@@ -498,7 +740,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </div>
 <div class="cs-sec" id="f-a11y">
   <p class="cmp__group">Foundation 2 of 11</p>
-  <h3 class="uxp-text-heading-2">Accessibility</h3>
+  <h3 class="ob-h3">Accessibility</h3>
   
   <p class="cs-prose">Orbit is built to WCAG 2.1 AA for text, keyboard operation, focus, names and announcements. A small set of brand colors (the interface blue, field edges and placeholders) is deliberately lighter than AA for a cleaner look; each is listed below as a documented exception. Where AAA is easy (44px targets, reduced motion), Orbit takes it by default.</p>
   <div class="cs-table-wrap" role="region" tabindex="0" aria-label="Accessibility tokens and system rules"><table class="cs-table "><caption>Accessibility tokens and system rules</caption><thead><tr><th scope="col">Rule</th><th scope="col">Token or behavior</th><th scope="col">Criterion</th></tr></thead><tbody><tr><th scope="row">Body text, labels, helper text and errors at least 4.5:1</th><td>Text tokens resolve to ink-500 or darker, or to status 700 stops</td><td>1.4.3</td></tr>
@@ -530,7 +772,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </div>
 <div class="cs-sec" id="f-color">
   <p class="cmp__group">Foundation 3 of 11</p>
-  <h3 class="uxp-text-heading-2">Color</h3>
+  <h3 class="ob-h3">Color</h3>
   
   <p class="cs-prose">Three primaries from the brand mark, three decorative secondaries, eight cool neutrals, four status families and three gradients. The palette expresses personality; the status layer communicates state; they stay separate on purpose. Every stop has a job, which is what makes contrast predictable.</p>
   <div class="cs-table-wrap" role="region" tabindex="0" aria-label="Stop usage"><table class="cs-table "><caption>Stop usage</caption><thead><tr><th scope="col">Stop</th><th scope="col">Used for</th><th scope="col">Notes</th></tr></thead><tbody><tr><th scope="row">500</th><td>Brand mark, decorative fills, illustration</td><td>The brand colors. Logotypes are exempt from contrast, so the mark keeps them exactly.</td></tr>
@@ -636,7 +878,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </div>
 <div class="cs-sec" id="f-type">
   <p class="cmp__group">Foundation 4 of 11</p>
-  <h3 class="uxp-text-heading-2">Typography</h3>
+  <h3 class="ob-h3">Typography</h3>
   
   <p class="cs-prose">Three typefaces, each with one job. Satoshi does the talking, Inter does the working, JetBrains Mono does the labeling. Two faces would leave eyebrows, tokens and data nowhere to go but italics or all caps. Four would make someone choose between faces for buttons, and the system would lose its authority.</p>
   <div class="spec"><div class="spec__body"><div class="type-faces">
@@ -676,7 +918,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </div>
 <div class="cs-sec" id="f-space">
   <p class="cmp__group">Foundation 5 of 11</p>
-  <h3 class="uxp-text-heading-2">Spacing</h3>
+  <h3 class="ob-h3">Spacing</h3>
   
   <p class="cs-prose">A 4px base. Eleven steps for components and three for section rhythm. Every padding, margin and gap uses a step from the scale, so designers choose a step rather than a pixel value.</p>
   <div class="cs-table-wrap" role="region" tabindex="0" aria-label="Spacing scale"><table class="cs-table "><caption>Spacing scale</caption><thead><tr><th scope="col">Token</th><th scope="col" class="num">px</th><th scope="col">Scale</th></tr></thead><tbody><tr><th scope="row"><code>uxp-space-1</code></th><td class="num">4</td><td><div class="space-bar" style="width:4px" aria-hidden="true"></div></td></tr>
@@ -706,7 +948,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </div>
 <div class="cs-sec" id="f-layout">
   <p class="cmp__group">Foundation 6 of 11</p>
-  <h3 class="uxp-text-heading-2">Layout and direction</h3>
+  <h3 class="ob-h3">Layout and direction</h3>
   
   <p class="cs-prose">A 12-column grid that becomes 8 on tablet and 4 on mobile. Same logic on every surface, 1280px maximum content width. Past 1440px the page stops growing and the margins absorb the rest.</p>
   <div class="cs-table-wrap" role="region" tabindex="0" aria-label="Breakpoints"><table class="cs-table "><caption>Breakpoints</caption><thead><tr><th scope="col">Token</th><th scope="col">Range (px)</th><th scope="col" class="num">Columns</th><th scope="col" class="num">Margin</th><th scope="col" class="num">Gutter</th></tr></thead><tbody><tr><th scope="row"><code>uxp-bp-xs</code></th><td>0 to 479</td><td class="num">4</td><td class="num">16</td><td class="num">12</td></tr>
@@ -725,7 +967,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </div>
 <div class="cs-sec" id="f-shape">
   <p class="cmp__group">Foundation 7 of 11</p>
-  <h3 class="uxp-text-heading-2">Shape</h3>
+  <h3 class="ob-h3">Shape</h3>
   
   <p class="cs-prose">One firm radius for every control and container: 4px. Inner marks inside a control use 2px, and full rounding is kept for shapes that are round by nature. Hierarchy comes from elevation and weight, not from corners.</p>
   <div class="cs-table-wrap" role="region" tabindex="0" aria-label="Radius and border tokens"><table class="cs-table "><caption>Radius and border tokens</caption><thead><tr><th scope="col">Token</th><th scope="col" class="num">Value</th><th scope="col">Used for</th></tr></thead><tbody><tr><th scope="row"><code>uxp-radius-none</code></th><td class="num">0</td><td>Full-bleed bands, tables inside scroll regions</td></tr>
@@ -739,7 +981,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </div>
 <div class="cs-sec" id="f-elevation">
   <p class="cmp__group">Foundation 8 of 11</p>
-  <h3 class="uxp-text-heading-2">Elevation and layers</h3>
+  <h3 class="ob-h3">Elevation and layers</h3>
   
   <p class="cs-prose">Five elevations, each describing how a surface relates to the page. Used sparingly, so elevation keeps its meaning.</p>
   <div class="spec"><div class="spec__body spec__body--muted"><div class="elev-row">
@@ -757,7 +999,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </div>
 <div class="cs-sec" id="f-motion">
   <p class="cmp__group">Foundation 9 of 11</p>
-  <h3 class="uxp-text-heading-2">Motion</h3>
+  <h3 class="ob-h3">Motion</h3>
   
   <p class="cs-prose">Motion in Orbit answers something a person did: opening, expanding, confirming, switching. Nothing moves on its own.</p>
   <div class="cs-table-wrap" role="region" tabindex="0" aria-label="Motion tokens"><table class="cs-table "><caption>Motion tokens</caption><thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Used for</th></tr></thead><tbody><tr><th scope="row"><code>uxp-motion-duration-xs</code></th><td>100ms</td><td>Opacity changes; the only duration kept under reduced motion</td></tr>
@@ -772,7 +1014,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </div>
 <div class="cs-sec" id="f-icons">
   <p class="cmp__group">Foundation 10 of 11</p>
-  <h3 class="uxp-text-heading-2">Icons</h3>
+  <h3 class="ob-h3">Icons</h3>
   
   <p class="cs-prose">One set, drawn on a 24-unit grid with a 1.5px stroke and 2 units of inner padding. Functional, never decorative. Strokes stay 1.5px at every size (non-scaling stroke), so a 16px icon doesn’t thin out to a hairline.</p>
   <div class="spec"><div class="spec__body"><div class="spec-row" style="gap:32px;align-items:end"><figure style="margin:0;display:grid;justify-items:center;gap:6px"><svg class="o-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><figcaption class="spec-label" style="margin:0">16</figcaption></figure><figure style="margin:0;display:grid;justify-items:center;gap:6px"><svg class="o-icon o-icon--20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><figcaption class="spec-label" style="margin:0">20</figcaption></figure><figure style="margin:0;display:grid;justify-items:center;gap:6px"><svg class="o-icon o-icon--24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><figcaption class="spec-label" style="margin:0">24</figcaption></figure><figure style="margin:0;display:grid;justify-items:center;gap:6px"><svg class="o-icon o-icon--32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><figcaption class="spec-label" style="margin:0">32</figcaption></figure><figure style="margin:0;display:grid;justify-items:center;gap:6px"><svg class="o-icon o-icon--48" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><figcaption class="spec-label" style="margin:0">48</figcaption></figure></div></div><p class="spec__cap">Sizes: 16 inline, 20 UI, 24 navigation, 32 emphasis, 48 feature.</p></div>
@@ -784,7 +1026,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </div>
 <div class="cs-sec" id="f-writing">
   <p class="cmp__group">Foundation 11 of 11</p>
-  <h3 class="uxp-text-heading-2">Writing</h3>
+  <h3 class="ob-h3">Writing</h3>
   
   <p class="cs-prose">Interfaces are read before they’re used, so words are part of the system. Orbit’s voice is UXPective’s: direct and outcome-driven. Every element of text does one job, and every component’s examples on this page follow these rules.</p>
   <div class="cs-table-wrap" role="region" tabindex="0" aria-label="Interface writing rules"><table class="cs-table "><caption>Interface writing rules</caption><thead><tr><th scope="col">Element</th><th scope="col">Write</th><th scope="col">Not</th></tr></thead><tbody><tr><th scope="row">Buttons</th><td>The verb for what happens: “Save changes”, “Submit application”</td><td>“Submit”, “OK”, “Click here”</td></tr>
@@ -805,9 +1047,9 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </div>
 </section>
     
-<section class="cs-part" id="components" aria-labelledby="cmp-h">
+<section class="cs-part cs-section" id="components" aria-labelledby="cmp-h">
   <p class="cs-part__label">Part 3 of 5</p>
-  <h2 id="cmp-h" class="uxp-text-heading-1">Twenty-two components</h2>
+  <h2 id="cmp-h" class="cs-h2">Twenty-two components</h2>
   <p class="cs-lede">Every page below reads the same way: purpose, a live specimen, the spec, when to use it and when not to, the seven-row accessibility checklist, and the tokens it consumes. Every specimen is the real component, built from the tokens on this page, and every one can be used with a keyboard and a screen reader.</p>
   <div class="cs-table-wrap" role="region" tabindex="0" aria-label="Components by group"><table class="cs-table "><caption>Components by group</caption><thead><tr><th scope="col">Group</th><th scope="col">Components</th></tr></thead><tbody><tr><th scope="row">Actions</th><td><a href="#c-button">Button</a>, <a href="#c-link">Link</a>, <a href="#c-menu">Menu</a></td></tr>
 <tr><th scope="row">Navigation</th><td><a href="#c-tabs">Tabs</a>, <a href="#c-side-nav">Side nav</a>, <a href="#c-pagination">Pagination</a>, <a href="#c-language-switcher">Language switcher</a></td></tr>
@@ -819,7 +1061,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
   
 <section class="cmp" id="c-button" aria-labelledby="c-button-h">
   <p class="cmp__group">Actions</p>
-  <h3 id="c-button-h" class="uxp-text-heading-2">Button</h3>
+  <h3 id="c-button-h" class="ob-h3">Button</h3>
   <p class="cmp__purpose">Starts an action on the current page: saving, submitting, opening, deleting. Four variants and three sizes.</p>
   
 <div class="spec">
@@ -870,7 +1112,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-link" aria-labelledby="c-link-h">
   <p class="cmp__group">Actions</p>
-  <h3 id="c-link-h" class="uxp-text-heading-2">Link</h3>
+  <h3 id="c-link-h" class="ob-h3">Link</h3>
   <p class="cmp__purpose">Takes someone to another URL or another place on the page. Two forms: inline, inside a sentence, and standalone, on its own line.</p>
   
 <div class="spec">
@@ -900,7 +1142,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-menu" aria-labelledby="c-menu-h">
   <p class="cmp__group">Actions</p>
-  <h3 id="c-menu-h" class="uxp-text-heading-2">Menu</h3>
+  <h3 id="c-menu-h" class="ob-h3">Menu</h3>
   <p class="cmp__purpose">A short list of actions on one thing, opened from a button. It keeps three or more secondary actions out of the way without hiding what they are.</p>
   
 <div class="spec">
@@ -945,7 +1187,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-tabs" aria-labelledby="c-tabs-h">
   <p class="cmp__group">Navigation</p>
-  <h3 id="c-tabs-h" class="uxp-text-heading-2">Tabs</h3>
+  <h3 id="c-tabs-h" class="ob-h3">Tabs</h3>
   <p class="cmp__purpose">Switches between views of the same thing without leaving the page. Three to seven tabs, horizontal only: a vertical list of destinations is Side nav.</p>
   
 <div class="spec">
@@ -986,7 +1228,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-side-nav" aria-labelledby="c-side-nav-h">
   <p class="cmp__group">Navigation</p>
-  <h3 id="c-side-nav-h" class="uxp-text-heading-2">Side nav</h3>
+  <h3 id="c-side-nav-h" class="ob-h3">Side nav</h3>
   <p class="cmp__purpose">Moves between pages or sections that each have their own URL, such as documentation.</p>
   
 <div class="spec">
@@ -1024,7 +1266,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-pagination" aria-labelledby="c-pagination-h">
   <p class="cmp__group">Navigation</p>
-  <h3 id="c-pagination-h" class="uxp-text-heading-2">Pagination</h3>
+  <h3 id="c-pagination-h" class="ob-h3">Pagination</h3>
   <p class="cmp__purpose">Moves through a long, ordered set. Two patterns: numbered and load more. There is no infinite scroll.</p>
   
 <div class="spec">
@@ -1075,7 +1317,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-language-switcher" aria-labelledby="c-language-switcher-h">
   <p class="cmp__group">Navigation</p>
-  <h3 id="c-language-switcher-h" class="uxp-text-heading-2">Language switcher</h3>
+  <h3 id="c-language-switcher-h" class="ob-h3">Language switcher</h3>
   <p class="cmp__purpose">Opens the same page in another language. A disclosure button with a list of links, because changing language is navigation, and navigation is a link.</p>
   
 <div class="spec">
@@ -1112,7 +1354,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-text-field" aria-labelledby="c-text-field-h">
   <p class="cmp__group">Inputs</p>
-  <h3 id="c-text-field-h" class="uxp-text-heading-2">Text field</h3>
+  <h3 id="c-text-field-h" class="ob-h3">Text field</h3>
   <p class="cmp__purpose">Collects free text: names, emails, URLs, longer answers. The component that was rebuilt three times before Orbit existed. One component, one validation pattern, every form.</p>
   
 <div class="spec">
@@ -1176,7 +1418,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-select" aria-labelledby="c-select-h">
   <p class="cmp__group">Inputs</p>
-  <h3 id="c-select-h" class="uxp-text-heading-2">Select</h3>
+  <h3 id="c-select-h" class="ob-h3">Select</h3>
   <p class="cmp__purpose">Picks one value from a list too long for radios.</p>
   
 <div class="spec">
@@ -1215,7 +1457,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-checkbox" aria-labelledby="c-checkbox-h">
   <p class="cmp__group">Inputs</p>
-  <h3 id="c-checkbox-h" class="uxp-text-heading-2">Checkbox</h3>
+  <h3 id="c-checkbox-h" class="ob-h3">Checkbox</h3>
   <p class="cmp__purpose">Turns one or more independent options on or off.</p>
   
 <div class="spec">
@@ -1256,7 +1498,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-radio-group" aria-labelledby="c-radio-group-h">
   <p class="cmp__group">Inputs</p>
-  <h3 id="c-radio-group-h" class="uxp-text-heading-2">Radio group</h3>
+  <h3 id="c-radio-group-h" class="ob-h3">Radio group</h3>
   <p class="cmp__purpose">Picks exactly one option from a short list where every option should stay visible. Segmented control is built on it.</p>
   
 <div class="spec">
@@ -1290,7 +1532,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-switch" aria-labelledby="c-switch-h">
   <p class="cmp__group">Inputs</p>
-  <h3 id="c-switch-h" class="uxp-text-heading-2">Switch</h3>
+  <h3 id="c-switch-h" class="ob-h3">Switch</h3>
   <p class="cmp__purpose">Turns a single setting on or off, and the change takes effect immediately. If it needs a Save button, it’s a Checkbox.</p>
   
 <div class="spec">
@@ -1323,7 +1565,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-segmented-control" aria-labelledby="c-segmented-control-h">
   <p class="cmp__group">Inputs</p>
-  <h3 id="c-segmented-control-h" class="uxp-text-heading-2">Segmented control</h3>
+  <h3 id="c-segmented-control-h" class="ob-h3">Segmented control</h3>
   <p class="cmp__purpose">Switches between two to four mutually exclusive modes of one view, like table density.</p>
   
 <div class="spec">
@@ -1358,7 +1600,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-search" aria-labelledby="c-search-h">
   <p class="cmp__group">Inputs</p>
-  <h3 id="c-search-h" class="uxp-text-heading-2">Search</h3>
+  <h3 id="c-search-h" class="ob-h3">Search</h3>
   <p class="cmp__purpose">Finds things by typing, with suggestions and filters. The input is a combobox; the rest is a contract about what happens as you type.</p>
   
 <div class="spec">
@@ -1399,7 +1641,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-banner" aria-labelledby="c-banner-h">
   <p class="cmp__group">Feedback</p>
-  <h3 id="c-banner-h" class="uxp-text-heading-2">Banner</h3>
+  <h3 id="c-banner-h" class="ob-h3">Banner</h3>
   <p class="cmp__purpose">An inline message about the page or section it sits in. It stays until the situation changes or someone dismisses it.</p>
   
 <div class="spec">
@@ -1431,7 +1673,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-toast" aria-labelledby="c-toast-h">
   <p class="cmp__group">Feedback</p>
-  <h3 id="c-toast-h" class="uxp-text-heading-2">Toast</h3>
+  <h3 id="c-toast-h" class="ob-h3">Toast</h3>
   <p class="cmp__purpose">A short confirmation of something someone just did. It never carries the only copy of important information.</p>
   
 <div class="spec">
@@ -1461,7 +1703,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-badge" aria-labelledby="c-badge-h">
   <p class="cmp__group">Feedback</p>
-  <h3 id="c-badge-h" class="uxp-text-heading-2">Badge</h3>
+  <h3 id="c-badge-h" class="ob-h3">Badge</h3>
   <p class="cmp__purpose">A short, static label for status or category.</p>
   
 <div class="spec">
@@ -1494,7 +1736,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-tooltip" aria-labelledby="c-tooltip-h">
   <p class="cmp__group">Feedback</p>
-  <h3 id="c-tooltip-h" class="uxp-text-heading-2">Tooltip</h3>
+  <h3 id="c-tooltip-h" class="ob-h3">Tooltip</h3>
   <p class="cmp__purpose">A short text label or description that appears on hover and focus. Never interactive, never the only place information lives.</p>
   
 <div class="spec">
@@ -1529,7 +1771,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-card" aria-labelledby="c-card-h">
   <p class="cmp__group">Containers</p>
-  <h3 id="c-card-h" class="uxp-text-heading-2">Card</h3>
+  <h3 id="c-card-h" class="ob-h3">Card</h3>
   <p class="cmp__purpose">Groups one item’s content so it can sit in a collection. Four variants, because the structure inside genuinely differs.</p>
   
 <div class="spec">
@@ -1576,7 +1818,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-accordion" aria-labelledby="c-accordion-h">
   <p class="cmp__group">Containers</p>
-  <h3 id="c-accordion-h" class="uxp-text-heading-2">Accordion</h3>
+  <h3 id="c-accordion-h" class="ob-h3">Accordion</h3>
   <p class="cmp__purpose">Shows and hides sections of long, parallel content. Built on the heading-plus-button pattern so each section is a real heading.</p>
   
 <div class="spec">
@@ -1617,7 +1859,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-modal" aria-labelledby="c-modal-h">
   <p class="cmp__group">Containers</p>
-  <h3 id="c-modal-h" class="uxp-text-heading-2">Modal</h3>
+  <h3 id="c-modal-h" class="ob-h3">Modal</h3>
   <p class="cmp__purpose">Interrupts to ask for a decision or a short task, then gets out of the way. Built on the native <code>&lt;dialog&gt;</code> element.</p>
   
 <div class="spec">
@@ -1663,7 +1905,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 <section class="cmp" id="c-data-table" aria-labelledby="c-data-table-h">
   <p class="cmp__group">Data</p>
-  <h3 id="c-data-table-h" class="uxp-text-heading-2">Data table</h3>
+  <h3 id="c-data-table-h" class="ob-h3">Data table</h3>
   <p class="cmp__purpose">Compares rows of structured data. Orbit standardizes the layout and behavior; each screen supplies its own column definitions.</p>
   
 <div class="spec">
@@ -1729,13 +1971,13 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
 </section>
 </section>
     
-<section class="cs-part" id="governance" aria-labelledby="gov-h">
+<section class="cs-part cs-section" id="governance" aria-labelledby="gov-h">
   <p class="cs-part__label">Part 4 of 5</p>
-  <h2 id="gov-h" class="uxp-text-heading-1">Governance</h2>
+  <h2 id="gov-h" class="cs-h2">Governance</h2>
   <p class="cs-lede">Orbit has a single owner today. As UXPective moves toward senior contributors running parts of the platform, this model lets contributors propose, build and review components while the system stays consistent.</p>
 
   <div class="cs-sec" id="gov-roles">
-    <h3 class="uxp-text-heading-2">Roles</h3>
+    <h3 class="ob-h3">Roles</h3>
     <div class="cs-table-wrap" role="region" tabindex="0" aria-label="Who does what"><table class="cs-table "><caption>Who does what</caption><thead><tr><th scope="col">Role</th><th scope="col">Today</th><th scope="col">Responsible for</th></tr></thead><tbody><tr><th scope="row">Owner</th><td>Shanica</td><td>Foundations, token values, final decisions on proposals</td></tr>
 <tr><th scope="row">Contributor</th><td>Senior contributors, as they join</td><td>Proposing, building, documenting and testing components against the acceptance criteria</td></tr>
 <tr><th scope="row">Accessibility reviewer</th><td>A contributor who didn’t build the component</td><td>Signing off the AA checklist and the test protocol. Authors never certify their own work.</td></tr>
@@ -1749,7 +1991,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
   </div>
 
   <div class="cs-sec" id="gov-flow">
-    <h3 class="uxp-text-heading-2">Contribution process</h3>
+    <h3 class="ob-h3">Contribution process</h3>
     <ol class="cs-steps">
       <li><div><strong>Propose</strong>Open a proposal with screenshots of the pattern on three shipped screens, or two plus the one about to ship.</div></li>
       <li><div><strong>Entry review</strong>The proposal is checked against the entry criteria below. If it doesn’t meet them, the pattern stays local and is added to the backlog with what it’s missing.</div></li>
@@ -1761,7 +2003,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
   </div>
 
   <div class="cs-sec" id="gov-gates">
-    <h3 class="uxp-text-heading-2">Contribution criteria</h3>
+    <h3 class="ob-h3">Contribution criteria</h3>
     <div class="cs-two">
       <div class="cs-block"><h4>Entry criteria</h4><ol><li>Is it on at least three shipped screens?</li><li>Does it carry behavior that’s easy to get wrong (keyboard, focus, validation, announcements), or at least three real variants?</li><li>Is composing it from existing components worse than naming it?</li></ol></div>
       <div class="cs-block"><h4>Acceptance criteria</h4><ul><li>Anatomy, variants, sizes and states written</li><li>“Use it when” and “Don’t use it when” written</li><li>All seven accessibility rows filled, none deleted</li><li>Semantic tokens only; the lint finds no raw values or primitives</li><li>Figma and code names match</li><li>Test protocol passed on the built component</li><li>Examples follow the Writing foundation</li></ul></div>
@@ -1769,7 +2011,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
   </div>
 
   <div class="cs-sec" id="gov-lifecycle">
-    <h3 class="uxp-text-heading-2">Component lifecycle</h3>
+    <h3 class="ob-h3">Component lifecycle</h3>
     <p class="cs-prose">Every component and token carries one of four states, shown as a badge on its docs page.</p>
     <div class="cs-table-wrap" role="region" tabindex="0" aria-label="Lifecycle states"><table class="cs-table "><caption>Lifecycle states</caption><thead><tr><th scope="col">State</th><th scope="col">Means</th><th scope="col">Can screens use it?</th></tr></thead><tbody><tr><th scope="row"><span class="o-badge o-badge--neutral">Draft</span></th><td>Being built against the acceptance criteria</td><td>No</td></tr>
 <tr><th scope="row"><span class="o-badge o-badge--info">Beta</span></th><td>Meets the acceptance criteria, not yet proven on shipped screens; details may change</td><td>Yes, with the owner informed</td></tr>
@@ -1780,7 +2022,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
   </div>
 
   <div class="cs-sec" id="waitlist">
-    <h3 class="uxp-text-heading-2">Component backlog</h3>
+    <h3 class="ob-h3">Component backlog</h3>
     <p class="cs-prose">Patterns that have been proposed but don’t meet the entry criteria yet, with what each one needs.</p>
     <div class="cs-table-wrap" role="region" tabindex="0" aria-label="Backlog"><table class="cs-table "><caption>Backlog</caption><thead><tr><th scope="col">Pattern</th><th scope="col">Covered today by</th><th scope="col">Needed to proceed</th></tr></thead><tbody><tr><th scope="row">Date picker</th><td>The native date input (a Text field configuration)</td><td>A range-selection use case on a shipped screen</td></tr>
 <tr><th scope="row">Popover</th><td>Tooltip for text, Menu for actions</td><td>Interactive content that has to float and isn’t a list of actions</td></tr>
@@ -1790,7 +2032,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
   </div>
 
   <div class="cs-sec" id="gov-measure">
-    <h3 class="uxp-text-heading-2">Adoption metrics</h3>
+    <h3 class="ob-h3">Adoption metrics</h3>
     <p class="cs-prose">These signals show whether screens are built from Orbit or drifting back to one-off decisions.</p>
     <div class="cs-table-wrap" role="region" tabindex="0" aria-label="Adoption signals"><table class="cs-table "><caption>Adoption signals</caption><thead><tr><th scope="col">Signal</th><th scope="col">Measured by</th></tr></thead><tbody><tr><th scope="row">Token coverage</th><td>Share of color, space and type values in code and Figma that resolve to a token, from the lint and Figma’s detached-style count</td></tr>
 <tr><th scope="row">One-offs</th><td>Local components living outside the library</td></tr>
@@ -1801,13 +2043,13 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
   </div>
 </section>
     
-<section class="cs-part" id="shipping" aria-labelledby="ship-h">
+<section class="cs-part cs-section" id="shipping" aria-labelledby="ship-h">
   <p class="cs-part__label">Part 5 of 5</p>
-  <h2 id="ship-h" class="uxp-text-heading-1">Adoption and impact</h2>
+  <h2 id="ship-h" class="cs-h2">Adoption and impact</h2>
   <p class="cs-lede">How Orbit moved from a library to the default way UXPective screens are built.</p>
 
   <div class="cs-sec" id="adoption">
-    <h3 class="uxp-text-heading-2">Adoption</h3>
+    <h3 class="ob-h3">Adoption</h3>
     <div class="cs-three">
       <div class="cs-block"><h4>Docs that mirror the tokens</h4><p>The internal docs page reads in the same order as Part 4. Writing it is what surfaces the holes: the moment a usage rule can’t be described cleanly, the component isn’t done.</p></div>
       <div class="cs-block"><h4>Figma that mirrors code</h4><p>Same component, prop and variant names. They drift the moment a Figma-only variant appears for one mock, so variants follow the contribution process in both places.</p></div>
@@ -1816,7 +2058,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
   </div>
 
   <div class="cs-sec" id="changed">
-    <h3 class="uxp-text-heading-2">Impact</h3>
+    <h3 class="ob-h3">Impact</h3>
     <div class="cs-prose">
       <p>A new screen takes a day, down from about five. “A day” means a screen composed from existing components with new copy and imagery; a screen with a new interactive module still takes most of the week, and that’s the right number. There is one blue, one text field, and no wrong version of the gradient.</p>
       <p>Accessibility moved into the foundations. Every component has an accessibility checklist, every contrast pair is calculated from the tokens, and the few colors that are lighter than AA on purpose are listed as documented exceptions rather than left implicit.</p>
@@ -1825,7 +2067,7 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
   </div>
 
   <div class="cs-sec" id="learned">
-    <h3 class="uxp-text-heading-2">Learnings</h3>
+    <h3 class="ob-h3">Learnings</h3>
     <div class="cs-two">
       <div class="cs-block"><h4>Accessibility belongs in the foundations</h4><p>Focus, contrast and announcements touch every component. Built into tokens and system behavior, every component inherits them instead of each one being retrofitted.</p></div>
       <div class="cs-block"><h4>Keep the icon set small</h4><p>I started with 60 icons and 22 were used. The rest made the set harder to scan, so the library now holds 36.</p></div>
@@ -1835,17 +2077,17 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
   </div>
 
   <div class="cs-sec" id="next">
-    <h3 class="uxp-text-heading-2">Roadmap</h3>
+    <h3 class="ob-h3">Roadmap</h3>
     <div class="cs-roadmap">
-      <div><p class="cs-meta">Theme</p><h4>Dark mode</h4><p>A remap of the semantic layer, not a redesign, because components never touch primitives. Every gradient stop re-tuned for near-black, every status family re-balanced to stay equal in weight.</p></div>
-      <div><p class="cs-meta">Theme</p><h4>Print</h4><p>Cohort documents use a sibling style (Roboto, maroon headings, a gradient-line header) that isn’t in Orbit yet. Until it is, the one-identity claim covers digital screens only. Next, documents join as a theme on the same primitives.</p></div>
-      <div><p class="cs-meta">Tooling</p><h4>Contribution at scale</h4><p>The token lint and detached-instance reports run automatically on every change, before a reviewer looks at it.</p></div>
+      <div><p class="ob-kicker">Theme</p><h4>Dark mode</h4><p>A remap of the semantic layer, not a redesign, because components never touch primitives. Every gradient stop re-tuned for near-black, every status family re-balanced to stay equal in weight.</p></div>
+      <div><p class="ob-kicker">Theme</p><h4>Print</h4><p>Cohort documents use a sibling style (Roboto, maroon headings, a gradient-line header) that isn’t in Orbit yet. Until it is, the one-identity claim covers digital screens only. Next, documents join as a theme on the same primitives.</p></div>
+      <div><p class="ob-kicker">Tooling</p><h4>Contribution at scale</h4><p>The token lint and detached-instance reports run automatically on every change, before a reviewer looks at it.</p></div>
     </div>
     <p class="cs-prose" style="margin-top:32px">Orbit is maintained as a living system: foundations change through the contribution process, and components move through the lifecycle above.</p>
   </div>
 
   <div class="cs-sec" id="colophon">
-    <h3 class="uxp-text-heading-2">Credits</h3>
+    <h3 class="ob-h3">Credits</h3>
     <dl class="cs-colophon">
       <div><dt>Author</dt><dd>Shanica Roy</dd></div>
       <div><dt>Typefaces</dt><dd>Satoshi, Inter and JetBrains Mono</dd></div>
@@ -1854,7 +2096,4 @@ export const orbitCaseBody = `<div class="progress" aria-hidden="true"></div>
     </dl>
   </div>
 </section>
-  </div>
-
-  </main>
-</div>`;
+`;

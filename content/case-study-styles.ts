@@ -1,3 +1,4 @@
+import { minCss } from "@/lib/min-css";
 // ---------------------------------------------------------------------------
 // Shared case-study stylesheet, scoped under `.cs`.
 //
@@ -13,7 +14,7 @@
 // day/night dial). Images keep square corners, by rule.
 // ---------------------------------------------------------------------------
 
-export const caseStudyCss = `
+export const caseStudyCss = minCss(`
 .cs{
   --inter: 'Inter Variable', Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --body: var(--inter);
@@ -530,4 +531,68 @@ html[data-cs-theme="dark"] .cs-dg{ --dg-box:#222226; }
 .cs .cs-theme-stop{ font-size:var(--fs-cap); }
 /* footer text in the same grey as the top menu, in every theme */
 html[data-cs-theme] .cs .cs-footerwrap footer{ color:var(--cs-muted) !important; }
-`;
+
+/* =====================================================================
+   Figma notes of 1 Dec 2026: the gaps marked in yellow, no divider lines,
+   one details row, purple section chips, a quiet image hover, and the
+   first-load rise from the first portfolio
+   ===================================================================== */
+/* top bar: 52px above the "Work" text at rest and while it sticks; the page
+   scrolls under a short fade instead of a hard edge */
+.cs-page{ padding-top:0; }
+.cs-breadcrumb{ min-height:92px; padding:40px 0 12px; align-items:center;
+  background:linear-gradient(180deg, var(--cs-bg) 0%, var(--cs-bg) 78%, color-mix(in srgb, var(--cs-bg) 0%, transparent) 100%); }
+.cs-rail{ top:110px; max-height:calc(100vh - 130px); }
+.cs-section{ scroll-margin-top:112px; }
+
+/* project details: one row that wraps at the column's edge, even gaps, no stretching */
+.cs-meta{ margin-top:24px; gap:12px 28px; }
+.cs-meta + .cs-meta{ margin-top:12px; }
+.cs-meta-item, .cs-meta-item.scope{ flex:0 1 auto; align-items:flex-start; max-width:100%; }
+.cs-meta-item dt{ height:20px; align-items:center; }
+.cs .cs-meta-item dd{ line-height:20px; }
+
+/* no divider after the details: the cover starts 96px below them */
+.cs-content > .cs-meta + *{ margin-top:96px; }
+
+/* section headings: a 3px purple chip on the left that rises in as the heading scrolls into view */
+.cs{ --cs-chip:#7a5ab2; }
+html[data-cs-theme="dark"] .cs{ --cs-chip:#a78bda; }
+.cs-section .cs-h2{ position:relative; padding-left:13px; }
+.cs-section .cs-h2::before{ content:""; display:block; position:absolute; left:0; top:0.18em; bottom:0.18em; width:3px; height:auto; border-radius:999px; background:var(--cs-chip); transform-origin:center bottom; }
+@keyframes cs-chip-rise{ from{ transform:scaleY(0); opacity:0.65; } to{ transform:scaleY(1); opacity:1; } }
+html.cs-chip-ready .cs-section .cs-h2::before{ transform:scaleY(0); opacity:0.65; }
+html.cs-chip-ready .cs-section .cs-h2.is-drawn::before{ animation:cs-chip-rise 720ms cubic-bezier(0.22, 0.8, 0.25, 1) both; }
+
+/* images: the magnifier cursor is the only hover cue (no dark border, no "Click to enlarge" label) */
+.cs-fig-btn:hover{ border-color:var(--cs-line); }
+.cs-fig-zoom{ display:none; }
+
+/* first load: the intro rises in, as on the first portfolio (26px, 1.05s, staggered) */
+@keyframes cs-rise{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:none; } }
+@keyframes cs-fade{ from{ opacity:0; } to{ opacity:1; } }
+.cs-content > .cs-h1, .cs-content > .cs-subtitle, .cs-content > .cs-meta, .cs-content > .cs-meta + *, .cs-rail{ animation:cs-rise 1.05s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.cs-content > .cs-h1{ animation-delay:0.08s; }
+.cs-content > .cs-subtitle, .cs-rail{ animation-delay:0.24s; }
+.cs-content > .cs-meta{ animation-delay:0.4s; }
+.cs-content > .cs-meta + *{ animation-delay:0.58s; }
+
+@media (max-width:767px){
+  .cs-breadcrumb{ min-height:64px; padding:12px 20px 12px; }
+  .cs-content > .cs-meta + *{ margin-top:64px; }
+  .cs-section{ scroll-margin-top:80px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .cs-content > .cs-h1, .cs-content > .cs-subtitle, .cs-content > .cs-meta, .cs-content > .cs-meta + *, .cs-rail{ animation:none; }
+  html.cs-chip-ready .cs-section .cs-h2::before{ transform:none; opacity:1; animation:none; }
+}
+
+/* rail groups (long case studies such as Orbit): a small label above each group's first section */
+.cs-rail li.cs-rail-group{ margin-top:14px; font-family:var(--inter); font-weight:500; font-size:var(--fs-cap); line-height:1.4; color:var(--cs-muted); opacity:0.8; }
+.cs-rail li.cs-rail-group:first-child{ margin-top:0; }
+
+/* reading depth: a lighter overlay (option A, lighter grey): the track is the page colour, the chosen part a light grey */
+.cs-read-slider{ background:var(--cs-bg); border-color:color-mix(in srgb, var(--cs-ink) 12%, transparent); }
+.cs-read-selection{ background:color-mix(in srgb, var(--cs-ink) 6%, var(--cs-bg)); border-color:color-mix(in srgb, var(--cs-ink) 16%, transparent); }
+.cs-read-handle{ background:color-mix(in srgb, var(--cs-ink) 34%, transparent); }
+`);

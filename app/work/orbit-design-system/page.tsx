@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
-import { orbitCaseStyles, orbitCaseBody } from "@/content/case-orbit";
-import CaseToc from "@/components/CaseToc";
+import Footer from "@/components/Footer";
+import CaseRail from "@/components/case/CaseRail";
+import { CaseBack, CaseIntro } from "@/components/case/CaseHeader";
+import { CaseThemeScript, ThemeDial, caseThemeCss } from "@/components/case/CaseTheme";
+import { caseStudyCss } from "@/content/case-study-styles";
+import { orbitCaseBody, orbitCaseStyles, orbitMeta, orbitRail, orbitSubtitle } from "@/content/case-orbit";
 
 export const metadata: Metadata = {
   title: "Orbit Design System",
@@ -9,24 +13,33 @@ export const metadata: Metadata = {
 };
 
 /**
- * Standalone case-study document. Like the other case studies it lives outside
- * the (site) group so the portfolio header/footer are not wrapped around it;
- * the page defines its own palette end to end. Newsreader comes from Google
- * Fonts (Inter and Roboto Mono are already self-hosted). The content is ported
- * into the portfolio's left-nav / scrollable shell with white backgrounds.
+ * Orbit Design System, on the shared case-study template (Dec 2026): the same
+ * top bar, left rail (grouped as Orbit's parts), title, details row, cover,
+ * type scale, themes, theme dial and footer as every other case study. The
+ * case study's own sections and live specimens come from content/case-orbit.ts.
  */
 export default function OrbitCaseStudy() {
   return (
     <>
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
-      />
+      <style dangerouslySetInnerHTML={{ __html: caseStudyCss }} />
+      <style dangerouslySetInnerHTML={{ __html: caseThemeCss }} />
       <style dangerouslySetInnerHTML={{ __html: orbitCaseStyles }} />
-      <div className="orbit" id="main" dangerouslySetInnerHTML={{ __html: orbitCaseBody }} />
-      <CaseToc scope=".orbit" />
+      <CaseThemeScript />
+      <main className="cs" id="main">
+        <div className="cs-page">
+          <CaseBack />
+          <CaseRail sections={orbitRail} />
+          <div className="cs-content">
+            <CaseIntro title="Orbit Design System" subtitle={orbitSubtitle} meta={orbitMeta} />
+            <video className="cs-hero" src="/covers/orbit.mp4" poster="/covers/orbit.jpg" autoPlay muted loop playsInline aria-hidden />
+            <div className="orbit cs-sections" dangerouslySetInnerHTML={{ __html: orbitCaseBody }} />
+          </div>
+        </div>
+        <div className="cs-footerwrap">
+          <Footer />
+        </div>
+        <ThemeDial />
+      </main>
     </>
   );
 }

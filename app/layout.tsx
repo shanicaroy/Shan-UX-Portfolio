@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { siteConfig } from "@/content/config";
+import NoHashLinks from "@/components/NoHashLinks";
+import SiteGuard from "@/components/SiteGuard";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -15,6 +17,8 @@ export const metadata: Metadata = {
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.metaDescription,
+  // asks Framer's "HTML to Framer" import not to copy these pages
+  other: { "framer-html-plugin": "disable" },
   openGraph: {
     type: "website",
     title: siteConfig.metaTitle,
@@ -48,6 +52,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {children}
+        <NoHashLinks />
+        <SiteGuard />
+        {/* ownership mark: in every page's HTML, invisible on screen and to screen readers;
+            search the web for the code now and then to find copies of the site */}
+        <div
+          aria-hidden="true"
+          data-owner="work.shanicaroy.com"
+          style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap", pointerEvents: "none", opacity: 0 }}
+        >
+          Design, code and content © Shanica Roy · work.shanicaroy.com · SRW-9M3T-2026
+        </div>
       </body>
     </html>
   );

@@ -4,17 +4,21 @@ import "@fontsource-variable/inter/opsz.css";
 import Link from "next/link";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import {
+  AccessibilityIcon,
   ArrowMoveDownLeftIcon,
+  BrowserIcon,
   Briefcase01Icon,
   Calendar03Icon,
   ComputerIcon,
   DashboardSquare01Icon,
   LaptopIcon,
   Layers01Icon,
+  SourceCodeIcon,
   UserGroupIcon,
   UserIcon,
 } from "@hugeicons/core-free-icons";
 import { DubaiClock } from "@/components/case/CaseTheme";
+import HeadingChips from "@/components/case/HeadingChips";
 
 /**
  * Shared case-study header, used by every page on the template.
@@ -22,10 +26,9 @@ import { DubaiClock } from "@/components/case/CaseTheme";
  * CaseBack: the sticky top bar: the back link (Hugeicons arrow + "Work") on the
  * left and the live Dubai time on the right (it opens the theme dial).
  * CaseIntro: logo, title, subtitle, then the project details as icon + value
- * rows, then a divider. The cover sits below it, on the page itself.
- * Short details (Role, Timeline, Product...) share the first row; long ones
- * flagged `scope` (Scope, Team) share the second. Each detail's label is kept
- * for screen readers and as a tooltip.
+ * pairs in one row that wraps at the column's edge, with even gaps (no
+ * divider after it). The cover sits 96px below, on the page itself. Each
+ * detail's label is kept for screen readers and as a tooltip.
  */
 
 export type CaseMetaItem = { label: string; value: string; scope?: boolean };
@@ -39,16 +42,20 @@ const META_ICONS: Record<string, IconSvgElement> = {
   System: DashboardSquare01Icon,
   Scope: Layers01Icon,
   Team: UserGroupIcon,
+  Surfaces: BrowserIcon,
+  Source: SourceCodeIcon,
+  Accessibility: AccessibilityIcon,
 };
 
 export function CaseBack() {
   return (
     <nav className="cs-breadcrumb" aria-label="Back to work">
-      <Link href="/#work" className="cs-bc-link">
+      <Link href="/" className="cs-bc-link">
         <HugeiconsIcon icon={ArrowMoveDownLeftIcon} size={15} strokeWidth={1.5} className="cs-bc-icon" aria-hidden />
         Work
       </Link>
       <DubaiClock />
+      <HeadingChips />
     </nav>
   );
 }
@@ -58,7 +65,7 @@ function MetaRow({ items }: { items: readonly CaseMetaItem[] }) {
   return (
     <dl className="cs-meta">
       {items.map((m) => (
-        <div key={m.label} className={`cs-meta-item${m.scope ? " scope" : ""}`} title={m.label}>
+        <div key={m.label} className="cs-meta-item" title={m.label}>
           <dt>
             <span className="cs-sr">{m.label}</span>
             <HugeiconsIcon icon={META_ICONS[m.label] ?? Briefcase01Icon} size={16} strokeWidth={1.5} className="cs-meta-icon" aria-hidden />
@@ -97,9 +104,7 @@ export function CaseIntro({
       ) : null}
       <h1 className="cs-h1">{title}</h1>
       {subtitle ? <p className="cs-subtitle">{subtitle}</p> : null}
-      <MetaRow items={meta.filter((m) => !m.scope)} />
-      <MetaRow items={meta.filter((m) => m.scope)} />
-      <hr className="cs-div" />
+      <MetaRow items={meta} />
     </>
   );
 }

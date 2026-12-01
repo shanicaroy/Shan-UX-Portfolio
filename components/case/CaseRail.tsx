@@ -7,10 +7,14 @@ import "@fontsource/gelasio/500.css";
 import "@fontsource/tinos/400.css";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 
-/** `hidden` hides a section that sits below the chosen reading depth. */
-export type RailSection = { id: string; label: string; hidden?: boolean };
+/**
+ * `hidden` hides a section that sits below the chosen reading depth. `group`
+ * (optional) prints a small label above the first section of each group, for
+ * long case studies such as Orbit.
+ */
+export type RailSection = { id: string; label: string; hidden?: boolean; group?: string };
 
 /**
  * Sticky section nav with scroll-spy. The active section is the one whose
@@ -68,8 +72,8 @@ export default function CaseRail({ sections }: { sections: readonly RailSection[
     };
   }, [computeActive]);
 
-  // Open at the hash on load — runs before the mirror effect sets it, so it
-  // only reacts to a hash the visitor actually arrived with.
+  // An old link that still carries a #section opens at that section (the
+  // root layout then removes the fragment from the address).
   useEffect(() => {
     const h = decodeURIComponent(location.hash.slice(1));
     if (h && sections.some((s) => s.id === h)) {
@@ -83,8 +87,8 @@ export default function CaseRail({ sections }: { sections: readonly RailSection[
   }, []);
 
   // Keep the active link in view (vertical nav on desktop, horizontal bar on
-  // mobile) and mirror it to the hash — but never on the first render, so a
-  // fresh load is not scrolled and the URL is not rewritten before the visitor acts.
+  // mobile), but never on the first render, so a fresh load is not scrolled.
+  // The address never carries a #section: the URL stays the page's own.
   useEffect(() => {
     if (!didInit.current) {
       didInit.current = true;
@@ -93,11 +97,6 @@ export default function CaseRail({ sections }: { sections: readonly RailSection[
     if (!active) return;
     const a = navRef.current?.querySelector<HTMLElement>(`a[data-id="${active}"]`);
     a?.scrollIntoView({ block: "nearest", inline: "nearest" });
-    try {
-      history.replaceState(null, "", `#${active}`);
-    } catch {
-      /* no-op */
-    }
   }, [active]);
 
   const onClick = (e: React.MouseEvent, id: string) => {
@@ -109,11 +108,6 @@ export default function CaseRail({ sections }: { sections: readonly RailSection[
     lock.current = true;
     const target = window.scrollY + el.getBoundingClientRect().top - anchorLine();
     window.scrollTo({ top: Math.max(0, target), behavior: reduce ? "auto" : "smooth" });
-    try {
-      history.replaceState(null, "", `#${id}`);
-    } catch {
-      /* no-op */
-    }
     const heading = el.querySelector<HTMLElement>(".cs-h2") ?? el;
     heading.setAttribute("tabindex", "-1");
     window.setTimeout(() => heading.focus({ preventScroll: true }), reduce ? 0 : 450);
@@ -139,18 +133,21 @@ export default function CaseRail({ sections }: { sections: readonly RailSection[
   return (
     <nav ref={navRef} className={`cs-rail${single ? " single" : ""}`} aria-label="Case study sections">
       <ul>
-        {sections.map((s) => (
-          <li key={s.id} hidden={s.hidden}>
-            <a
-              href={`#${s.id}`}
-              data-id={s.id}
-              aria-current={active === s.id ? "true" : undefined}
-              className={active === s.id ? "active" : ""}
-              onClick={(e) => onClick(e, s.id)}
-            >
-              {s.label}
-            </a>
-          </li>
+        {sections.map((s, i) => (
+          <Fragment key={s.id}>
+            {s.group && s.group !== sections[i - 1]?.group ? <li className="cs-rail-group">{s.group}</li> : null}
+            <li hidden={s.hidden}>
+              <a
+                href={`#${s.id}`}
+                data-id={s.id}
+                aria-current={active === s.id ? "true" : undefined}
+                className={active === s.id ? "active" : ""}
+                onClick={(e) => onClick(e, s.id)}
+              >
+                {s.label}
+              </a>
+            </li>
+          </Fragment>
         ))}
       </ul>
     </nav>

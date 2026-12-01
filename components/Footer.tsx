@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { siteConfig } from "@/content/config";
 
 const INTER = '"Inter", "Helvetica Neue", Arial, sans-serif';
@@ -16,22 +16,45 @@ const LINKS = [
 
 /**
  * Footer: the copyright on the left and the social links on the right, in
- * Inter at 14px, the same size as the top menu. On hover a link fades to the accent colour and an underline
- * grows in from the left (no bold jump). The Email item copies the address
- * instead of opening a mail client and shows an on-theme "Copy"/"Copied"
- * tooltip. The hover styles live in globals.css (.ft-link).
+ * Inter at 14px, the same size as the top menu. On hover a link fades to the
+ * ink colour on a light tint (no bold jump). Email copies the address instead
+ * of opening a mail client and confirms with a short note at the bottom of the
+ * screen ("Email copied", option B, chosen 1 Dec 2026). The styles live in
+ * globals.css (.ft-link, .ft-toast).
  */
 export default function Footer() {
-  const [copied, setCopied] = useState(false);
+  // 0: no note, 1: the note is showing, 2: it is fading out (its text stays until it has gone)
+  const [phase, setPhase] = useState<0 | 1 | 2>(0);
+  const timer = useRef(0);
 
   async function copyEmail() {
+    let ok = false;
     try {
       await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
+      ok = true;
     } catch {
-      // Clipboard blocked — nothing to do; the label stays "Copy".
+      // older browsers: copy through a hidden field
+      const ta = document.createElement("textarea");
+      ta.value = EMAIL;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.append(ta);
+      ta.select();
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      ta.remove();
     }
+    if (!ok) return;
+    setPhase(1);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      setPhase(2);
+      timer.current = window.setTimeout(() => setPhase(0), 400);
+    }, 2200);
   }
 
   return (
@@ -52,15 +75,14 @@ export default function Footer() {
           <ul className="flex flex-wrap items-center" style={{ columnGap: "24px", rowGap: "10px", fontSize: "var(--fs-sm, 14px)", fontWeight: 500 }}>
             {LINKS.map((link) =>
               "email" in link ? (
-                <li key="Email" className="relative">
+                <li key="Email">
                   <button
                     type="button"
                     onClick={copyEmail}
-                    className="ft-link group/email relative inline-grid text-left"
+                    className="ft-link relative inline-grid text-left"
                     aria-label={`Copy email address ${EMAIL}`}
                   >
                     <span className="col-start-1 row-start-1">Email</span>
-                    <EmailTooltip copied={copied} />
                   </button>
                 </li>
               ) : (
@@ -79,32 +101,18 @@ export default function Footer() {
           </ul>
         </nav>
       </div>
+      {/* a <p>, not a <div>: the footer's own padding rules target its <div> */}
+      <p className={`ft-toast${phase === 1 ? " is-on" : ""}`} role="status" aria-live="polite">
+        {phase ? (
+          <>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+              <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Email copied
+            <span className="ft-toast-addr">{EMAIL}</span>
+          </>
+        ) : null}
+      </p>
     </footer>
-  );
-}
-
-/** On-theme accent tooltip above the Email button, with a caret and a copy icon. */
-function EmailTooltip({ copied }: { copied: boolean }) {
-  return (
-    <span className="pointer-events-none absolute bottom-[calc(100%+14px)] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap">
-      <span
-        className="relative inline-flex translate-y-1 scale-95 items-center gap-1.5 rounded-[10px] bg-[color:var(--cs-ink,#1a1a1d)] px-4 py-2.5 text-[14px] font-semibold text-[color:var(--cs-bg,#ffffff)] opacity-0 transition-all duration-200 ease-[cubic-bezier(.22,1,.36,1)] group-hover/email:translate-y-0 group-hover/email:scale-100 group-hover/email:opacity-100"
-        style={{ fontFamily: `var(--inter, ${INTER})` }}
-        role="status"
-      >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-          {copied ? (
-            <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
-          ) : (
-            <>
-              <rect x="9" y="9" width="11" height="11" rx="2" />
-              <path d="M5 15V5a2 2 0 0 1 2-2h10" />
-            </>
-          )}
-        </svg>
-        {copied ? "Copied" : "Copy"}
-      </span>
-      <span className="absolute -bottom-[6px] left-1/2 h-[13px] w-[13px] -translate-x-1/2 rotate-45 rounded-[3px] bg-[color:var(--cs-ink,#1a1a1d)] opacity-0 transition-opacity duration-200 group-hover/email:opacity-100" />
-    </span>
   );
 }

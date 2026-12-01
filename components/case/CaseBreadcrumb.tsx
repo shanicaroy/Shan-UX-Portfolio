@@ -11,7 +11,7 @@ export default function CaseBreadcrumb({ title }: { title: string }) {
   return (
     <nav aria-label="Breadcrumb" className="font-sans text-[13px]">
       <Link
-        href="/#work"
+        href="/"
         className="group inline-flex items-center gap-2 rounded-sm text-[#9a9a9a] transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <span aria-hidden className="text-[15px] leading-none transition-transform group-hover:-translate-x-0.5">

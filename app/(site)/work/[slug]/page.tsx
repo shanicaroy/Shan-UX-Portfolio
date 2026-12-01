@@ -52,7 +52,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
     <article>
       <Shell className="pb-20 pt-24 lg:pt-28">
         <Link
-          href="/#work"
+          href="/"
           className="text-[12px] uppercase tracking-label text-muted transition-colors duration-200 hover:text-ink"
         >
           &larr; Selected Work

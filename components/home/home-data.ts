@@ -13,23 +13,25 @@ export type HomeCard = {
   href?: string;
   external?: boolean;
   nda?: boolean;
+  /** Password protected (VMware and EY only): the card opens a password panel over its cover, then goes to href. */
+  locked?: boolean;
   video?: string;
   image?: string;
   shan?: boolean;
 };
 
 export const CORPORATE: HomeCard[] = [
-  { meta: "VMware - 2023", title: "Cloud Service Portal (Enterprise Saas Solution)", nda: true, video: "vmware", href: "/unlock/vmware-cloud-provider-portal" },
+  { meta: "VMware - 2023", title: "Cloud Service Portal (Enterprise Saas Solution)", nda: true, locked: true, video: "vmware", href: "/work/vmware-cloud-provider-portal" },
   { meta: "Bhanzu - 2022", title: "Customer Lifecycle Management Saas Web Tool", video: "clm", href: "/work/customer-lifecycle-management" },
   { meta: "VirtuBox Infotech - 2020", title: "VirtuBox Kiosk UI/UX Design - Service Experience", video: "virtubox-cover", href: "/work/virtubox-kiosk" },
   { meta: "Dell Technologies - 2024", title: "Dell Inventory Pipeline Tool", nda: true, video: "dell", href: "/work/dell-portal-redesign" },
-  { meta: "Ernst & Young - 2025", title: "Data Product Marketplace Revamp", nda: true, video: "ey-data-product-factory", href: "/unlock/ey-data-product-factory" },
+  { meta: "Ernst & Young - 2025", title: "Data Product Marketplace Revamp", nda: true, locked: true, video: "ey-data-product-factory", href: "/work/ey-data-product-factory" },
   { meta: "Bhanzu - 2021", title: "Bhanzu Parent Mobile App - Native Mobile App", image: "parent-app.webp", href: "/work/bhanzu-parent-app" },
   { meta: "UXPective - 2025", title: "Orbit Design System - WCAG 2.1 AA Standard", video: "orbit", href: "/work/orbit-design-system" },
 ];
 
 export const PERSONAL: HomeCard[] = [
-  { meta: "UXPective - 2026", title: "Applied AI Build : Case Check Tool", video: "casecheck", href: "/unlock/case-check" },
+  { meta: "UXPective - 2026", title: "Applied AI Build : Case Check Tool", video: "casecheck", href: "/work/case-check" },
   { meta: "shanicaroy.com - 2026", title: "Applied AI Build : Shan 2.0 Agent", shan: true, href: "/work/shan-2-agent" },
 ];
 
