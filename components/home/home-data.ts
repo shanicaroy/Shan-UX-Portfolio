@@ -24,7 +24,7 @@ export const CORPORATE: HomeCard[] = [
   { meta: "VMware - 2023", title: "Cloud Service Portal (Enterprise Saas Solution)", nda: true, locked: true, video: "vmware", href: "/work/vmware-cloud-provider-portal" },
   { meta: "Bhanzu - 2022", title: "Customer Lifecycle Management Saas Web Tool", video: "clm", href: "/work/customer-lifecycle-management" },
   { meta: "VirtuBox Infotech - 2020", title: "VirtuBox Kiosk UI/UX Design - Service Experience", video: "virtubox-cover", href: "/work/virtubox-kiosk" },
-  { meta: "Dell Technologies - 2024", title: "Dell Inventory Pipeline Tool", nda: true, video: "dell", href: "/work/dell-portal-redesign" },
+  { meta: "Dell Technologies - 2024", title: "Dell Inventory Pipeline Tool", nda: true, image: "dell.png", href: "/work/dell-portal-redesign" },
   { meta: "Ernst & Young - 2025", title: "Data Product Marketplace Revamp", nda: true, locked: true, video: "ey-data-product-factory", href: "/work/ey-data-product-factory" },
   { meta: "Bhanzu - 2021", title: "Bhanzu Parent Mobile App - Native Mobile App", image: "parent-app.webp", href: "/work/bhanzu-parent-app" },
   { meta: "UXPective - 2025", title: "Orbit Design System - WCAG 2.1 AA Standard", video: "orbit", href: "/work/orbit-design-system" },

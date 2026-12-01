@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CaseStudy, { type CaseStudyProps } from "@/components/case/CaseStudy";
+import { requireAccess } from "@/lib/project-access";
 
 export const metadata: Metadata = {
   title: "Data Product Marketplace Revamp (EY)",
@@ -31,7 +32,9 @@ const SECTIONS: CaseStudyProps["sections"] = [
 const NOTICE =
   "This case study is shared under NDA. Every visual is an original schematic with placeholder data: no customer names, account figures, or confidential details appear. Please don't redistribute.";
 
-export default function EyCaseStudy() {
+export default async function EyCaseStudy() {
+  // Password protected: checked on the server for every request (lib/project-access.ts)
+  await requireAccess("ey-data-product-factory");
   return (
     <CaseStudy
       breadcrumb="EY"

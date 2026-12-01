@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Project } from "@/content/projects";
-import { siteConfig } from "@/content/config";
+import { unlockProjects } from "@/lib/unlock";
 import ProjectCanvas from "./ProjectCanvas";
 
 /**
@@ -107,9 +107,10 @@ function PasswordDialog({
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  function submit(e: React.FormEvent) {
+  // The password is checked on the server (/api/unlock); it is not in this code.
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (value === siteConfig.projectPassword) {
+    if ((await unlockProjects(value)) === "ok") {
       router.push(href);
     } else {
       setError(true);

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CaseStudy, { type CaseStudyProps } from "@/components/case/CaseStudy";
+import { requireAccess } from "@/lib/project-access";
 
 export const metadata: Metadata = {
   title: "VCCP - Customer Connect Cloud Service Portal Revamp",
@@ -53,7 +54,9 @@ const STATS: CaseStudyProps["stats"] = [
 const NOTICE =
   "This case study is shared under NDA. Every visual is an original schematic with placeholder data: no customer names, entitlement numbers, or account-tied figures appear. Clarity's own documentation is public. Please don't redistribute.";
 
-export default function VmwareCaseStudy() {
+export default async function VmwareCaseStudy() {
+  // Password protected: checked on the server for every request (lib/project-access.ts)
+  await requireAccess("vmware-cloud-provider-portal");
   return (
     <CaseStudy
       breadcrumb="VMware"

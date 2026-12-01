@@ -13,7 +13,7 @@ import {
   SquareLock02Icon,
   Tick02Icon,
 } from "@hugeicons/core-free-icons";
-import { siteConfig } from "@/content/config";
+import { unlockProjects } from "@/lib/unlock";
 import HomeCover from "@/components/home/HomeCover";
 import { EMAIL, LINKEDIN, type HomeCard } from "@/components/home/home-data";
 
@@ -61,6 +61,8 @@ export default function LockedCard({ card, className, style, caption }: { card: 
   const [wrong, setWrong] = useState(false);
   const [shake, setShake] = useState(0);
   const [opening, setOpening] = useState(false);
+  const [checking, setChecking] = useState(false);
+  const [problem, setProblem] = useState("");
   const [copied, setCopied] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -73,6 +75,7 @@ export default function LockedCard({ card, className, style, caption }: { card: 
     setView("choose");
     setValue("");
     setWrong(false);
+    setProblem("");
     setOpening(false);
     setOpen(true);
     requestAnimationFrame(() => requestAnimationFrame(() => setShown(true)));
@@ -93,15 +96,25 @@ export default function LockedCard({ card, className, style, caption }: { card: 
     return () => window.clearTimeout(t);
   }, [open, view]);
 
-  const submit = (e: React.FormEvent) => {
+  // The password is checked on the server (/api/unlock); it is not in this code.
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (value === siteConfig.projectPassword) {
+    if (checking || opening) return;
+    setChecking(true);
+    const result = await unlockProjects(value);
+    setChecking(false);
+    if (result === "ok") {
       setWrong(false);
+      setProblem("");
       setOpening(true);
       later(() => router.push(card.href ?? "/"), 300);
-    } else {
+    } else if (result === "wrong") {
+      setProblem("");
       setWrong(true);
       setShake((n) => n + 1);
+    } else {
+      setWrong(false);
+      setProblem(result === "limited" ? "Too many tries. Try again later" : "Couldn't check that. Try again");
     }
   };
 
@@ -185,6 +198,7 @@ export default function LockedCard({ card, className, style, caption }: { card: 
                     onChange={(e) => {
                       setValue(e.target.value);
                       setWrong(false);
+                      setProblem("");
                     }}
                   />
                   <button type="submit" className="lk-go" aria-label="Open the case study">
@@ -192,7 +206,7 @@ export default function LockedCard({ card, className, style, caption }: { card: 
                   </button>
                 </form>
                 <p className={`lk-msg${opening ? " is-ok" : ""}`} aria-live="polite">
-                  {opening ? "Opening" : wrong ? "Not quite. Try again" : ""}
+                  {opening ? "Opening" : wrong ? "Not quite. Try again" : problem}
                 </p>
                 <button type="button" className="lk-link" onClick={() => setView("choose")}>
                   Back

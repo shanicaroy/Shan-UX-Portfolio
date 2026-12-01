@@ -8,8 +8,9 @@ import CaseBreadcrumb from "@/components/case/CaseBreadcrumb";
  * Dedicated password-entry page for a gated project (replaces the old modal).
  * It is a real route with the site's identity — breadcrumb, project title,
  * explanation, and password form — not an overlay over dimmed content. On the
- * correct password the form routes to /work/<slug>. The gate stays client-side,
- * exactly as before; this only changes the presentation from a dialog to a page.
+ * correct password the form routes to /work/<slug>. The password is checked on
+ * the server (app/api/unlock), and the locked pages check the access cookie on
+ * every request (proxy.ts and lib/project-access.ts).
  */
 // Only VMware and EY stay behind a password; every other project is open.
 const OPEN_SLUGS = [

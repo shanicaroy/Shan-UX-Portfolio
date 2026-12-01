@@ -32,7 +32,7 @@ export default function OwnerSignIn() {
       <main className="cs" id="main" style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: "24px" }}>
         <form onSubmit={submit} className="cs-read" style={{ width: "min(380px, 100%)", marginTop: 0 }}>
           <h1 className="cs-h1">Sign in to manage comments</h1>
-          <p className="cs-subtitle" style={{ marginTop: 6 }}>Keep or delete comments on your case studies.</p>
+          <p className="cs-subtitle" style={{ marginTop: 6 }}>Keep or delete comments on your case studies. Signed in, the copy protection is off in this browser.</p>
           <label className="cs-sr" htmlFor="owner-password">Password</label>
           <input
             id="owner-password"

@@ -45,6 +45,31 @@ streams responses, and caps message length and per-IP request rate — see the
 comments there before scaling up traffic (the rate limiter is in-memory and
 resets on redeploy, fine for a personal site, not a production safeguard).
 
+## Password-protected projects (VMware and EY)
+
+The password is never stored in this repo. Set it in Vercel under
+**Settings → Environment Variables** as `PROJECT_PASSWORD` (Production and
+Preview), then redeploy. Locally, put `PROJECT_PASSWORD=...` in `.env.local`
+(git ignores it).
+
+The password is checked on the server (`app/api/unlock`). The right one sets an
+httpOnly cookie for 30 days, and both locked pages check that cookie on every
+request (`proxy.ts` and `lib/project-access.ts`), so a direct link or typed URL
+goes to the password page too. Changing `PROJECT_PASSWORD` signs everyone out.
+Without it, the locked projects stay closed to everyone.
+
+## Copy protection (components/SiteGuard.tsx)
+
+On every device: no right-click or long-press menu, no selecting or copying page
+text, no dragging images, and the inspect, view-source and save shortcuts are
+blocked. Each blocked try shows a small "Content on this site is protected"
+note. On desktops, opening the developer tools hides the page.
+
+To switch all of it off in your own browser, sign in at `/owner` with
+`COMMENTS_OWNER_PASSWORD` (set in Vercel). The server checks that sign-in; there
+is no switch in the page code. `app/robots.ts` asks AI training crawlers and
+website-copying tools to stay out, and `proxy.ts` turns the best-known ones away.
+
 ## Run locally
 
 ```bash
