@@ -18,16 +18,15 @@ export const siteConfig = {
   // and the closing CTA.
   resume: "https://drive.google.com/file/d/188gIggemonNBhwXutyOp0PTvHuFOhjOp/view",
 
-  // Password for the gated project cards. PLACEHOLDER — until Shanica sets a
-  // real one, every entry is rejected. This gate is client-side only: it
-  // deters casual visitors, it does not secure the pages.
-  projectPassword: "Shan2.0",
+  // The password for the locked projects (VMware and EY) is NOT kept here or
+  // anywhere in the repo. It lives only in the PROJECT_PASSWORD environment
+  // variable on Vercel and is checked on the server (lib/project-access.ts).
 
   social: {
     linkedin: "https://www.linkedin.com/in/shanica-roy-19a42814b/",
     email: "shanicaroy22@gmail.com", // plain address — the footer copies it, never opens a mail client
     x: "https://x.com/ShanicaRoy",
-    medium: "[MEDIUM_URL]", // PLACEHOLDER
+    medium: "https://medium.com/@shanicaroy",
     github: "https://github.com/shanicaroy",
   },
 

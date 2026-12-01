@@ -3,20 +3,22 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { siteConfig } from "@/content/config";
+import { unlockProjects } from "@/lib/unlock";
 
 /**
  * Password-entry form for the dedicated unlock PAGE (not a modal). Composition
  * follows the Lara Sanchez reference — a real page with the project title, a
  * short explanation, a labelled password field, and a submit button — rendered
  * in the site's own design language. Keyboard submit, visible focus, and
- * accessible error feedback. The gate is client-side (unchanged from before):
- * on the correct password it routes to the case study.
+ * accessible error feedback. The password is checked on the server; the right
+ * one sets an access cookie and routes to the case study.
  */
 export default function UnlockForm({ slug, title }: { slug: string; title: string }) {
   const router = useRouter();
   const [value, setValue] = useState("");
   const [reveal, setReveal] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
+  const [checking, setChecking] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const href = `/work/${slug}`;
@@ -25,14 +27,25 @@ export default function UnlockForm({ slug, title }: { slug: string; title: strin
       ? `mailto:${siteConfig.social.email}?subject=${encodeURIComponent(`Access request: ${title}`)}`
       : siteConfig.resume;
 
-  function submit(e: React.FormEvent) {
+  // The password is checked on the server (/api/unlock); it is not in this code.
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (value === siteConfig.projectPassword) {
+    if (checking) return;
+    setChecking(true);
+    const result = await unlockProjects(value);
+    if (result === "ok") {
       router.push(href);
-    } else {
-      setError(true);
-      inputRef.current?.focus();
+      return;
     }
+    setChecking(false);
+    setError(
+      result === "wrong"
+        ? "Incorrect password. Try the one from my resume or email."
+        : result === "limited"
+          ? "Too many tries. Please try again later."
+          : "Couldn't check the password. Please try again.",
+    );
+    inputRef.current?.focus();
   }
 
   return (
@@ -64,9 +77,9 @@ export default function UnlockForm({ slug, title }: { slug: string; title: strin
             autoFocus
             onChange={(e) => {
               setValue(e.target.value);
-              setError(false);
+              setError("");
             }}
-            aria-invalid={error}
+            aria-invalid={Boolean(error)}
             aria-describedby={error ? "unlock-error" : undefined}
             className="w-full border-0 bg-transparent pb-2 pr-10 font-sans text-[17px] text-ink outline-none"
             autoComplete="off"
@@ -92,7 +105,7 @@ export default function UnlockForm({ slug, title }: { slug: string; title: strin
         </div>
         {error && (
           <p id="unlock-error" role="alert" className="mt-3 font-sans text-[14px] text-[#c0392b]">
-            Incorrect password. Try the one from my resume or email.
+            {error}
           </p>
         )}
 

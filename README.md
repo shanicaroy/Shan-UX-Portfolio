@@ -45,6 +45,19 @@ streams responses, and caps message length and per-IP request rate — see the
 comments there before scaling up traffic (the rate limiter is in-memory and
 resets on redeploy, fine for a personal site, not a production safeguard).
 
+## Password-protected projects (VMware and EY)
+
+The password is never stored in this repo. Set it in Vercel under
+**Settings → Environment Variables** as `PROJECT_PASSWORD` (Production and
+Preview), then redeploy. Locally, put `PROJECT_PASSWORD=...` in `.env.local`
+(git ignores it).
+
+The password is checked on the server (`app/api/unlock`). The right one sets an
+httpOnly cookie for 30 days, and both locked pages check that cookie on every
+request (`proxy.ts` and `lib/project-access.ts`), so a direct link or typed URL
+goes to the password page too. Changing `PROJECT_PASSWORD` signs everyone out.
+Without it, the locked projects stay closed to everyone.
+
 ## Run locally
 
 ```bash
