@@ -14,11 +14,13 @@ import { Fragment, useCallback, useEffect, useRef, useState } from "react";
  * (optional) prints a small label above the first section of each group, for
  * long case studies such as Orbit.
  */
-export type RailSection = { id: string; label: string; hidden?: boolean; group?: string };
+export type RailSection = { id: string; label: string; hidden?: boolean; group?: string; /** reading level the section first shows at */ min?: number };
 
 /**
  * Sticky section nav with scroll-spy. The active section is the one whose
- * heading most recently crossed the line just below the sticky bars; the last
+ * heading has passed the reading line, 40% of the way down the screen (never
+ * above the sticky bars), so the highlight moves as soon as a new section is
+ * being read rather than only once its heading reaches the top; the last
  * section wins at the bottom of the page; a click sets the active item
  * immediately and locks the spy so it never flickers through the sections
  * scrolled past; focus lands on the heading. Breadcrumb lives in CaseStudy now.
@@ -44,7 +46,8 @@ export default function CaseRail({ sections }: { sections: readonly RailSection[
   }, []);
 
   const computeActive = useCallback(() => {
-    const L = anchorLine();
+    // the reading line: where a heading sits once its section is being read
+    const L = Math.max(anchorLine(), window.innerHeight * 0.4);
     let cur = sections[0]?.id ?? "";
     for (const s of sections) {
       const el = document.getElementById(s.id);
@@ -66,9 +69,14 @@ export default function CaseRail({ sections }: { sections: readonly RailSection[
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    // Images and diagrams load as they near the screen and push later sections
+    // down; re-check whenever the page's height changes, not only on scroll.
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(onScroll) : null;
+    ro?.observe(document.body);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      ro?.disconnect();
     };
   }, [computeActive]);
 
@@ -136,7 +144,7 @@ export default function CaseRail({ sections }: { sections: readonly RailSection[
         {sections.map((s, i) => (
           <Fragment key={s.id}>
             {s.group && s.group !== sections[i - 1]?.group ? <li className="cs-rail-group">{s.group}</li> : null}
-            <li hidden={s.hidden}>
+            <li hidden={s.hidden} data-reading-min={s.min}>
               <a
                 href={`#${s.id}`}
                 data-id={s.id}

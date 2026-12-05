@@ -1,97 +1,52 @@
 "use client";
 
-import { useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  Book02Icon,
-  BookOpen01Icon,
-  Idea01Icon,
-  LeftToRightListBulletIcon,
-  Note01Icon,
-  TextAlignLeftIcon,
-} from "@hugeicons/core-free-icons";
+import { BookOpen01Icon, Idea01Icon } from "@hugeicons/core-free-icons";
 
 /**
- * "How much do you want to read?" A four-step slider (Skim, Highlights,
- * Detail, Everything) that hides the parts of a case study tagged above the
- * chosen level. The page owns the level; this is only the control.
+ * "How much do you want to read?" Four labelled choices, each with its reading
+ * time, that hide the parts of a case study tagged above the chosen level. The
+ * page opens at the Executive summary (6 Dec 2026). The page owns the level;
+ * this is only the control. Native radio buttons, so arrow keys move between
+ * the choices.
  */
 
 const STATES = [
-  { label: "Skim", response: "Just the headlines" },
-  { label: "Highlights", response: "The key decisions" },
-  { label: "Detail", response: "How I worked it out" },
-  { label: "Everything", response: "The full case study" },
+  { label: "Executive summary", response: "The headline of every section, in a few minutes." },
+  { label: "Key decisions", response: "Adds the diagrams and the decisions behind them." },
+  { label: "How I worked", response: "Adds how I worked it out, step by step." },
+  { label: "Full case study", response: "Everything, including the extra notes." },
 ];
-const ICONS = [TextAlignLeftIcon, LeftToRightListBulletIcon, Note01Icon, Book02Icon];
 
 export function ReadingDepth({ level, onChange, times }: { level: number; onChange: (l: number) => void; times: string[] }) {
-  const sliderRef = useRef<HTMLDivElement>(null);
-  const [dragging, setDragging] = useState(false);
-  const st = STATES[level - 1];
-
-  const fromPointer = (e: PointerEvent<HTMLInputElement>) => {
-    const r = sliderRef.current!.getBoundingClientRect();
-    const x = Math.min(Math.max(e.clientX - r.left, 0), r.width);
-    const l = Math.min(4, Math.max(1, Math.ceil((x / r.width) * 4)));
-    if (l !== level) onChange(l);
-  };
-
+  const id = useId();
   return (
-    <section className="cs-read" aria-label="Reading depth">
+    <section className="cs-read" aria-labelledby={`${id}-t`}>
       <p className="cs-read-eyebrow">
         <HugeiconsIcon icon={BookOpen01Icon} size={13} strokeWidth={1.5} aria-hidden />
         <span>Reading depth</span>
       </p>
-      <div className="cs-read-top">
-        <div>
-          <h2 className="cs-read-title">How much do you want to read?</h2>
-          <p className="cs-read-response">
-            <span>{st.response}</span>
-            <span className="cs-read-time">{times[level - 1]}</span>
-          </p>
-        </div>
-        <div
-          ref={sliderRef}
-          className={`cs-read-slider${dragging ? " is-dragging" : ""}`}
-          style={{ ["--read-progress" as string]: `${level * 25}%` }}
-        >
-          <span className="cs-read-selection" aria-hidden>
-            <span className="cs-read-handle" />
-          </span>
-          <div className="cs-read-icons" aria-hidden>
-            {ICONS.map((icon, i) => (
-              <span key={i} className={i < level ? "is-included" : ""}>
-                <HugeiconsIcon icon={icon} size={23} strokeWidth={1.5} />
-              </span>
-            ))}
-          </div>
-          <label className="cs-sr" htmlFor="cs-read-range">
-            Reading depth, from skim to everything
-          </label>
-          <input
-            id="cs-read-range"
-            type="range"
-            min={1}
-            max={4}
-            step={1}
-            value={level}
-            aria-valuetext={`${st.label}, ${times[level - 1]}`}
-            onChange={(e) => onChange(Number(e.target.value))}
-            onPointerDown={(e) => {
-              setDragging(true);
-              e.currentTarget.setPointerCapture?.(e.pointerId);
-              fromPointer(e);
-            }}
-            onPointerMove={(e) => {
-              if (e.currentTarget.hasPointerCapture?.(e.pointerId)) fromPointer(e);
-            }}
-            onPointerUp={() => setDragging(false)}
-            onPointerCancel={() => setDragging(false)}
-            onBlur={() => setDragging(false)}
-          />
-        </div>
-      </div>
+      <h2 className="cs-read-title" id={`${id}-t`}>
+        How much do you want to read?
+      </h2>
+      <fieldset className="cs-read-opts">
+        <legend className="cs-sr">Reading depth</legend>
+        {STATES.map((st, i) => {
+          const l = i + 1;
+          const on = level === l;
+          return (
+            <label key={st.label} className={`cs-read-opt${on ? " is-on" : ""}`}>
+              <input type="radio" name={`${id}-depth`} value={l} checked={on} onChange={() => onChange(l)} />
+              <span className="cs-read-opt-label">{st.label}</span>
+              <span className="cs-read-opt-time">{times[i]}</span>
+            </label>
+          );
+        })}
+      </fieldset>
+      <p className="cs-read-response" aria-live="polite">
+        {STATES[level - 1].response}
+      </p>
     </section>
   );
 }

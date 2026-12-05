@@ -1,191 +1,234 @@
+import type { DepthConfig, RichCaseStudyProps, Section } from "@/components/case/RichCaseStudy";
+
 // ---------------------------------------------------------------------------
-// VMWARE CASE STUDY. Final copy supplied by Shanica; build around it, do not
-// rewrite it. The page keeps its own light "paper" palette and type system
-// (Newsreader / Inter), separate from the portfolio shell. Selectors are
-// scoped under `.vmw` so nothing leaks into the rest of the site. Scroll-spy,
-// scroll progress, and the mobile section dropdown live in
-// components/VmwareToc.tsx.
+// VMWARE (VCCP) CASE STUDY. Final copy supplied by Shanica (6 Dec 2026,
+// "VMware Case Study detailed"), word for word; build around it, do not
+// rewrite it. Same template as every other case study (RichCaseStudy): left
+// rail, reading depth, comments.
 //
 // NDA rules: no product screenshots; every visual is an original schematic
-// with dummy values. No customer names, entitlement numbers, commit IDs, or
-// account-tied figures anywhere, including comments and alt text.
+// with dummy values (content/vmware-diagrams.ts). No customer names,
+// entitlement numbers, or account-tied figures anywhere, including alt text.
 // ---------------------------------------------------------------------------
 
-export const vmwareCaseStyles = `
-  .vmw{
-    --paper:#FFFFFF;
-    --vink:#1a1a1d;
-    --sub:#797979;
-    --line:#E5E5E5;
-    --line2:#CFCFCF;
-    --accent:#1A1A1D;
-    --accent-soft:#F1ECF9;
-    --warn-bg:#F5F5F5;
-    --warn-line:#CFCFCF;
-    --card:#FFFFFF;
-  }
-  .vmw, .vmw *{margin:0;padding:0;box-sizing:border-box}
-  .vmw{
-    background:var(--paper);color:var(--vink);
-    font-family:'Newsreader',Georgia,serif;
-    font-size:19px;line-height:1.66;-webkit-font-smoothing:antialiased;
-    min-height:100vh;
-  }
-  .vmw a{color:var(--accent);text-decoration:none}
-  .vmw a:hover{text-decoration:underline}
-  .vmw a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  .vmw .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+export const VMWARE_NOTICE =
+  "This case study is shared under NDA. Every visual is an original schematic with placeholder data: no customer names, entitlement numbers, or account-tied figures appear. Clarity's own documentation is public. Please don't redistribute.";
 
-  /* scroll progress */
-  .vmw .progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60}
+export const VMWARE_META: RichCaseStudyProps["meta"] = [
+  { label: "Role", value: "Senior UX Designer (Senior Consultant), EY" },
+  { label: "Timeline", value: "June to November 2023" },
+  { label: "Product", value: "VMware Customer Connect cloud service portal (VCCP)" },
+  {
+    label: "Scope",
+    value:
+      "The VCCP configurator and its four purchasing flows (new, add-on, renewal, upgrade), plus the connected subscription service pages, rebuilt in the Clarity Design System",
+    scope: true,
+  },
+];
 
-  /* case-study hero: the cover animation, then a confidential notice */
-  .vmw .vmwhero{max-width:1180px;margin:0 auto;padding:40px 24px 0}
-  .vmw .vmwhero .cover{position:relative;width:100%;aspect-ratio:1486/1050;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0b0b0d}
-  .vmw .vmwhero .cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-  .vmw .confnote{max-width:1180px;margin:18px auto 0;padding:0 24px}
-  .vmw .confnote .box{display:flex;gap:12px;align-items:flex-start;border:1px solid #E6DEF5;background:var(--accent-soft);border-radius:10px;padding:15px 18px}
-  .vmw .confnote .box .ic{flex:none;margin-top:1px;color:var(--accent)}
-  .vmw .confnote .box p{margin:0;font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.55;color:var(--vink)}
-  .vmw .confnote .box b{font-weight:600;color:var(--vink)}
-  @media(max-width:900px){.vmw .vmwhero{padding:22px 20px 0}.vmw .confnote{padding:0 20px}}
+export const VMWARE_SECTIONS: Section[] = [
+  {
+    id: "overview",
+    label: "Overview",
+    heading: "Overview",
+    blocks: [
+      {
+        t: "p",
+        text: "I was asked to redesign VMware's Cloud Provider purchasing portals and the service portals connected to them, and to move them onto Clarity, VMware's design system. The brief described a visual update, but most of the work was understanding a complex commercial model before changing any screen.",
+      },
+      {
+        t: "p",
+        text: "The platform sold cloud infrastructure to businesses. A single service line could carry several kinds of cost at once, sit inside a table nested three levels deep, and behave differently by region and currency. My job was to understand that model first, then make design decisions that worked within the design system rather than adding to it.",
+      },
+      {
+        t: "stats",
+        items: [
+          { n: "8", c: "variables a buyer weighed on a single service line" },
+          { n: "3", c: "levels of drill-down the core table had to support" },
+          { n: "4", c: "purchasing flows sharing one configurator" },
+          { n: "0", c: "Clarity components that handled the core table out of the box" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "brief",
+    label: "The brief",
+    heading: "The brief",
+    blocks: [
+      {
+        t: "p",
+        text: "The brief was to apply the new design system to these portals and clean them up. I didn't yet understand the platform well enough to do that, so I started by learning how the product was bought rather than by redesigning screens.",
+      },
+      {
+        t: "p",
+        text: "This took a long time, and at the time it felt slow. Looking back, it was the step that kept the redesign grounded in how the product actually worked rather than in how the old screens looked.",
+      },
+    ],
+  },
+  {
+    id: "platform",
+    label: "Understanding the platform",
+    heading: "Understanding the platform",
+    blocks: [
+      {
+        t: "p",
+        text: "The difficulty was in the purchasing model, not the visuals. A single subscription line could carry a one-time cost, a monthly cost, a prepaid cost and an annual cost at the same time. Add-ons carried their own one-time, monthly and annual costs. On top of that sat the service term, the cloud type, the currency, and rules such as a minimum order quantity.",
+      },
+      {
+        t: "p",
+        text: "Buyers had to keep all of this in mind before committing money. They were businesses buying cloud infrastructure through multi-step flows, and different user types needed different things from the same flow. The complexity came from the product itself, not from the interface on top of it, so that was what the design had to handle.",
+      },
+      {
+        t: "figure",
+        src: "vmw-line-variables",
+        alt: "What a buyer weighed on one service line",
+        caption: "What a buyer weighed on one service line. Schematic of the problem, redrawn for this case study. No VMware data.",
+      },
+    ],
+  },
+  {
+    id: "constraint",
+    label: "The constraint",
+    heading: "The constraint",
+    blocks: [
+      {
+        t: "p",
+        text: "The portal needed a table inside a table. Each parent row was a state. Expanding it showed a nested table of the products in that state, and expanding a product showed the specific purchase. That meant three levels of drill-down in one place, for people who needed to keep track of all of it.",
+      },
+      {
+        t: "p",
+        text: "The engineering manager brought this to me and asked how I wanted to approach it. I started by checking what Clarity already offered. We reviewed it together, and his conclusion was that Clarity had no equivalent component and no alternative pattern for it.",
+      },
+      {
+        t: "p",
+        text: 'Clarity\'s own team had documented why. Their public page on the [hierarchical datagrid](https://github.com/vmware-archive/clarity/wiki/Hierarchical-Datagrid) notes that the pattern "confused hierarchy (instead of reinforcing it)". It also describes the failure I was most concerned about. A nested table often took up the full height of its parent and hid the parent\'s rows, and when teams nested three or four levels deep, people had to scroll to find where they had started.',
+      },
+      {
+        t: "p",
+        text: "This confirmed the gap was real rather than something we had missed, and it showed me which risk the design had to manage.",
+      },
+      {
+        t: "figure",
+        src: "vmw-nesting",
+        alt: "The structure the brief implied, and the risk Clarity documented",
+        caption: "The structure the brief implied, and the risk Clarity documented. Redrawn from Clarity's public documentation, not from VMware UI.",
+      },
+    ],
+  },
+  {
+    id: "decision",
+    label: "The decision",
+    heading: "The decision",
+    blocks: [
+      {
+        t: "p",
+        text: "One option was to ask engineering to build a new custom component. I didn't want that. A one-off component is something the whole design system then has to maintain, and it moves the product away from the system rather than into it.",
+      },
+      {
+        t: "p",
+        text: "Instead, I proposed building it from parts Clarity already had, by grouping existing components into one composed component that behaved the way this nested table needed to while still looking and feeling like Clarity. I had started working this out with a colleague before the meeting, so I came in with a proposed direction rather than an open question.",
+      },
+      {
+        t: "figure",
+        src: "vmw-compose",
+        alt: "Composing from existing Clarity parts",
+        caption:
+          "Composing from existing Clarity parts: expandable row, datagrid and detail pane patterns, grouped into one composed component instead of a custom build. Conceptual only, not VMware UI.",
+      },
+      {
+        t: "p",
+        text: "We agreed on three things. The component would keep Clarity's look and feel, its colours would map to Clarity equivalents, and engineering would decide whether to combine the existing components or formalise the grouped one as a single component. This kept the design system intact while still meeting the need.",
+      },
+    ],
+  },
+  {
+    id: "minimum-width",
+    label: "Designing for minimum width",
+    heading: "Designing for minimum width",
+    blocks: [
+      {
+        t: "p",
+        text: "The service page had a cost summary that changed with the buyer's choices. By default it showed one item. When the buyer selected a quantity in the table below, it filled in with the costs that applied, such as one-time or monthly, with one card per cost type.",
+      },
+      {
+        t: "p",
+        text: "That growth caused a problem that only showed at the smallest screen size. I do detailed design at 1920px, because that is where the fine decisions get made. A developer kept bringing me back to the minimum width, and he was right to. A page has to hold together at the smallest size it will run at, not only at the size where it looks best.",
+      },
+      {
+        t: "figure",
+        src: "vmw-min-width",
+        alt: "How the cost summary affected the table at minimum width",
+        caption: "How the cost summary affected the table at minimum width. Schematic, not VMware UI.",
+      },
+      {
+        t: "p",
+        text: "At minimum width, a third cost card wrapped onto a second line and added roughly 72 to 80 pixels. On its own that is small, but it pushed the table down, and the table was the reason the page existed. Pushed far enough, a buyer would land on the page without seeing the thing they came to do.",
+      },
+      {
+        t: "p",
+        text: "I pushed back on it. The developer made a fair point that the user was still on the same page. But being on the page and being able to see the table are different standards, and I held to the second one. This constraint did not have a clean solution. Even at large sizes, with everything expanded, the table was tight, partly because the page had so much to show at once. The standard I held then is the one I still use: the page's main task stays visible without scrolling, and everything else adjusts around it.",
+      },
+    ],
+  },
+  {
+    id: "engineering",
+    label: "Working with engineering",
+    heading: "Working with engineering",
+    blocks: [
+      {
+        t: "p",
+        text: "I didn't make either of these decisions alone or by authority. I made them by coming into engineering conversations with a point of view, holding it when there was real pushback, and reaching something we both trusted. The composed component came out of discussion with the engineering manager. The minimum-width standard came from holding my position with a developer who had a fair counter-argument.",
+      },
+      {
+        t: "p",
+        text: "I also worked close to the build throughout. I often reviewed built screens in the live product with the browser's developer tools open, checked them against the design and adjusted details in place. A lot of the finishing happened in the build rather than in the design file, which is why the mapping to Clarity held once it reached code.",
+      },
+      {
+        t: "p",
+        text: "When a question came up about adding search to one of the flows, I validated it with a product owner on the backend team rather than with a business user. I knew at the time that it was a shortcut, and it is the first thing I would change.",
+      },
+    ],
+  },
+  {
+    id: "outcome",
+    label: "Outcome",
+    heading: "Outcome",
+    blocks: [
+      {
+        t: "p",
+        text: "The redesign covered the Cloud Provider portal and the service portals connected to it, rebuilt in Clarity and worked through with engineering to the build.",
+      },
+      {
+        t: "p",
+        text: "I don't have outcome metrics from this work, so I haven't included any. What I can show is the work and the decisions within it.",
+      },
+    ],
+  },
+  {
+    id: "reflection",
+    label: "Reflection",
+    heading: "Reflection",
+    blocks: [
+      {
+        t: "p",
+        text: "**Who I validate decisions with.** A product owner can explain how a system works. Only the user can say whether a feature helps at the moment they are stuck. As I move into leading design, I see protecting that difference, and pushing for access to real users even when someone closer is easier to reach, as part of the job.",
+      },
+      {
+        t: "p",
+        text: "**Getting involved earlier.** Much of this portal's difficulty came from what was being sold, not from the screens selling it. Eight variables on one line is a commercial-model problem before it is an interface problem, and the three-level table exists because the model underneath is layered. I treated the model as fixed and designed the best portal I could on top of it. Now I would want to be involved earlier, while the model is still being shaped, and ask whether the product could be simpler to buy, not only simpler to use.",
+      },
+      {
+        t: "p",
+        text: "**Making my understanding shared.** I built my understanding of the platform on my own, and it stayed in my head. Today I would make it visible as a map the whole team could refer to, so my understanding became the team's. That is part of leading the work, not only doing it, and this project is where I started to see that.",
+      },
+      {
+        t: "note",
+        text: "Clarity is open source under the MIT license, and its documentation and components are public. All VMware product screens and customer data are omitted under NDA. The diagrams are schematics redrawn for this case study, not reproductions of VMware UI.",
+      },
+    ],
+  },
+];
 
-  /* layout */
-  .vmw .topnav{max-width:1180px;margin:0 auto;padding:30px 24px 0}
-  .vmw .topnav .backlink{margin-bottom:0}
-  @media(max-width:900px){.vmw .topnav{padding:18px 20px 0}}
-  .vmw .shellc{max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:210px 1fr;gap:56px}
-  @media(max-width:900px){.vmw .shellc{grid-template-columns:1fr;gap:0}}
-
-  /* sticky section nav */
-  .vmw aside{position:sticky;top:0;align-self:start;height:100vh;padding:40px 0;display:flex;flex-direction:column}
-  @media(max-width:900px){.vmw aside{position:sticky;top:0;z-index:50;height:auto;padding:12px 0;background:var(--paper);border-bottom:1px solid var(--line)}}
-  .vmw .backlink{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--sub);margin-bottom:14px;display:block}
-  .vmw .kicker{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:26px}
-  @media(max-width:900px){.vmw .backlink{display:inline;margin:0 16px 0 0}.vmw .kicker{display:inline;margin:0}}
-  .vmw .secnav summary{display:none;font-family:'Inter',sans-serif;font-size:13px;color:var(--vink);cursor:pointer;padding:8px 0;list-style:none}
-  .vmw .secnav summary::-webkit-details-marker{display:none}
-  @media(max-width:900px){
-    .vmw .secnav{margin-top:6px}
-    .vmw .secnav summary{display:block}
-    .vmw .secnav summary::after{content:" \\2193";color:var(--sub)}
-    .vmw .secnav[open] summary::after{content:" \\2191"}
-  }
-  .vmw .toc{list-style:none;display:flex;flex-direction:column;gap:2px}
-  @media(max-width:900px){.vmw .toc{padding-bottom:8px}}
-  .vmw .toc a{
-    font-family:'Inter',sans-serif;font-size:13.5px;color:var(--sub);
-    display:block;padding:5px 0;border-left:2px solid transparent;padding-left:14px;margin-left:-2px;
-    transition:color .15s,border-color .15s;
-  }
-  .vmw .toc a:hover{color:var(--vink);text-decoration:none}
-  .vmw .toc a.active{color:var(--vink);border-color:var(--accent);font-weight:500}
-
-  .vmw main{padding:56px 0 96px;max-width:680px}
-  @media(max-width:900px){.vmw main{padding-top:32px}}
-
-  /* hero */
-  .vmw .eyebrow{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin-bottom:20px}
-  .vmw h1{font-weight:500;font-size:clamp(34px,5vw,52px);line-height:1.1;letter-spacing:-.015em;margin-bottom:22px;font-family:'Newsreader',Georgia,serif;color:var(--vink)}
-  .vmw .standfirst{font-size:22px;color:#3A3A3A;line-height:1.55;margin-bottom:30px}
-  .vmw .factline{
-    font-family:'Inter',sans-serif;font-size:13px;color:var(--sub);
-    display:flex;flex-wrap:wrap;gap:8px 20px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  }
-  .vmw .factline b{color:var(--vink);font-weight:600}
-  .vmw .nda{color:var(--accent);font-weight:500}
-
-  /* sections */
-  .vmw section{padding-top:56px;scroll-margin-top:56px}
-  .vmw h2{font-family:'Inter',sans-serif;font-weight:600;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
-  .vmw h3{font-weight:500;font-size:28px;line-height:1.2;letter-spacing:-.01em;margin:0 0 18px;font-family:'Newsreader',Georgia,serif;color:var(--vink)}
-  .vmw p{margin-bottom:20px}
-  .vmw .lede{font-size:21px;color:#3A3A3A}
-  .vmw strong{font-weight:600}
-
-  /* pull stat row */
-  .vmw .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:28px 0}
-  .vmw .stats div{padding:20px 18px;border-right:1px solid var(--line)}
-  .vmw .stats div:last-child{border-right:none}
-  .vmw .stats b{font-family:'Inter',sans-serif;font-weight:600;font-size:30px;display:block;line-height:1;margin-bottom:8px}
-  .vmw .stats span{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--sub);line-height:1.4}
-  @media(max-width:900px){.vmw .stats{grid-template-columns:1fr 1fr}.vmw .stats div{border-bottom:1px solid var(--line)}.vmw .stats div:nth-child(2n){border-right:none}.vmw .stats div:nth-child(n+3){border-bottom:none}}
-  @media(max-width:480px){.vmw .stats{grid-template-columns:1fr}.vmw .stats div{border-right:none;border-bottom:1px solid var(--line)}.vmw .stats div:last-child{border-bottom:none}}
-
-  /* figure / diagram */
-  .vmw figure{margin:34px 0}
-  .vmw .diagram{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px 24px}
-  .vmw figcaption{font-family:'Inter',sans-serif;font-size:13px;color:var(--sub);margin-top:12px;line-height:1.5}
-  .vmw figcaption b{color:var(--vink);font-weight:600}
-
-  /* diagram 1: eight-dimension cost load */
-  .vmw .dgroups{display:flex;flex-direction:column;gap:16px}
-  .vmw .dline{font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;background:var(--vink);color:#fff;padding:10px 16px;border-radius:8px;align-self:center;text-align:center}
-  .vmw .dgroup{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
-  .vmw .dgroup .glabel{font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);margin-bottom:8px}
-  .vmw .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .vmw .chip{font-family:'Inter',sans-serif;font-size:12px;background:var(--accent-soft);border:1px solid #D8CCEC;color:var(--accent);padding:7px 11px;border-radius:6px;text-align:center;line-height:1.3}
-  .vmw .darrow{font-family:'Inter',sans-serif;color:var(--accent);font-size:20px;text-align:center;line-height:1}
-
-  /* diagram 2: nested-datagrid trap */
-  .vmw .nest{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--vink);overflow:hidden;border-radius:8px}
-  .vmw .nest .row{border:1px solid var(--line2);border-radius:6px;padding:9px 12px;margin-bottom:7px;background:var(--paper)}
-  .vmw .nest .d1{margin-top:-12px;opacity:.45}
-  .vmw .nest .d2{margin-left:22px;background:#F2F2F2}
-  .vmw .nest .d3{margin-left:44px;background:#E5E5E5}
-  .vmw .nest .warn{color:#1A1A1D}
-
-  /* diagram 3: composing from primitives */
-  .vmw .compose{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
-  .vmw .plus{font-family:'Inter',sans-serif;color:var(--sub);font-size:18px}
-  .vmw .result{font-family:'Inter',sans-serif;font-size:12.5px;background:var(--vink);color:#fff;padding:12px 18px;border-radius:8px;text-align:center}
-
-  /* diagram 4: responsive wrap failure */
-  .vmw .resp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  @media(max-width:560px){.vmw .resp{grid-template-columns:1fr}}
-  .vmw .frame{border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--paper)}
-  .vmw .frame .bar{font-family:'Inter',sans-serif;font-size:10.5px;color:var(--sub);padding:6px 10px;border-bottom:1px solid var(--line);background:var(--card)}
-  .vmw .frame .body{padding:10px}
-  .vmw .band{height:11px;border-radius:3px;margin-bottom:6px;background:#DEDEDE}
-  .vmw .band.cost{background:#D8CCEC}
-  .vmw .band.tall{height:22px}
-  .vmw .band.table{background:#B49BE0;height:34px;border-radius:4px}
-  .vmw .frame.bad .band.table{opacity:.35}
-  .vmw .push{font-family:'Inter',sans-serif;font-size:10px;color:#1A1A1D;text-align:center;margin-top:4px}
-  .vmw .ok{font-family:'Inter',sans-serif;font-size:10px;color:var(--accent);text-align:center;margin-top:4px}
-
-  .vmw .warnbox{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:8px;padding:16px 20px;font-family:'Inter',sans-serif;font-size:14.5px;line-height:1.55;color:#4A4A4A;margin:26px 0}
-  .vmw .warnbox b{color:#1a1a1d}
-
-  /* editorial fill-in note: must be resolved before a page ships */
-  .vmw .todo{border:1px dashed var(--line2);border-radius:8px;padding:14px 18px;font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.55;color:var(--sub);margin:22px 0}
-  .vmw .todo b{color:var(--vink);font-weight:600}
-
-  /* inline media figure */
-  .vmw .media{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
-  .vmw .media video{display:block;width:100%;height:auto}
-
-  /* ruled list for decisions and step-by-step reasoning */
-  .vmw .dlist{list-style:none;margin:26px 0;padding:0}
-  .vmw .dlist li{padding:14px 0;border-top:1px solid var(--line);font-size:16.5px;line-height:1.65}
-  .vmw .dlist li:last-child{border-bottom:1px solid var(--line)}
-  .vmw .dlist b{color:var(--vink);font-weight:600}
-
-  /* honest two-column split (mine vs the machine's) */
-  .vmw .split{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:26px 0}
-  .vmw .split>div{padding:22px 20px}
-  .vmw .split>div+div{border-left:1px solid var(--line)}
-  .vmw .split h4{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin:0 0 12px;font-weight:600}
-  .vmw .split ul{margin:0;padding-left:18px;font-size:15.5px;line-height:1.7}
-  .vmw .split li{margin:6px 0}
-  @media(max-width:700px){.vmw .split{grid-template-columns:1fr}.vmw .split>div+div{border-left:none;border-top:1px solid var(--line)}}
-
-  .vmw hr{border:none;border-top:1px solid var(--line);margin:56px 0 0}
-
-  .vmw footer{max-width:680px;margin-top:20px;font-family:'Inter',sans-serif;font-size:14px;color:var(--sub)}
-  .vmw footer a{font-weight:500}
-
-  @media(prefers-reduced-motion:reduce){
-    .vmw *,.vmw *::before,.vmw *::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
-  }
-`;
+/** Reading depth: the template's defaults (each section's opening paragraph and the figures row in the Executive summary). */
+export const VMWARE_DEPTH: DepthConfig = {};

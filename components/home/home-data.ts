@@ -21,18 +21,18 @@ export type HomeCard = {
 };
 
 export const CORPORATE: HomeCard[] = [
-  { meta: "VMware - 2023", title: "Cloud Service Portal (Enterprise Saas Solution)", nda: true, locked: true, video: "vmware", href: "/work/vmware-cloud-provider-portal" },
+  { meta: "VMware - 2023", title: "Cloud Service Portal (Enterprise Saas Solution)", locked: true, video: "vmware", href: "/work/vmware-cloud-provider-portal" },
   { meta: "Bhanzu - 2022", title: "Customer Lifecycle Management Saas Web Tool", video: "clm", href: "/work/customer-lifecycle-management" },
   { meta: "VirtuBox Infotech - 2020", title: "VirtuBox Kiosk UI/UX Design - Service Experience", video: "virtubox-cover", href: "/work/virtubox-kiosk" },
-  { meta: "Dell Technologies - 2024", title: "Dell Inventory Pipeline Tool", nda: true, video: "dell", href: "/work/dell-portal-redesign" },
-  { meta: "Ernst & Young - 2025", title: "Data Product Marketplace Revamp", nda: true, locked: true, video: "ey-data-product-factory", href: "/work/ey-data-product-factory" },
-  { meta: "Bhanzu - 2021", title: "Bhanzu Parent Mobile App - Native Mobile App", image: "parent-app.webp", href: "/work/bhanzu-parent-app" },
-  { meta: "UXPective - 2025", title: "Orbit Design System - WCAG 2.1 AA Standard", video: "orbit", href: "/work/orbit-design-system" },
+  { meta: "Dell Technologies - 2024", title: "Dell Inventory Pipeline Tool", video: "dell", href: "/work/dell-portal-redesign" },
+  { meta: "Ernst & Young - 2025", title: "Data Product Marketplace Revamp", locked: true, video: "ey-data-product-factory", href: "/work/ey-data-product-factory" },
+  { meta: "Bhanzu - 2021", title: "Bhanzu Parent Mobile App - Native Mobile App", image: "parent-app-cover-2026.webp", href: "/work/bhanzu-parent-app" },
 ];
 
 export const PERSONAL: HomeCard[] = [
   { meta: "UXPective - 2026", title: "Applied AI Build : Case Check Tool", video: "casecheck", href: "/work/case-check" },
   { meta: "shanicaroy.com - 2026", title: "Applied AI Build : Shan 2.0 Agent", shan: true, href: "/work/shan-2-agent" },
+  { meta: "UXPective - 2025", title: "Orbit Design System - WCAG 2.1 AA Standard", video: "orbit", href: "/work/orbit-design-system" },
 ];
 
 /** Logo files in /public/logos, all 96px tall, at their own widths (no frames or tiles). */
@@ -93,13 +93,35 @@ export const COMPANY: Record<LogoKey, string> = {
   vmware: "VMware",
 };
 
-// From Shanica's LinkedIn recommendations, in the order she chose. Obvious typos
+// From Shanica's LinkedIn recommendations and the quotes she sent (Dec 2026), in the order she chose. Obvious typos
 // fixed ("andalsop", "Shanika", "task as hand"); nothing else changed.
 export const TESTIMONIALS: Testimonial[] = [
   {
+    name: "Rajesh Pandita",
+    linkedin: "https://www.linkedin.com/in/rajesh-pandita-a649693/",
+    short: "Rajesh",
+    title: "Partner at EY",
+    photo: "/testimonials/rajesh.webp",
+    theirs: "ey",
+    mine: "ey",
+    quote:
+      "What distinguishes Shanica is her ability to operate beyond the conventional boundaries of a UX designer. I've worked closely with her across several client engagements at EY, and what always impressed me was how quickly she understood a new business, earned the confidence of our clients and took charge of the work.\n\nShanica is sharp, energetic and very articulate about why she believes in a particular direction. I can confidently recommend her for any design leadership role.",
+  },
+  {
+    name: "Tejas Sudhir Tapas",
+    linkedin: "https://www.linkedin.com/in/tejas-sudhir-tapas/",
+    short: "Tejas",
+    title: "Senior Product Manager at Bhanzu",
+    photo: "/testimonials/tejas.webp",
+    theirs: "bhanzu",
+    mine: "bhanzu",
+    quote:
+      "I had the privilege of working closely with Shanica Roy at Bhanzu, and I can't say enough good things about her as a UX designer. Shanica's talent is truly remarkable! She has this incredible knack for taking complex ideas and transforming them into designs that are not only user-friendly but also visually captivating. What sets Shanica apart is her unwavering attention to detail and her genuine collaborative spirit.\n\nIf you're seeking a skilled UX designer who brings both creativity and professionalism to the table, look no further than Shanica Roy. Trust me, she will be a valuable asset to any team she joins.",
+  },
+  {
     name: "Ansh",
     linkedin: "https://www.linkedin.com/in/21ansh/",
-    title: "Management Consultant, KPMG India",
+    title: "Ex-EY Senior Manager",
     photo: "/testimonials/ansh.webp",
     theirs: "ey",
     mine: "ey",
@@ -108,21 +130,21 @@ export const TESTIMONIALS: Testimonial[] = [
       "Shanica worked under my supervision in EY as a part of my Product team. She's highly dedicated and skilled in her profession as a UX designer bringing to the table unique design proposition incorporated with best practices. She's a very good team player and always strives to achieve perfection in whatever she undertakes while mentoring others.\n\nShe's very entrepreneurial by nature and has a knack to independently create a community for UX designers and also guide them to pursue their dreams. It was great to know Shanica and I'm very happy to recommend her and know that she'll do her best in every endeavor she undertakes.",
   },
   {
-    name: "Tejas Sudhir Tapas",
-    linkedin: "https://www.linkedin.com/in/tejas-sudhir-tapas/",
-    short: "Tejas",
-    title: "Product, Bhanzu",
-    photo: "/testimonials/tejas.webp",
-    theirs: "bhanzu",
-    mine: "bhanzu",
+    name: "Harish Hegde",
+    linkedin: "https://www.linkedin.com/in/harish-hegde-147b051/",
+    short: "Harish",
+    title: "Dell Technologies",
+    photo: "/testimonials/harish.webp",
+    theirs: "dell",
+    mine: "ey",
     quote:
-      "I had the privilege of working closely with Shanica Roy at Bhanzu, and I can't say enough good things about her as a UX designer. Shanica's talent is truly remarkable! She has this incredible knack for taking complex ideas and transforming them into designs that are not only user-friendly but also visually captivating. What sets Shanica apart is her unwavering attention to detail and her genuine collaborative spirit.\n\nIf you're seeking a skilled UX designer who brings both creativity and professionalism to the table, look no further than Shanica Roy. Trust me, she will be a valuable asset to any team she joins.",
+      "I had the opportunity to work closely with Shanica on a few of our logistics products at Dell. She knows her job very well and was very dependable throughout the engagement. I could trust her to independently drive the design and work directly with our product and engineering teams. She will be an incredible addition to any team she joins next.",
   },
   {
     name: "Narayanan Subramaniam",
     linkedin: "https://www.linkedin.com/in/chalkmeout/",
     short: "Narayanan",
-    title: "Co-founder, Unschool",
+    title: "Co-Founder & CBO at Unschool",
     photo: "/testimonials/narayanan.webp",
     theirs: "unschool",
     mine: "unschool",

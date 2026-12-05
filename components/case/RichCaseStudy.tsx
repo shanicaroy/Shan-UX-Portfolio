@@ -1,13 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Footer from "@/components/Footer";
 import CaseRail from "@/components/case/CaseRail";
 import { CaseBack, CaseIntro } from "@/components/case/CaseHeader";
 import { CaseThemeScript, ThemeDial, caseThemeCss } from "@/components/case/CaseTheme";
 import CaseComments from "@/components/case/CaseComments";
+import CaseNotice from "@/components/case/CaseNotice";
 import { MoreCard, ReadingDepth } from "@/components/case/ReadingDepth";
 import { caseStudyCss } from "@/content/case-study-styles";
+import { READ_PRE_CLASS, READ_PRE_CSS, READ_PRE_SCRIPT, isReaderBot } from "@/lib/reading";
 
 /**
  * The full case-study template (first built for CLM): logo, title, subtitle and
@@ -34,7 +36,11 @@ export type Block =
   | ({ t: "figure" } & Figure)
   | { t: "figpair"; items: [Figure, Figure] }
   | { t: "figtext"; fig: Figure; text: string }
-  | { t: "ph"; n: number; name: string; desc: string };
+  | { t: "ph"; n: number; name: string; desc: string }
+  /** A row of figures: a number and what it counts. */
+  | { t: "stats"; items: { n: string; c: string }[] }
+  /** A small closing note in muted type (e.g. what was left out under NDA). */
+  | { t: "note"; text: string };
 export type Section = { id: string; label: string; heading: string; blocks: Block[] };
 
 export type MoreSpec = { section: string; h3: string; title: string; keepHeading: boolean };
@@ -56,6 +62,8 @@ export type RichCaseStudyProps = {
   hero?: { src: string; kind: "img" | "video" };
   /** A drawn cover in place of a video or image. */
   cover?: ReactNode;
+  /** NDA case studies: the confidentiality notice shown under the cover. */
+  notice?: string;
   meta: { label: string; value: string; scope?: boolean }[];
   sections: Section[];
   /** Inline SVG diagrams, keyed by the figure src they stand in for. */
@@ -70,9 +78,16 @@ export type RichCaseStudyProps = {
 // Inline marks: **bold** lead-ins, and any [square-bracketed] note shown as a
 // visible to-do mark (none remain in published copy; kept as a safeguard).
 function renderInline(text: string) {
-  const parts = text.split(/(\[[^\]]*\]|\*\*[^*]+\*\*)/g);
-  return parts.map((p, i) =>
-    /^\[[^\]]*\]$/.test(p) ? (
+  const parts = text.split(/(\[[^\]]+\]\(https?:\/\/[^)\s]+\)|\[[^\]]*\]|\*\*[^*]+\*\*)/g);
+  return parts.map((p, i) => {
+    const link = /^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/.exec(p);
+    if (link)
+      return (
+        <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer">
+          {link[1]}
+        </a>
+      );
+    return /^\[[^\]]*\]$/.test(p) ? (
       <mark key={i} className="cs-todo-in" title="TODO: note to fill in">
         {p}
       </mark>
@@ -80,8 +95,8 @@ function renderInline(text: string) {
       <strong key={i}>{p.slice(2, -2)}</strong>
     ) : (
       <span key={i}>{p}</span>
-    )
-  );
+    );
+  });
 }
 
 type Item = { kind: "block"; block: Block; min: number } | { kind: "more"; title: string; heading?: string; blocks: Block[]; min: number };
@@ -119,7 +134,7 @@ function planSections(sections: readonly Section[], cfg: DepthConfig): Planned[]
         continue;
       }
       const body = b.t === "p" || b.t === "figtext";
-      const list = b.t === "ul" || b.t === "ol";
+      const list = b.t === "ul" || b.t === "ol" || b.t === "stats" || b.t === "note";
       const table = b.t === "table";
       if (L === null) {
         it.min = body ? (firstIntro ? 1 : 3) : list ? 1 : table ? INTRO_TABLE[sec.id] ?? 3 : 2;
@@ -154,6 +169,10 @@ function blockWords(b: Block): number {
       return figWords(b.fig) + countWords(b.text);
     case "ph":
       return countWords(`${b.desc} ${b.name}`) + 2;
+    case "stats":
+      return b.items.reduce((n, x) => n + countWords(`${x.n} ${x.c}`), 0);
+    case "note":
+      return countWords(b.text);
     default:
       return 0;
   }
@@ -178,7 +197,7 @@ function readingTimes(plan: Planned[]) {
     }
     if (lvl === 4) w += more;
     const min = Math.max(1, Math.ceil(w / 230 + (vis * 10) / 60));
-    return `<${min} minute${min === 1 ? "" : "s"}`;
+    return `${min} min read`;
   });
 }
 
@@ -229,17 +248,29 @@ function Placeholder({ n, name, desc, x }: { n: number; name: string; desc: stri
   );
 }
 
-export default function RichCaseStudy({ logo, title, subtitle, hero, cover, meta, sections, diagrams = {}, depth = {} }: RichCaseStudyProps) {
+export default function RichCaseStudy({ logo, title, subtitle, hero, cover, notice, meta, sections, diagrams = {}, depth = {} }: RichCaseStudyProps) {
   const PLAN = useMemo(() => planSections(sections, depth), [sections, depth]);
   const TIMES = useMemo(() => readingTimes(PLAN), [PLAN]);
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
+  // The server sends the full case study (level 4) so crawlers and AI screeners
+  // read every word; people start at the Executive summary (level 1), applied
+  // before the first paint (see lib/reading.ts).
   const [level, setLevel] = useState(4);
+  const [ready, setReady] = useState(false);
   const prevLevel = useRef(4);
+  useLayoutEffect(() => {
+    if (!isReaderBot()) {
+      prevLevel.current = 1;
+      setLevel(1);
+    }
+    setReady(true);
+    document.documentElement.classList.remove(READ_PRE_CLASS);
+  }, []);
   const changeLevel = (l: number) => {
     prevLevel.current = level;
     setLevel(l);
   };
-  const railSections = useMemo(() => PLAN.map((s) => ({ id: s.id, label: s.label, hidden: s.min > level })), [PLAN, level]);
+  const railSections = useMemo(() => PLAN.map((s) => ({ id: s.id, label: s.label, hidden: s.min > level, min: s.min })), [PLAN, level]);
   // A part shown because the level just went up eases in.
   const ex = (min: number): Ex => ({ min, hidden: min > level, reveal: min > prevLevel.current && min <= level });
 
@@ -348,6 +379,23 @@ export default function RichCaseStudy({ logo, title, subtitle, hero, cover, meta
         return <Table key={key} head={b.head} rows={b.rows} x={x} />;
       case "ph":
         return <Placeholder key={key} n={b.n} name={b.name} desc={b.desc} x={x} />;
+      case "stats":
+        return (
+          <div key={key} className={`cs-stats cs-stats-in${rv}`} {...lv}>
+            {b.items.map((st) => (
+              <div key={st.n + st.c}>
+                <div className="cs-stat-n">{st.n}</div>
+                <div className="cs-stat-c">{st.c}</div>
+              </div>
+            ))}
+          </div>
+        );
+      case "note":
+        return (
+          <p key={key} className={`cs-endnote${rv}`} {...lv}>
+            {renderInline(b.text)}
+          </p>
+        );
       case "figure":
         return renderFigure(b, key, x);
       case "figpair":
@@ -375,7 +423,9 @@ export default function RichCaseStudy({ logo, title, subtitle, hero, cover, meta
     <>
       <style dangerouslySetInnerHTML={{ __html: caseStudyCss }} />
       <style dangerouslySetInnerHTML={{ __html: caseThemeCss }} />
+      <style dangerouslySetInnerHTML={{ __html: READ_PRE_CSS }} />
       <CaseThemeScript />
+      <script dangerouslySetInnerHTML={{ __html: READ_PRE_SCRIPT }} />
       <main className="cs" id="main">
         <div className="cs-page">
           <CaseBack />
@@ -395,7 +445,9 @@ export default function RichCaseStudy({ logo, title, subtitle, hero, cover, meta
               <img className="cs-hero" src={hero.src} alt="" />
             ) : null}
 
-            <ReadingDepth level={level} onChange={changeLevel} times={TIMES} />
+            {notice ? <CaseNotice text={notice} /> : null}
+
+            <ReadingDepth level={ready ? level : 1} onChange={changeLevel} times={TIMES} />
 
             <div className="cs-sections">
               {PLAN.map((s) => (

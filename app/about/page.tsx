@@ -13,7 +13,7 @@ import HomeTabBar from "@/components/home/HomeTabBar";
 import SiteTop from "@/components/home/SiteTop";
 import ExperienceTools from "@/components/about/ExperienceTools";
 import UpcomingTalks from "@/components/about/UpcomingTalks";
-import { ABOUT_BODY, ABOUT_LEAD, ABOUT_TAGS, HOW_I_LEAD, HOW_I_WORK, LIFECYCLE, PEOPLE, PHILOSOPHY, SHOTS, type Shot } from "@/content/about";
+import { ABOUT_BODY, ABOUT_LEAD, ABOUT_TAGS, HOW_I_LEAD, LIFECYCLE, PHILOSOPHY, SHOTS, type Shot } from "@/content/about";
 
 export const metadata: Metadata = {
   title: "About",
@@ -100,24 +100,6 @@ export default function AboutPage() {
             {/* one large photo */}
             <Photo shot={SHOTS.portal} className="aa-wide" />
 
-            {/* how I work */}
-            <section className="cs-section aa-sec" aria-labelledby="aa-work">
-              <h2 className="cs-h2" id="aa-work">
-                How I work
-              </h2>
-              <ol className="aa-principles sr-skip">
-                {HOW_I_WORK.map((p, i) => (
-                  <li key={p.title} data-reveal>
-                    <span className="aa-num" aria-hidden>
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h3>{p.title.replace(/\.$/, "")}</h3>
-                    <p>{p.body}</p>
-                  </li>
-                ))}
-              </ol>
-            </section>
-
             {/* how I lead: the work I do as a leader, step by step, then four principles */}
             <section className="cs-section aa-sec" aria-labelledby="aa-lead">
               <h2 className="cs-h2" id="aa-lead">
@@ -142,33 +124,6 @@ export default function AboutPage() {
                     <p>{pr.body}</p>
                   </div>
                 ))}
-              </div>
-            </section>
-
-            {/* people leadership */}
-            <section className="cs-section aa-sec" aria-labelledby="aa-people">
-              <h2 className="cs-h2" id="aa-people">
-                {PEOPLE.title}
-              </h2>
-              <p className="aa-sublead" data-reveal>
-                {PEOPLE.intro}
-              </p>
-              <div className="aa-people sr-skip">
-                <dl className="aa-numbers">
-                  {PEOPLE.numbers.map((n) => (
-                    <div key={n.label} data-reveal>
-                      <dt>{n.value}</dt>
-                      <dd>{n.label}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <ul className="aa-notes">
-                  {PEOPLE.notes.map((n) => (
-                    <li key={n} data-reveal>
-                      {n}
-                    </li>
-                  ))}
-                </ul>
               </div>
             </section>
 

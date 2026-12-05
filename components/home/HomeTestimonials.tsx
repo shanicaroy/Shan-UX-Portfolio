@@ -12,15 +12,15 @@ import { COMPANY, type Testimonial } from "@/components/home/home-data";
  * two arrows sit beside the heading; below, where we worked together, the quote
  * word for word, then the person and their LinkedIn.
  *
- * The quotes move on by themselves every 3 seconds. A thin purple ring on the
- * Next arrow shows the time left. Hovering
- * the section, or moving keyboard focus into it, freezes it so a quote can be
- * read in full. The arrows always work, and the timer starts again on the quote
- * they land on. Nothing moves on its own with reduced motion, while the section
- * is off screen, or while the tab is in the background.
+ * The quotes move on by themselves every 3 seconds, hovered or not (6 Dec
+ * 2026). A thin purple ring on the Next arrow shows the time left. Moving
+ * keyboard focus into the section freezes it so a quote can be read in full.
+ * The arrows always work, and the timer starts again on the quote they land
+ * on. Nothing moves on its own with reduced motion, while the section is off
+ * screen, or while the tab is in the background.
  */
 
-/** Each quote stays up 3 seconds unless the visitor is hovering over the section (Dec 2026). */
+/** Each quote stays up 3 seconds, including while the pointer is over it. */
 const DWELL = 3000;
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -57,7 +57,6 @@ export default function HomeTestimonials({ items }: { items: Testimonial[] }) {
   const n = items.length;
   const [cur, setCur] = useState(0);
   const [auto, setAuto] = useState(false); // on once we know motion is welcome
-  const [hover, setHover] = useState(false);
   const [focused, setFocused] = useState(false);
   const [onScreen, setOnScreen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -66,7 +65,7 @@ export default function HomeTestimonials({ items }: { items: Testimonial[] }) {
   const stage = useRef<HTMLDivElement>(null);
   const fromHeight = useRef<number | null>(null);
 
-  const paused = !auto || hover || focused || !onScreen || hidden;
+  const paused = !auto || focused || !onScreen || hidden;
 
   useEffect(() => {
     if (n < 2) return;
@@ -123,8 +122,6 @@ export default function HomeTestimonials({ items }: { items: Testimonial[] }) {
       className={`h-tm${paused ? " is-paused" : ""}`}
       aria-labelledby="h-tm"
       aria-roledescription="carousel"
-      onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
-      onPointerLeave={(e) => e.pointerType === "mouse" && setHover(false)}
       onFocus={(e) => setFocused((e.target as HTMLElement).matches?.(":focus-visible") ?? true)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
