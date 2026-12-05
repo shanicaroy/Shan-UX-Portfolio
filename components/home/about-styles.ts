@@ -106,9 +106,9 @@ html[data-cs-theme="dark"] .xt-tlogo[data-dark="light"]{ filter:brightness(0) in
 .tk-also{ margin-top:16px !important; font-family:var(--inter); font-weight:500; font-size:var(--fs-sm); color:var(--cs-muted); }
 .tk-also strong{ font-weight:600; color:var(--cs-ink); }
 
-/* ---------- moments: masonry, each photo at its own shape ---------- */
-.aa-moments{ columns:3; column-gap:24px; margin-top:32px; }
-.aa-moments .ab-shot{ break-inside:avoid; margin-bottom:32px; }
+/* ---------- moments: three columns, busy and calm photos taking turns, each at its own shape ---------- */
+.aa-moments{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:24px; align-items:start; margin-top:32px; }
+.aa-mcol{ display:flex; flex-direction:column; gap:32px; min-width:0; }
 .aa-moments .ab-img img{ transition:transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
 .aa-moments .ab-shot:hover .ab-img img{ transform:scale(1.03); }
 
@@ -123,7 +123,9 @@ html[data-cs-theme="dark"] .xt-tlogo[data-dark="light"]{ filter:brightness(0) in
   .aa-portrait, .aa-philo-photo{ max-width:560px; }
   .xt-grid{ grid-template-columns:minmax(0,1fr); row-gap:40px; }
   .xt-tools{ position:static; }
-  .aa-moments{ columns:2; column-gap:16px; }
+  .aa-moments{ display:block; columns:2; column-gap:16px; }
+  .aa-mcol{ display:contents; }
+  .aa-moments .ab-shot{ break-inside:avoid; margin-bottom:28px; }
 }
 @media (max-width: 767px){
   .cs-about .cs-content{ padding-top:24px; }
@@ -135,7 +137,7 @@ html[data-cs-theme="dark"] .xt-tlogo[data-dark="light"]{ filter:brightness(0) in
   .aa-steps li > span:not(.aa-dot){ grid-column:2; }
   .aa-dot{ align-self:start; margin-top:6px; }
   .tk-card{ grid-template-columns:minmax(0,1fr); padding:20px; }
-  .aa-moments{ columns:2; column-gap:12px; }
+  .aa-moments{ column-gap:12px; }
   .aa-moments .ab-shot{ margin-bottom:22px; }
 }
 `);

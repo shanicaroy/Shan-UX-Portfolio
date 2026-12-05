@@ -23,6 +23,13 @@ export const siteConfig = {
   // deters casual visitors, it does not secure the pages.
   projectPassword: "Shan2.0",
 
+  // The password locks on the home page cards (VMware and EY, marked
+  // `locked: true` in components/home/home-data.ts). Off since 5 Dec 2026: the
+  // cards open their case studies directly. To lock them again, set this to
+  // true; the password panel, its design and its behaviour are unchanged
+  // (components/home/LockedCard.tsx).
+  passwordLock: false,
+
   social: {
     linkedin: "https://www.linkedin.com/in/shanica-roy-19a42814b/",
     email: "shanicaroy22@gmail.com", // plain address — the footer copies it, never opens a mail client

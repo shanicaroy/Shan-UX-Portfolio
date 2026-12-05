@@ -6,6 +6,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { AiMagicIcon, Building03Icon, SquareLock02Icon } from "@hugeicons/core-free-icons";
 import { CORPORATE, PERSONAL, type HomeCard } from "@/components/home/home-data";
 import HomeCover from "@/components/home/HomeCover";
+import { siteConfig } from "@/content/config";
 import LockedCard from "@/components/home/LockedCard";
 
 /**
@@ -43,8 +44,9 @@ function Card({ card, index, animate }: { card: HomeCard; index: number; animate
   );
   const cls = `h-card${animate ? " is-in" : ""}`;
   const style = { ["--i" as string]: index };
-  // VMware and EY: a password panel over the cover before the case study opens
-  if (card.locked && card.href) return <LockedCard card={card} className={cls} style={style} caption={caption} />;
+  // VMware and EY: a password panel over the cover before the case study opens,
+  // only while the lock is switched on (siteConfig.passwordLock)
+  if (siteConfig.passwordLock && card.locked && card.href) return <LockedCard card={card} className={cls} style={style} caption={caption} />;
   // no case study page yet: the card is shown, but it is not a link
   if (!card.href) {
     return (

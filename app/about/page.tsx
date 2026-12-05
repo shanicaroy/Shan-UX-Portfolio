@@ -35,12 +35,14 @@ function Photo({ shot, className, eager }: { shot: Shot; className?: string; eag
   return (
     <figure className={`ab-shot ${className ?? ""}`} data-reveal>
       <span className="ab-img">
-        <img src={shot.src} alt={shot.title} width={shot.w} height={shot.h} loading={eager ? "eager" : "lazy"} decoding="async" />
+        <img src={shot.src} srcSet={shot.srcSet} sizes={shot.sizes} alt={shot.alt} width={shot.w} height={shot.h} loading={eager ? "eager" : "lazy"} decoding="async" />
       </span>
-      <figcaption className="h-cap">
-        <span className="h-meta">{shot.meta}</span>
-        <span className="h-title">{shot.title}</span>
-      </figcaption>
+      {shot.meta || shot.title ? (
+        <figcaption className="h-cap">
+          {shot.meta ? <span className="h-meta">{shot.meta}</span> : null}
+          {shot.title ? <span className="h-title">{shot.title}</span> : null}
+        </figcaption>
+      ) : null}
     </figure>
   );
 }
@@ -178,12 +180,24 @@ export default function AboutPage() {
               <h2 className="cs-h2" id="aa-moments">
                 Moments
               </h2>
+              {/* three columns, busy and calm photos taking turns down and across */}
               <div className="aa-moments sr-skip">
-                <Photo shot={SHOTS.sprints} />
-                <Photo shot={SHOTS.booth} />
-                <Photo shot={SHOTS.demo} />
-                <Photo shot={SHOTS.roundtable} />
-                <Photo shot={SHOTS.desk} />
+                <div className="aa-mcol">
+                  <Photo shot={SHOTS.sprints} />
+                  <Photo shot={SHOTS.booth} />
+                  <Photo shot={SHOTS.roundtable} />
+                  <Photo shot={SHOTS.uxdx} />
+                </div>
+                <div className="aa-mcol">
+                  <Photo shot={SHOTS.qa} />
+                  <Photo shot={SHOTS.vmwareSession} />
+                  <Photo shot={SHOTS.rtcTalk} />
+                </div>
+                <div className="aa-mcol">
+                  <Photo shot={SHOTS.team} />
+                  <Photo shot={SHOTS.demo} />
+                  <Photo shot={SHOTS.desk} />
+                </div>
               </div>
             </section>
 
@@ -205,7 +219,7 @@ export default function AboutPage() {
                 </div>
               </div>
               <figure className="aa-philo-photo" data-reveal>
-                <img src="/about/philosophy.webp" alt="Shanica Roy working" width={702} height={677} loading="lazy" decoding="async" />
+                <img src="/about/philosophy-hd.webp" alt="Shanica Roy working on her laptop" width={1094} height={1052} loading="lazy" decoding="async" />
               </figure>
             </section>
           </div>

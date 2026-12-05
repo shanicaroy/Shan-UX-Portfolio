@@ -54,7 +54,7 @@ export const SCRIBBLES_INTRO = {
 
 export const SCRIBBLES: Scribble[] = [
   { src: "/parent-app/sketch-notebook.webp", w: 564, h: 666, shape: "tall", meta: "Bhanzu Parent App", caption: "Home screen, in my notebook", alt: "Notebook sketch of the Parent App home screen with notes on the upcoming session, RM support and the class journey" },
-  { src: "/about/05-roundtable.webp", w: 865, h: 650, shape: "wide", meta: "EY - 2023", caption: "Roundtable discussion", alt: "A roundtable covered in sticky notes during a team workshop" },
+  { src: "/about/rtc-roundtable.webp", w: 1000, h: 709, shape: "wide", meta: "ISDI Parsons RTC - 2025", caption: "Round table on AI x Design", alt: "A round-table discussion with sticky notes on a large sheet of paper" },
   { src: "/parent-app/sketch-whiteboard.webp", w: 565, h: 666, shape: "square", meta: "Bhanzu Parent App", caption: "Session timeline and bottom sheet, on the whiteboard", alt: "Whiteboard sketch of the session timeline and a bottom sheet" },
   { src: "/about/06-desk.webp", w: 559, h: 650, shape: "long", meta: "Bhanzu - 2023", caption: "How my desk looks like", alt: "A desk with a board of sticky notes on the monitor and notes beside the laptop" },
   { src: "/clm-images/sprint-3.webp", w: 900, h: 1200, shape: "square", meta: "Bhanzu CLM", caption: "Sprint 3", alt: "The screen set up for UX Design Sprint 3" },

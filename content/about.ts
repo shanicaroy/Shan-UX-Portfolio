@@ -24,15 +24,30 @@ export const ABOUT_TAGS = [
   { label: "Experience", value: "8 years in UX" },
 ] as const;
 
-export type Shot = { src: string; w: number; h: number; meta: string; title: string };
-export const SHOTS: Record<"portal" | "booth" | "demo" | "sprints" | "roundtable" | "desk", Shot> = {
-  portal: { src: "/about/01-vmware-portal.webp", w: 759, h: 534, meta: "VMware - 2023", title: "Cloud Service Portal (Enterprise Saas Solution)" },
-  booth: { src: "/about/02-maze-booth.webp", w: 656, h: 682, meta: "UXDX Berlin - 2023", title: "Maze Booth" },
-  demo: { src: "/about/03-live-demo.webp", w: 589, h: 753, meta: "Future Product Days - 2023", title: "Live demo design discussion" },
-  sprints: { src: "/about/04-design-sprints.webp", w: 824, h: 601, meta: "Bhanzu - 2023", title: "Facilitating UX Design Sprints" },
-  roundtable: { src: "/about/05-roundtable.webp", w: 865, h: 650, meta: "EY - 2023", title: "Roundtable discussion" },
-  desk: { src: "/about/06-desk.webp", w: 559, h: 650, meta: "Bhanzu - 2023", title: "How my desk looks like" },
-};
+// Photos (Dec 2026: Shanica's originals, exported at twice their shown size).
+export type Shot = { src: string; w: number; h: number; alt: string; meta?: string; title?: string; srcSet?: string; sizes?: string };
+export const SHOTS = {
+  portal: {
+    src: "/about/vmware-portal-2400.webp",
+    srcSet: "/about/vmware-portal-1280.webp 1280w, /about/vmware-portal-2400.webp 2400w",
+    sizes: "(max-width: 1023px) 100vw, 1240px",
+    w: 2400,
+    h: 1670,
+    meta: "VMware - 2023",
+    title: "Cloud Service Portal (Enterprise Saas Solution)",
+    alt: "Shanica Roy with five members of the VMware Cloud Service Portal group",
+  },
+  vmwareSession: { src: "/about/vmware-session.webp", w: 1000, h: 1500, meta: "VMware - 2023", title: "Cloud Service Portal", alt: "Shanica Roy and another attendee looking at cards beside a table of sticky notes" },
+  sprints: { src: "/about/design-sprint.webp", w: 1000, h: 742, meta: "Bhanzu - 2023", title: "Facilitating UX Design Sprints", alt: "The team around the table at UX Design Sprint 1.0" },
+  team: { src: "/about/team.webp", w: 1000, h: 735, meta: "Bhanzu DevOps team", title: "Team photo", alt: "Shanica Roy with the Bhanzu DevOps team on an office terrace" },
+  roundtable: { src: "/about/rtc-roundtable.webp", w: 1000, h: 709, meta: "ISDI Parsons RTC - 2025", title: "Round table on AI x Design: Reimagining Creativity", alt: "A round-table discussion with sticky notes on a large sheet of paper" },
+  rtcTalk: { src: "/about/rtc-conversation.webp", w: 1000, h: 1014, meta: "ISDI Parsons RTC - 2025", title: "Round Table Conference", alt: "Shanica Roy in conversation with three other participants at the Round Table Conference" },
+  booth: { src: "/about/maze-booth.webp", w: 1000, h: 1119, meta: "UXDX Berlin - 2023", title: "Maze Booth", alt: "Shanica Roy with two people at the Maze booth" },
+  uxdx: { src: "/about/uxdx-2025.webp", w: 1000, h: 1030, meta: "UXDX EMEA - 2025", title: "Closing day", alt: "Shanica Roy with another attendee in front of the closing screen at UXDX EMEA" },
+  demo: { src: "/about/live-demo.webp", w: 1000, h: 1426, meta: "Future Product Days - 2023", title: "Live demo design discussion", alt: "Shanica Roy explaining a design at a demo table" },
+  qa: { src: "/about/qa-session.webp", w: 1000, h: 932, meta: "UX design fireside chat", title: "In-person Q&A session", alt: "Shanica Roy standing beside a slide that reads Q&A Session" },
+  desk: { src: "/about/06-desk.webp", w: 559, h: 650, meta: "Bhanzu - 2023", title: "How my desk looks like", alt: "A desk with a board of sticky notes on the monitor" },
+} satisfies Record<string, Shot>;
 
 export const PEOPLE = {
   title: "People Leadership",
