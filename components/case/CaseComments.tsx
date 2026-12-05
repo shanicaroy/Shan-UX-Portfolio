@@ -11,8 +11,9 @@ import { Comment01Icon, PencilEdit02Icon } from "@hugeicons/core-free-icons";
  * A visitor's comment shows for them straight away ("Only you can see this
  * until it's approved") and for everyone else only after Shanica keeps it.
  * Signed in through /owner, she sees every comment with Keep and Delete, and
- * her own comments go live at once with an "Author" tag. The whole section
- * stays hidden until the comment store is connected (see lib/comments.ts).
+ * her own comments go live at once with an "Author" tag. The section always
+ * shows; until the comment store is connected (see lib/comments.ts) a post is
+ * held back with a short note instead of being saved.
  */
 
 type Comment = {
@@ -101,7 +102,9 @@ export default function CaseComments() {
   const approvedCount = items.filter((c) => c.status === "approved").length;
   const waiting = items.filter((c) => c.status !== "approved").length;
 
-  if (!enabled) return null;
+  // The section always shows. Until the comment store is connected (lib/comments.ts),
+  // posting is held back with a short note and the visitor's text stays in the box.
+  const closedMsg = "Comments open soon. This one didn't post, but your text is still here.";
 
   const fail = (msg: string) => {
     setError(msg);
@@ -121,6 +124,10 @@ export default function CaseComments() {
       fail("Keep it under 1,000 characters.");
       return;
     }
+    if (!enabled) {
+      setNote(closedMsg);
+      return;
+    }
     setPosting(true);
     try {
       const res = await fetch("/api/comments", {
@@ -130,7 +137,8 @@ export default function CaseComments() {
       });
       const data = (await res.json()) as { comment?: Comment; error?: string };
       if (!res.ok || !data.comment) {
-        fail(res.status === 429 ? "Too many comments for now. Try again in a few minutes." : "That comment didn't post. Try again.");
+        if (data.error === "comments are off") setNote(closedMsg);
+        else fail(res.status === 429 ? "Too many comments for now. Try again in a few minutes." : "That comment didn't post. Try again.");
         return;
       }
       setText("");

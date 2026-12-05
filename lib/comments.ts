@@ -5,8 +5,8 @@ import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
  *
  * A visitor's comment is saved as waiting; only the owner can keep it (it then
  * shows for everyone) or delete it. The owner's own comments go live at once.
- * Everything here is inert until the environment variables are set, and the
- * comment section stays hidden until then:
+ * Everything here is inert until the environment variables are set; until then
+ * the comment section still shows, but a post is held back with a short note:
  *
  *   KV_REST_API_URL / KV_REST_API_TOKEN   (set by Vercel's Upstash integration;
  *     UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN also work)
