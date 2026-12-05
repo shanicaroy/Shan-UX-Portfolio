@@ -4,14 +4,14 @@ const nextConfig = {
   // no "X-Powered-By: Next.js" header, and no source maps in the browser
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
-  // the site can't be shown inside another site's page
+  // Standard browser-safety headers only. Nothing here blocks copying, embedding,
+  // crawlers or AI screeners (the anti-copy and anti-embed layers were removed
+  // on 5 Dec 2026).
   async headers() {
     return [
       {
         source: "/:path*",
         headers: [
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],

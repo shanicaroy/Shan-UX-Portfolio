@@ -33,8 +33,11 @@ export const REVEAL_SELECTOR = [
 ].join(", ");
 
 /** The inline script for <head>: hides the blocks before the first paint. */
+// Automated browsers (search crawlers, AI screeners, link previews, headless
+// screenshot tools) get every block shown at once: they often read or capture
+// the page without scrolling, and would otherwise see empty space.
 export const REVEAL_HEAD_SCRIPT =
-  "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('sr-ready');setTimeout(function(){if(!d.classList.contains('sr-on'))d.classList.remove('sr-ready')},2500)}}catch(e){}";
+  "try{var n=navigator,a=/bot|crawl|spider|slurp|headless|lighthouse|preview|scrap|python|curl|wget|gpt|claude|anthropic|perplexity|openai/i;if(!n.webdriver&&!a.test(n.userAgent)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('sr-ready');setTimeout(function(){if(!d.classList.contains('sr-on'))d.classList.remove('sr-ready')},2500)}}catch(e){}";
 
 export function startReveal(): () => void {
   const root = document.documentElement;
@@ -43,6 +46,9 @@ export function startReveal(): () => void {
     return () => {};
   }
   root.classList.add("sr-on");
+  // printing or saving as PDF shows every block, scrolled to or not
+  const showAll = () => root.classList.remove("sr-ready");
+  window.addEventListener("beforeprint", showAll);
   const done = new WeakSet<Element>();
   const timers: number[] = [];
   const io = new IntersectionObserver(
@@ -82,6 +88,7 @@ export function startReveal(): () => void {
   });
   mo.observe(document.body, { childList: true, subtree: true });
   return () => {
+    window.removeEventListener("beforeprint", showAll);
     io.disconnect();
     mo.disconnect();
     if (queued) window.cancelAnimationFrame(queued);
