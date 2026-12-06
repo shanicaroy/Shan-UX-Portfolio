@@ -230,5 +230,12 @@ export const VMWARE_SECTIONS: Section[] = [
   },
 ];
 
-/** Reading depth: the template's defaults (each section's opening paragraph and the figures row in the Executive summary). */
-export const VMWARE_DEPTH: DepthConfig = {};
+/**
+ * Reading depth: a short case study, so three steps. The Executive summary is
+ * each section's opening paragraph, the figures row, and two diagrams (the
+ * problem and the decision); Key decisions adds the other two diagrams.
+ */
+export const VMWARE_DEPTH: DepthConfig = {
+  levels: 3,
+  summaryFigures: ["vmw-line-variables", "vmw-compose"],
+};

@@ -3,8 +3,13 @@ import { TALKS } from "@/content/about";
 /**
  * Upcoming talks on About (Dec 2026, the featured layout): a small section
  * after People Leadership. The next talk, Future Product Days, as one quiet
- * card with its date, place and sessions; the talks after it in a line below.
+ * card with its date, place (with the country's flag) and sessions; the talks
+ * after it in a line below, each with its flag.
  */
+
+function Flag({ t }: { t: (typeof TALKS)[number] }) {
+  return t.flag ? <img className="tk-flag" src={t.flag.src} width={20} height={15} alt={`${t.flag.country} flag`} /> : null;
+}
 
 function Sessions({ t }: { t: (typeof TALKS)[number] }) {
   return t.sessions.length ? (
@@ -34,7 +39,10 @@ export default function UpcomingTalks() {
           <div className="tk-card-when">
             <span className="tk-up">Next on stage</span>
             <p className="tk-date">{lead.when}</p>
-            <p className="tk-muted">{lead.place}</p>
+            <p className="tk-muted tk-place">
+              <Flag t={lead} />
+              {lead.place}
+            </p>
           </div>
           <div>
             <p className="tk-event">{lead.event}</p>
@@ -43,7 +51,7 @@ export default function UpcomingTalks() {
         </article>
         {rest.map((t) => (
           <p key={t.event} className="tk-also" data-reveal>
-            Also upcoming: <strong>{t.event}</strong>, {t.when.toLowerCase()}
+            Also upcoming: <strong>{t.event}</strong> <Flag t={t} />, {t.when.toLowerCase()}
           </p>
         ))}
       </div>

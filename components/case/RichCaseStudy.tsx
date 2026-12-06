@@ -54,6 +54,10 @@ export type DepthConfig = {
   introTable?: Record<string, number>;
   /** Subsections folded into an expandable "Learn more" card. */
   more?: MoreSpec[];
+  /** Short case studies: 3 steps (Executive summary, Key decisions, Full case study). Default 4. */
+  levels?: 3 | 4;
+  /** Diagrams or images (by src) that show in the Executive summary; the rest start at Key decisions. */
+  summaryFigures?: string[];
 };
 export type RichCaseStudyProps = {
   logo?: { src: string; alt: string; w?: number; h?: number; dark?: string };
@@ -103,7 +107,7 @@ type Item = { kind: "block"; block: Block; min: number } | { kind: "more"; title
 type Planned = Section & { min: number; items: Item[] };
 
 function planSections(sections: readonly Section[], cfg: DepthConfig): Planned[] {
-  const { subLevels: SUB_LEVELS = {}, sectionMin: SECTION_MIN = {}, introTable: INTRO_TABLE = {}, more: MORE = [] } = cfg;
+  const { subLevels: SUB_LEVELS = {}, sectionMin: SECTION_MIN = {}, introTable: INTRO_TABLE = {}, more: MORE = [], summaryFigures: SUMMARY_FIGS = [] } = cfg;
   return sections.map((sec) => {
     const items: Item[] = [];
     for (let i = 0; i < sec.blocks.length; i++) {
@@ -143,6 +147,8 @@ function planSections(sections: readonly Section[], cfg: DepthConfig): Planned[]
         it.min = body ? (firstInSub ? L : Math.min(4, L + 1)) : list ? L : table ? Math.max(L, 3) : L;
         if (body) firstInSub = false;
       }
+      const fig = b.t === "figure" ? [b.src] : b.t === "figpair" ? b.items.map((x) => x.src) : [];
+      if (fig.some((src) => src && SUMMARY_FIGS.includes(src))) it.min = 1;
     }
     return { ...sec, min: SECTION_MIN[sec.id] ?? 1, items };
   });
@@ -447,7 +453,7 @@ export default function RichCaseStudy({ logo, title, subtitle, hero, cover, noti
 
             {notice ? <CaseNotice text={notice} /> : null}
 
-            <ReadingDepth level={ready ? level : 1} onChange={changeLevel} times={TIMES} />
+            <ReadingDepth level={ready ? level : 1} onChange={changeLevel} times={TIMES} steps={depth.levels === 3 ? [1, 2, 4] : [1, 2, 3, 4]} />
 
             <div className="cs-sections">
               {PLAN.map((s) => (

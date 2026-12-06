@@ -600,22 +600,13 @@ html.cs-chip-ready.sr-on .cs-section .cs-h2.sr-done.is-drawn::before, html.cs-ch
 .dg .dg-accent{ fill:var(--cs-chip); }
 .dg .dg-box-key{ stroke:var(--cs-chip); fill:color-mix(in srgb, var(--cs-chip) 8%, var(--dg-box)); }
 
-/* reading depth as four labelled choices (6 Dec 2026): opens at the Executive summary */
-.cs-read-title{ margin:0; }
-.cs-read-opts{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; min-width:0; margin:18px 0 0; padding:0; border:0; }
-.cs-read-opt{ position:relative; display:flex; flex-direction:column; justify-content:space-between; gap:6px; min-height:72px; padding:12px 14px; border:1px solid color-mix(in srgb, var(--cs-ink) 12%, transparent); border-radius:var(--r-group); background:var(--cs-bg); cursor:pointer; transition:border-color 160ms, background-color 160ms; }
-.cs-read-opt:hover{ border-color:color-mix(in srgb, var(--cs-ink) 30%, transparent); }
-.cs-read-opt input{ position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
-.cs-read-opt-label{ font-family:var(--inter); font-weight:600; font-size:var(--fs-sm); line-height:1.3; letter-spacing:-0.01em; color:var(--cs-ink); }
-.cs-read-opt-time{ font-family:var(--inter); font-weight:500; font-size:var(--fs-cap); line-height:1.3; color:var(--cs-muted); }
-.cs-read-opt.is-on{ border-color:var(--cs-chip); background:color-mix(in srgb, var(--cs-chip) 7%, var(--cs-bg)); }
-.cs-read-opt.is-on .cs-read-opt-time{ color:var(--cs-chip); }
-.cs-read-opt:has(input:focus-visible){ outline:2px solid var(--accent); outline-offset:2px; }
-.cs-read-response{ display:block; margin:14px 0 0; font-weight:500; font-size:var(--fs-sm); line-height:1.4; color:var(--cs-muted); }
-@media (max-width:767px){
-  .cs-read-opts{ grid-template-columns:repeat(2, minmax(0,1fr)); }
-}
-@media (prefers-reduced-motion: reduce){ .cs-read-opt{ transition:none; } }
+/* reading depth slider: three or four steps, and a sheer purple selection (6 Dec 2026).
+   --rd-* hold the selection colours so the chosen tint lives in one place. */
+.cs-read-icons{ grid-template-columns:repeat(var(--read-steps, 4), 1fr); }
+.cs-read-slider{ --rd-fill:color-mix(in srgb, var(--cs-chip) 6%, var(--cs-bg)); --rd-line:color-mix(in srgb, var(--cs-chip) 24%, transparent); --rd-handle:color-mix(in srgb, var(--cs-chip) 55%, transparent); --rd-icon:var(--cs-ink); }
+.cs-read-selection{ background:var(--rd-fill); border-color:var(--rd-line); }
+.cs-read-handle{ background:var(--rd-handle); }
+.cs-read-icons span.is-included{ color:var(--rd-icon); }
 
 /* figures row inside a section (VMware overview), and a closing note in muted type */
 .cs-section .cs-stats-in{ margin-top:32px; }

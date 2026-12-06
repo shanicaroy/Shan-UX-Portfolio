@@ -157,17 +157,19 @@ export const TOOLS: { group: string; tools: Tool[] }[] = [
 // and topic to come). London is left out for now.
 // ---------------------------------------------------------------------------
 
-export type Talk = { event: string; place: string; when: string; sessions: { kind: "Talk" | "Workshop"; title: string }[] };
+/** flag: the country's flag beside the place (public/flags, from flag-icons, MIT). */
+export type Talk = { event: string; place: string; when: string; flag?: { src: string; country: string }; sessions: { kind: "Talk" | "Workshop"; title: string }[] };
 
 export const TALKS: Talk[] = [
   {
     event: "Future Product Days 2027",
     place: "CityCube, Berlin",
     when: "22 and 23 September 2027",
+    flag: { src: "/flags/de.svg", country: "Germany" },
     sessions: [
       { kind: "Talk", title: "Agent Experience: The Next Layer of Product Design" },
       { kind: "Workshop", title: "Agent Experience: Evolving Your Product Design Practice" },
     ],
   },
-  { event: "Friends of Figma Singapore", place: "Singapore", when: "Date to be announced", sessions: [] },
+  { event: "Friends of Figma Singapore", place: "Singapore", when: "Date to be announced", flag: { src: "/flags/sg.svg", country: "Singapore" }, sessions: [] },
 ];
