@@ -618,7 +618,9 @@ const SUB_LEVELS: Record<string, Record<string, number>> = {
   outcome: { "What success looked like": 2 },
 };
 // Whole sections shown from this level (the rest from Skim).
-const SECTION_MIN: Record<string, number> = { research: 2, "navigating-ambiguity": 2, "how-i-led-the-project": 2, constraints: 3, "system-view": 2, "core-flows": 2, "explorations-and-design-decisions": 2, "information-architecture": 3, "testing-with-operations": 3 };
+// System view and Core flows open in the Executive summary for their diagrams;
+// Context and Reflection move to Key decisions to keep the summary at 3 minutes (6 Dec 2026).
+const SECTION_MIN: Record<string, number> = { context: 2, reflection: 2, research: 2, "navigating-ambiguity": 2, "how-i-led-the-project": 2, constraints: 3, "explorations-and-design-decisions": 2, "information-architecture": 3, "testing-with-operations": 3 };
 // Tables before any subsection, shown from this level.
 const INTRO_TABLE: Record<string, number> = { "navigating-ambiguity": 3, constraints: 2, outcome: 1, "testing-with-operations": 3 };
 // "Learn more" cards: a subsection (by heading) folded into a card that expands in place.
@@ -629,7 +631,9 @@ const MORE = [
 ];
 
 
-const DEPTH: DepthConfig = { subLevels: SUB_LEVELS, sectionMin: SECTION_MIN, introTable: INTRO_TABLE, more: MORE };
+// Diagrams shown in the Executive summary: the system view and the user flow.
+const SUMMARY_FIGURES = ["/clm-diagrams/01-system-view.webp", "/clm-diagrams/06-clm-user-flow.webp"];
+const DEPTH: DepthConfig = { subLevels: SUB_LEVELS, sectionMin: SECTION_MIN, introTable: INTRO_TABLE, more: MORE, summaryFigures: SUMMARY_FIGURES };
 
 export default function ClmCaseStudy() {
   return (

@@ -600,10 +600,10 @@ html.cs-chip-ready.sr-on .cs-section .cs-h2.sr-done.is-drawn::before, html.cs-ch
 .dg .dg-accent{ fill:var(--cs-chip); }
 .dg .dg-box-key{ stroke:var(--cs-chip); fill:color-mix(in srgb, var(--cs-chip) 8%, var(--dg-box)); }
 
-/* reading depth slider: three or four steps, and a sheer purple selection (6 Dec 2026).
+/* reading depth slider: three or four steps, and a sheer lilac selection (chosen 6 Dec 2026).
    --rd-* hold the selection colours so the chosen tint lives in one place. */
 .cs-read-icons{ grid-template-columns:repeat(var(--read-steps, 4), 1fr); }
-.cs-read-slider{ --rd-fill:color-mix(in srgb, var(--cs-chip) 6%, var(--cs-bg)); --rd-line:color-mix(in srgb, var(--cs-chip) 24%, transparent); --rd-handle:color-mix(in srgb, var(--cs-chip) 55%, transparent); --rd-icon:var(--cs-ink); }
+.cs-read-slider{ --rd-fill:color-mix(in srgb, var(--cs-chip) 10%, var(--cs-bg)); --rd-line:color-mix(in srgb, var(--cs-chip) 34%, transparent); --rd-handle:color-mix(in srgb, var(--cs-chip) 78%, transparent); --rd-icon:color-mix(in srgb, var(--cs-chip) 60%, var(--cs-ink)); }
 .cs-read-selection{ background:var(--rd-fill); border-color:var(--rd-line); }
 .cs-read-handle{ background:var(--rd-handle); }
 .cs-read-icons span.is-included{ color:var(--rd-icon); }

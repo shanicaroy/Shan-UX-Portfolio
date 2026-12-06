@@ -3,8 +3,8 @@ import { TALKS } from "@/content/about";
 /**
  * Upcoming talks on About (Dec 2026, the featured layout): a small section
  * after People Leadership. The next talk, Future Product Days, as one quiet
- * card with its date, place (with the country's flag) and sessions; the talks
- * after it in a line below, each with its flag.
+ * card with its date, place (the country's flag to its right) and sessions;
+ * the talks after it in a line below, each with its flag after the name.
  */
 
 function Flag({ t }: { t: (typeof TALKS)[number] }) {
@@ -40,8 +40,8 @@ export default function UpcomingTalks() {
             <span className="tk-up">Next on stage</span>
             <p className="tk-date">{lead.when}</p>
             <p className="tk-muted tk-place">
-              <Flag t={lead} />
               {lead.place}
+              <Flag t={lead} />
             </p>
           </div>
           <div>
@@ -51,7 +51,7 @@ export default function UpcomingTalks() {
         </article>
         {rest.map((t) => (
           <p key={t.event} className="tk-also" data-reveal>
-            Also upcoming: <strong>{t.event}</strong> <Flag t={t} />, {t.when.toLowerCase()}
+            Also upcoming: <strong>{t.event}</strong> <Flag t={t} /> {t.when.toLowerCase()}
           </p>
         ))}
       </div>

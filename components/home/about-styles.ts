@@ -103,9 +103,9 @@ html[data-cs-theme="dark"] .xt-tlogo[data-dark="light"]{ filter:brightness(0) in
 .tk-kind{ flex:none; min-width:64px; font-size:var(--fs-cap); color:var(--cs-muted); }
 .tk-card{ display:grid; grid-template-columns:220px minmax(0,1fr); gap:20px 48px; max-width:880px; margin-top:24px; padding:28px; border:1px solid var(--cs-line); border-radius:var(--r-card, 20px); }
 .tk-date{ margin-top:14px !important; font-family:var(--inter); font-weight:600; font-size:var(--fs-h2); line-height:1.35; letter-spacing:-0.022em; color:var(--cs-ink); }
-.tk-flag{ display:inline-block; width:20px; height:15px; border-radius:3px; box-shadow:0 0 0 1px color-mix(in srgb, var(--cs-ink) 14%, transparent); vertical-align:-2px; object-fit:cover; }
+.tk-flag{ display:inline-block; width:20px; height:15px; border-radius:3px; vertical-align:-2px; object-fit:cover; }
 .tk-place{ display:flex; align-items:center; gap:8px; }
-.tk-also .tk-flag{ margin-left:2px; }
+.tk-also .tk-flag{ margin:0 2px; }
 .tk-also{ margin-top:16px !important; font-family:var(--inter); font-weight:500; font-size:var(--fs-sm); color:var(--cs-muted); }
 .tk-also strong{ font-weight:600; color:var(--cs-ink); }
 

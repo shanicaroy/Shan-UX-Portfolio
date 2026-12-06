@@ -12,7 +12,7 @@ import { COMPANY, type Testimonial } from "@/components/home/home-data";
  * two arrows sit beside the heading; below, where we worked together, the quote
  * word for word, then the person and their LinkedIn.
  *
- * The quotes move on by themselves every 3 seconds. A thin purple ring on the
+ * The quotes move on by themselves every 2 seconds. A thin purple ring on the
  * Next arrow shows the time left. Hovering the section, or moving keyboard
  * focus into it, freezes it so a quote can be read in full; moving the
  * pointer away starts it again. The arrows always work, and the timer starts
@@ -21,8 +21,8 @@ import { COMPANY, type Testimonial } from "@/components/home/home-data";
  * background.
  */
 
-/** Each quote stays up 3 seconds unless the pointer is over the section. */
-const DWELL = 3000;
+/** Each quote stays up 2 seconds unless the pointer is over the section (6 Dec 2026). */
+const DWELL = 2000;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 function Avatar({ t, size }: { t: Testimonial; size: number }) {

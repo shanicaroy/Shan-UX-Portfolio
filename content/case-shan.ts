@@ -307,12 +307,13 @@ export const SHAN_SECTIONS: Section[] = [
 // paragraph and the testing story. Everything adds what's next, with its
 // "Learn more" card.
 export const SHAN_DEPTH: DepthConfig = {
-  // Executive summary kept to about 3 minutes (6 Dec 2026): the build's inner
-  // workings start at Key decisions.
+  summaryFigures: ["shan-reply-flow"],
+  // Executive summary kept short (6 Dec 2026): the build's inner workings start
+  // at Key decisions, except How it works, whose diagram the summary carries.
   sectionMin: {
+    context: 2,
     constraints: 2,
     principles: 2,
-    "how-it-works": 2,
     "keeping-answers-factual": 2,
     "designing-actions": 2,
     "how-it-reacts": 2,

@@ -229,11 +229,15 @@ export const PARENT_SECTIONS: Section[] = [
   },
 ];
 
+// A shorter case study: three steps (Executive summary, Key decisions, Full
+// case study). The Executive summary carries the information architecture
+// diagram and the Getting help screen (6 Dec 2026).
 export const PARENT_DEPTH: DepthConfig = {
+  levels: 3,
+  summaryFigures: [`${IMG}information-architecture.webp`],
   sectionMin: {
     "parent-survey": 2,
     "feature-priority": 2,
-    "information-architecture": 2,
     sketches: 3,
     wireframes: 3,
     prototype: 3,
