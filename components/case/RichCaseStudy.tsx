@@ -11,6 +11,9 @@ import { MoreCard, ReadingDepth } from "@/components/case/ReadingDepth";
 import { caseStudyCss } from "@/content/case-study-styles";
 import { READ_PRE_CLASS, READ_PRE_CSS, READ_PRE_SCRIPT, isReaderBot } from "@/lib/reading";
 
+/** Whether case studies open at the Executive summary (true) or the Full case study (false). */
+const START_AT_SUMMARY = false;
+
 /**
  * The full case-study template (first built for CLM): logo, title, subtitle and
  * meta row, the cover, the reading-depth control, sections built from content
@@ -268,8 +271,10 @@ export default function RichCaseStudy({ logo, title, subtitle, hero, cover, noti
   const [level, setLevel] = useState(4);
   const [ready, setReady] = useState(false);
   const prevLevel = useRef(4);
+  // 13 Dec 2026: every case study opens at the Full case study for everyone.
+  // To open people at the Executive summary again, set START_AT_SUMMARY to true.
   useLayoutEffect(() => {
-    if (!isReaderBot()) {
+    if (START_AT_SUMMARY && !isReaderBot()) {
       prevLevel.current = 1;
       setLevel(1);
     }
@@ -442,7 +447,7 @@ export default function RichCaseStudy({ logo, title, subtitle, hero, cover, noti
       <style dangerouslySetInnerHTML={{ __html: caseThemeCss }} />
       <style dangerouslySetInnerHTML={{ __html: READ_PRE_CSS }} />
       <CaseThemeScript />
-      <script dangerouslySetInnerHTML={{ __html: READ_PRE_SCRIPT }} />
+      {START_AT_SUMMARY ? <script dangerouslySetInnerHTML={{ __html: READ_PRE_SCRIPT }} /> : null}
       <main className="cs" id="main">
         <div className="cs-page">
           <CaseBack />
@@ -464,7 +469,7 @@ export default function RichCaseStudy({ logo, title, subtitle, hero, cover, noti
 
             {notice ? <CaseNotice text={notice} /> : null}
 
-            <ReadingDepth level={ready ? level : 1} onChange={changeLevel} times={TIMES} steps={depth.levels === 3 ? [1, 2, 4] : [1, 2, 3, 4]} />
+            <ReadingDepth level={ready || !START_AT_SUMMARY ? level : 1} onChange={changeLevel} times={TIMES} steps={depth.levels === 3 ? [1, 2, 4] : [1, 2, 3, 4]} />
 
             <div className="cs-sections">
               {PLAN.map((s) => (
