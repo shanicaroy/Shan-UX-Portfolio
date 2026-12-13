@@ -95,7 +95,7 @@ export const EXPERIENCE_FULL: Company[] = [
     ],
   },
   { logo: "bhanzu", company: "Bhanzu", roles: [{ title: "UX Designer", years: "2021", note: "Designed Bhanzu’s design system, the CLM tool and the Parent App." }] },
-  { logo: "virtubox", company: "Virtubox Infotech", roles: [{ title: "UI/UX Designer", years: "2020", type: "Contract", note: "Sole designer on the VirtuBox mall kiosk, a wayfinding guide for shoppers." }] },
+  { logo: "virtubox", company: "Virtubox Infotech", roles: [{ title: "UI/UX Designer", years: "2020", /* type: "Contract" hidden for now (13 Dec 2026) */ note: "Sole designer on the VirtuBox mall kiosk, a wayfinding guide for shoppers." }] },
   { logo: "unschool", company: "Unschool", roles: [{ title: "Graphic Design Instructor", years: "2019", note: "Taught graphic design and mentored students." }] },
 ];
 

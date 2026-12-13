@@ -40,7 +40,9 @@ export type Block =
   /** A row of figures: a number and what it counts. */
   | { t: "stats"; items: { n: string; c: string }[] }
   /** A small closing note in muted type (e.g. what was left out under NDA). */
-  | { t: "note"; text: string };
+  | { t: "note"; text: string }
+  /** A video with player controls (e.g. a product walkthrough). */
+  | { t: "video"; src: string; poster?: string; caption?: string };
 export type Section = { id: string; label: string; heading: string; blocks: Block[] };
 
 export type MoreSpec = { section: string; h3: string; title: string; keepHeading: boolean };
@@ -147,7 +149,7 @@ function planSections(sections: readonly Section[], cfg: DepthConfig): Planned[]
         it.min = body ? (firstInSub ? L : Math.min(4, L + 1)) : list ? L : table ? Math.max(L, 3) : L;
         if (body) firstInSub = false;
       }
-      const fig = b.t === "figure" ? [b.src] : b.t === "figpair" ? b.items.map((x) => x.src) : [];
+      const fig = b.t === "figure" || b.t === "video" ? [b.src] : b.t === "figpair" ? b.items.map((x) => x.src) : [];
       if (fig.some((src) => src && SUMMARY_FIGS.includes(src))) it.min = 1;
     }
     return { ...sec, min: SECTION_MIN[sec.id] ?? 1, items };
@@ -179,12 +181,14 @@ function blockWords(b: Block): number {
       return b.items.reduce((n, x) => n + countWords(`${x.n} ${x.c}`), 0);
     case "note":
       return countWords(b.text);
+    case "video":
+      return countWords(b.caption || "");
     default:
       return 0;
   }
 }
 const blockVisuals = (b: Block) =>
-  b.t === "figure" ? (b.src ? 1 : 0) : b.t === "figpair" ? b.items.filter((f) => f.src).length : b.t === "figtext" ? (b.fig.src ? 1 : 0) : 0;
+  b.t === "figure" || b.t === "video" ? (b.src ? 1 : 0) : b.t === "figpair" ? b.items.filter((f) => f.src).length : b.t === "figtext" ? (b.fig.src ? 1 : 0) : 0;
 function readingTimes(plan: Planned[]) {
   const more = plan.reduce(
     (n, s) => n + s.items.reduce((m, it) => (it.kind === "more" ? m + it.blocks.reduce((k, b) => k + blockWords(b), 0) + (it.heading ? countWords(it.heading) : 0) : m), 0),
@@ -395,6 +399,13 @@ export default function RichCaseStudy({ logo, title, subtitle, hero, cover, noti
               </div>
             ))}
           </div>
+        );
+      case "video":
+        return (
+          <figure key={key} className={`cs-fig${rv}`} {...lv}>
+            <video className="cs-video" src={b.src} poster={b.poster} controls playsInline preload="metadata" />
+            {b.caption ? <figcaption>{b.caption}</figcaption> : null}
+          </figure>
         );
       case "note":
         return (
