@@ -7,7 +7,7 @@ import { shanOrbCss } from "@/content/shan-orb-styles";
 export const metadata: Metadata = {
   title: "Shan 2.0 Agent",
   description:
-    "Designing Shan 2.0, an AI agent that answers visitors on my behalf from facts I wrote and approved: the character, the knowledge base, the safeguards, the actions and how it behaves.",
+    "Designing Shan 2.0, an AI agent that answers visitors on my behalf from facts I wrote and approved: the intent taxonomy, the conversation design, the safeguards, the handoff to a person and how it behaves when it fails.",
 };
 
 /** Applied AI build: Shan 2.0, on the shared case-study template. */
