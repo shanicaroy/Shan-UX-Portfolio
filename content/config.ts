@@ -31,7 +31,7 @@ export const siteConfig = {
   passwordLock: false,
 
   social: {
-    linkedin: "https://www.linkedin.com/in/shanica-roy-19a42814b/",
+    linkedin: "https://www.linkedin.com/in/shanica-roy/",
     email: "shanicaroy22@gmail.com", // plain address — the footer copies it, never opens a mail client
     x: "https://x.com/ShanicaRoy",
     medium: "https://medium.com/@shanicaroy",
