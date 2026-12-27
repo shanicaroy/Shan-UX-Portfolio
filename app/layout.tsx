@@ -6,6 +6,9 @@ import SiteGuard from "@/components/SiteGuard";
 import ScrollReveal from "@/components/ScrollReveal";
 import { REVEAL_HEAD_SCRIPT } from "@/lib/reveal";
 
+const AUTOMATION_SCRIPT =
+  "try{var n=navigator;if(n.webdriver&&!/Googlebot|bingbot|DuckDuckBot|Applebot|YandexBot|Baiduspider|LinkedInBot/i.test(n.userAgent)&&location.pathname!=='/for-ai'){document.documentElement.style.visibility='hidden';location.replace('/for-ai')}}catch(e){}";
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -40,6 +43,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* hides the blocks that reveal on scroll before the first paint, so nothing flashes */}
+        {/* automated browsers (Playwright, Selenium and the AI agents built on them) go to the AI profile; search engines don't */}
+        <script dangerouslySetInnerHTML={{ __html: AUTOMATION_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: REVEAL_HEAD_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
