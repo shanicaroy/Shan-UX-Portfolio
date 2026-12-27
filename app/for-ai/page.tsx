@@ -8,7 +8,7 @@ import { CORPORATE, PERSONAL, EXPERIENCE } from "@/components/home/home-data";
  * is, with no case study content, images or structure.
  */
 export const metadata: Metadata = {
-  title: "Profile",
+  title: { absolute: siteConfig.metaTitle },
   robots: { index: false, follow: false },
 };
 
