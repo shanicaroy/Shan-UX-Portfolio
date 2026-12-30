@@ -16,6 +16,15 @@ const nextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },
+      {
+        // images and videos: search engines don't keep them (so AI answers can't use them),
+        // and browsers keep them for a day instead of re-checking on every visit
+        source: "/:all*(webp|png|jpg|jpeg|gif|avif|svg|mp4|webm|mov)",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, noarchive" },
+          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+        ],
+      },
     ];
   },
 };

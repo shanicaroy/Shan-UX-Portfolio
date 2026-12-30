@@ -124,14 +124,15 @@ export default function SiteGuard() {
 
     // 6. Inspector trap: if the developer tools are opened from the browser menu, the page
     //    keeps pausing, and once it resumes the page content is taken out until they close.
-    let hidden: { node: Element; parent: Node; next: Node | null } | null = null;
+    let hidden: { node: HTMLElement; prev: string } | null = null;
     let notice: HTMLDivElement | null = null;
     const hide = () => {
       if (hidden) return;
       const main = doc.getElementById("main");
-      if (!main || !main.parentNode) return;
-      hidden = { node: main, parent: main.parentNode, next: main.nextSibling };
-      main.remove();
+      if (!main) return;
+      // hide it in place: taking it out of the page breaks React and freezes navigation
+      hidden = { node: main, prev: main.style.visibility };
+      main.style.visibility = "hidden";
       notice = doc.createElement("div");
       notice.setAttribute(
         "style",
@@ -147,7 +148,7 @@ export default function SiteGuard() {
     };
     const show = () => {
       if (!hidden) return;
-      hidden.parent.insertBefore(hidden.node, hidden.next && hidden.next.parentNode === hidden.parent ? hidden.next : null);
+      hidden.node.style.visibility = hidden.prev;
       hidden = null;
       notice?.remove();
       notice = null;

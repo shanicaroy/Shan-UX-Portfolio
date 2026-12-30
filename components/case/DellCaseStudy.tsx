@@ -181,7 +181,7 @@ export default function DellCaseStudy() {
             />
 
             {/* Cover, then (on NDA pages) the confidentiality notice */}
-            <video className="cs-hero" src="/projects/dell.mp4" autoPlay muted loop playsInline aria-hidden />
+            <video className="cs-hero" src="/projects/dell.mp4" poster="/projects/dell.poster.webp" autoPlay muted loop playsInline aria-hidden />
 
             <div className="cs-notice">
               <div className="cs-notice-head">

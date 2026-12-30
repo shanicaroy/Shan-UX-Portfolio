@@ -72,7 +72,7 @@ export default function CaseStudy({ breadcrumb, logo, title, subtitle, hero, not
               />
 
               {hero.kind === "video" ? (
-                <video className="cs-hero" src={hero.src} autoPlay muted loop playsInline aria-hidden />
+                <video className="cs-hero" src={hero.src} poster={hero.src.startsWith("/projects/") ? hero.src.replace(/\.mp4$/, ".poster.webp") : undefined} autoPlay muted loop playsInline aria-hidden />
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img className="cs-hero" src={hero.src} alt="" />

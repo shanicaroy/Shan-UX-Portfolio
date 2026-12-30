@@ -461,7 +461,7 @@ export default function RichCaseStudy({ logo, title, subtitle, hero, cover, noti
             {cover ? (
               cover
             ) : hero?.kind === "video" ? (
-              <video className="cs-hero" src={hero.src} autoPlay muted loop playsInline aria-hidden />
+              <video className="cs-hero" src={hero.src} poster={hero.src.startsWith("/projects/") ? hero.src.replace(/\.mp4$/, ".poster.webp") : undefined} autoPlay muted loop playsInline aria-hidden />
             ) : hero ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img className="cs-hero" src={hero.src} alt="" />
