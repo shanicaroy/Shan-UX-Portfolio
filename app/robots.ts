@@ -1,12 +1,10 @@
 import type { MetadataRoute } from "next";
-import { AI_ROBOTS } from "@/lib/ai-agents";
+import { siteConfig } from "@/content/config";
 
-/** Search engines may index the site; AI crawlers and web archives may not read it. proxy.ts enforces this for the ones that ignore robots.txt. */
+/** Everyone may read everything: search engines, AI tools and archives. */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      { userAgent: AI_ROBOTS, disallow: "/" },
-      { userAgent: "*", allow: "/" },
-    ],
+    rules: [{ userAgent: "*", allow: "/" }],
+    sitemap: siteConfig.url + "/sitemap.xml",
   };
 }

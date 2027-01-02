@@ -2,12 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { siteConfig } from "@/content/config";
 import NoHashLinks from "@/components/NoHashLinks";
-import SiteGuard from "@/components/SiteGuard";
+import { personJsonLd } from "@/content/ai-profile";
 import ScrollReveal from "@/components/ScrollReveal";
 import { REVEAL_HEAD_SCRIPT } from "@/lib/reveal";
-
-const AUTOMATION_SCRIPT =
-  "try{var n=navigator;if(n.webdriver&&!/Googlebot|bingbot|DuckDuckBot|Applebot|YandexBot|Baiduspider|LinkedInBot/i.test(n.userAgent)&&location.pathname!=='/for-ai'){document.documentElement.style.visibility='hidden';location.replace('/for-ai')}}catch(e){}";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -22,8 +19,7 @@ export const metadata: Metadata = {
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.metaDescription,
-  // asks Framer's "HTML to Framer" import not to copy these pages
-  other: { "framer-html-plugin": "disable" },
+  alternates: { types: { "text/plain": "/llms.txt" } },
   openGraph: {
     type: "website",
     title: siteConfig.metaTitle,
@@ -43,8 +39,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* hides the blocks that reveal on scroll before the first paint, so nothing flashes */}
-        {/* automated browsers (Playwright, Selenium and the AI agents built on them) go to the AI profile; search engines don't */}
-        <script dangerouslySetInnerHTML={{ __html: AUTOMATION_SCRIPT }} />
+        {/* who Shanica is and what's on the site, in a form AI tools and search engines read directly */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }} />
         <script dangerouslySetInnerHTML={{ __html: REVEAL_HEAD_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -62,17 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         {children}
         <NoHashLinks />
-        <SiteGuard />
         <ScrollReveal />
-        {/* ownership mark: in every page's HTML, invisible on screen and to screen readers;
-            search the web for the code now and then to find copies of the site */}
-        <div
-          aria-hidden="true"
-          data-owner="work.shanicaroy.com"
-          style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap", pointerEvents: "none", opacity: 0 }}
-        >
-          Design, code and content © Shanica Roy · work.shanicaroy.com · SRW-9M3T-2026
-        </div>
       </body>
     </html>
   );
